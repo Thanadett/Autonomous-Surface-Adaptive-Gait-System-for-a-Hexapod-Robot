@@ -1,0 +1,36 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Marker Scale: 0.5
+    - Class: rviz_imu_plugin/Imu
+      Name: Imu
+      Enabled: true
+      Topic:
+        Value: /imu/data
+        Depth: 5
+        Reliability Policy: Reliable
+      fixed_frame_orientation: true
+      acc_enabled: true
+      box_enabled: true
+      axes_enabled: true
+      box_scale: 0.5
+      box_alpha: 0.8
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 2.5
+      Pitch: 0.5
+      Yaw: 0.8
