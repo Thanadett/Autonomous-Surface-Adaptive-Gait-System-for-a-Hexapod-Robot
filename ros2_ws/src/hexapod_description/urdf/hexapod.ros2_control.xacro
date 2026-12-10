@@ -2,9 +2,8 @@
 <!--
   ros2_control interface for the 18 leg joints (position-controlled hobby servos).
   use_sim=true  -> gz_ros2_control/GazeboSimSystem (Gazebo Sim / Harmonic)
-  use_sim=false -> mock_components/GenericSystem (RViz / controller testing without hardware)
-  Replace the mock plugin with the real servo-driver hardware interface
-  (e.g. PCA9685 / serial bus) when the hardware is ready.
+  use_hardware=true -> hexapod_hardware/HexapodSystem (real servos on the 24-channel UART board)
+  otherwise      -> mock_components/GenericSystem (RViz / controller testing without hardware)
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
@@ -25,15 +24,26 @@
     <xacro:servo_joint_interface name="${prefix}_tibia_joint" lower="${tibia_lower}" upper="${tibia_upper}"/>
   </xacro:macro>
 
-  <xacro:macro name="hexapod_ros2_control" params="use_sim">
+  <xacro:macro name="hexapod_ros2_control" params="use_sim use_hardware:=false hw_port:=/dev/ttyUSB0 hw_baud:=115200 hw_calibration_file:='' hw_max_velocity:=1.5">
     <ros2_control name="HexapodSystem" type="system">
       <hardware>
         <xacro:if value="${use_sim}">
           <plugin>gz_ros2_control/GazeboSimSystem</plugin>
         </xacro:if>
         <xacro:unless value="${use_sim}">
+        <xacro:if value="${use_hardware}">
+          <plugin>hexapod_hardware/HexapodSystem</plugin>
+          <param name="port">${hw_port}</param>
+          <param name="baud">${hw_baud}</param>
+          <param name="calibration_file">${hw_calibration_file}</param>
+          <param name="max_velocity_rad_s">${hw_max_velocity}</param>
+          <param name="move_time_ms">20</param>
+          <param name="startup_move_ms">2000</param>
+        </xacro:if>
+        <xacro:unless value="${use_hardware}">
           <plugin>mock_components/GenericSystem</plugin>
           <param name="calculate_dynamics">true</param>
+        </xacro:unless>
         </xacro:unless>
       </hardware>
       <!-- Order = hexapod_kinematics.LEGS (same order as the controllers' joint lists) -->

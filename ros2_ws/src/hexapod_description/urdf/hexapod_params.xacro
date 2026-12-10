@@ -32,7 +32,10 @@
   <xacro:property name="foot_kp"  value="1.0e5"/>
   <xacro:property name="foot_kd"  value="10.0"/>
 
-  <!-- ===== IMU: BNO055 (separate board, decided 25 Sep 2026) =====
+  <!-- ===== IMU =====
+       Real robot (Dec 2026): ICM20948 + LPS22HB 10-DOF board read by a Pico 2W over USB
+       (hexapod_hardware/scripts/pico_imu_node.py); mount pose still TODO(mount).
+       The Gazebo noise model below is still the earlier BNO055 choice:
        Mounted at the body centre (base_link origin) - TODO(mount): replace with the real bracket pose.
        Fusion (IMU/NDOF mode) output is 100 Hz. Noise from the Bosch BNO055 datasheet
        (accel 150 ug/sqrt(Hz), gyro 0.014 deg/s/sqrt(Hz)) at a 50 Hz noise bandwidth:

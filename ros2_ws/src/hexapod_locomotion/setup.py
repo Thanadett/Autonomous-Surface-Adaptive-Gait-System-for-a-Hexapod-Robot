@@ -25,6 +25,7 @@ setup(
         "console_scripts": [
             "locomotion_node = hexapod_locomotion.locomotion_node:main",
             "teleop_keyboard = hexapod_locomotion.teleop_keyboard:main",
+            "teleop_joy = hexapod_locomotion.teleop_joy:main",
         ],
     },
 )

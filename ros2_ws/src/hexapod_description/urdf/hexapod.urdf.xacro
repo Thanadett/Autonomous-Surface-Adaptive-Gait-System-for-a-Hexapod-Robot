@@ -23,6 +23,12 @@
   <xacro:arg name="use_sim"      default="false"/> <!-- true: Gazebo Sim (gz_ros2_control); false: mock hardware -->
   <xacro:arg name="use_sensors"  default="true"/>  <!-- IMU + depth camera + foot contact sensors -->
   <xacro:arg name="use_ros2_control" default="true"/>
+  <!-- Real robot (hexapod_bringup real.launch.py): use_hardware:=true selects
+       hexapod_hardware/HexapodSystem instead of the mock (ignored when use_sim:=true). -->
+  <xacro:arg name="use_hardware" default="false"/>
+  <xacro:arg name="hw_port" default="/dev/ttyUSB0"/>
+  <xacro:arg name="hw_calibration_file" default=""/>
+  <xacro:arg name="hw_max_velocity" default="1.5"/>
   <!-- Gazebo only, both need use_sensors:=true. use_camera:=false drops the depth camera
        rendering (the camera link and its mass stay) - E2/E3 do not use it and it is the
        main real-time-factor cost. use_joint_ft adds a force/torque sensor to every
@@ -128,7 +134,9 @@
   <!-- ===================== ros2_control + Gazebo ===================== -->
   <xacro:if value="$(arg use_ros2_control)">
     <xacro:include filename="$(find hexapod_description)/urdf/hexapod.ros2_control.xacro"/>
-    <xacro:hexapod_ros2_control use_sim="$(arg use_sim)"/>
+    <xacro:hexapod_ros2_control use_sim="$(arg use_sim)" use_hardware="$(arg use_hardware)"
+        hw_port="$(arg hw_port)" hw_calibration_file="$(arg hw_calibration_file)"
+        hw_max_velocity="$(arg hw_max_velocity)"/>
   </xacro:if>
   <xacro:if value="$(arg use_sim)">
     <xacro:include filename="$(find hexapod_description)/urdf/hexapod.gazebo.xacro"/>

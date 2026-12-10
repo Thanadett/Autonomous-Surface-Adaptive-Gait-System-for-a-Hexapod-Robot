@@ -33,11 +33,18 @@ previous SolidWorks draft-1 model is kept in `../backup_before_final1_urdf/`.
 - `hexapod_bringup` + `hexapod_simulation`: launch `ros2 launch
   hexapod_bringup sim.launch.py` to walk the CAD model in Gazebo.
 
-**Package skeletons only, explicitly not implemented (see each
-package's README.md):**
-- `hexapod_perception` (P2: depth camera -> terrain features)
-- `hexapod_state_estimation` (P2: IMU/contact fusion -> terrain features)
-- `hexapod_hardware` (P6: real servo/limit-switch SystemInterface plugin)
+- `hexapod_evaluation`: simulation experiments E1-E5 (IK accuracy, flat
+  ground, posture, friction, ramps, obstacles); results in `ros2_ws/results/`.
+- `hexapod_hardware` (P6, first stage, Dec 2026): ros2_control plugin for the
+  real robot (RPi5 + 24-channel UART servo board + 18 x TD-8135MG, open loop),
+  a servo calibration tool, the Pico IMU node, and Xbox gamepad teleop.
+  Manual control only, see `src/hexapod_hardware/README.md`. Not yet
+  tested on the real robot.
+
+**Not implemented yet:**
+- `hexapod_perception` / `hexapod_state_estimation` terrain features (P2;
+  state_estimation already publishes `/state/attitude`)
+- foot limit switches and e-stop on the real robot; D435i not wired in yet
 - the learned gait-selection model itself (P4: trained on P3's dataset,
   not yet collected)
 
@@ -93,6 +100,15 @@ Or leave it on `AUTO` (the default) and let `hexapod_gait_selector`'s
 rule-based baseline choose -- though until `hexapod_perception` and
 `hexapod_state_estimation` (P2) exist, nothing publishes
 `/terrain_features` yet, so AUTO currently has no real input to react to.
+
+## Real robot (manual control)
+
+```bash
+ros2 run hexapod_hardware servo_calibrate.py --port /dev/ttyUSB0   # once, robot on a stand
+ros2 launch hexapod_bringup real.launch.py                          # hold LB on the Xbox pad to move
+```
+
+Details, wiring and the safety notes are in `src/hexapod_hardware/README.md`.
 
 ## Known CAD quirk
 

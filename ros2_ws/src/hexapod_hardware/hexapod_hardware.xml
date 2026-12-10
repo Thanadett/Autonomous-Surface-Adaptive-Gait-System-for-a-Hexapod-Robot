@@ -1,0 +1,7 @@
+<library path="hexapod_hardware">
+  <class name="hexapod_hardware/HexapodSystem"
+         type="hexapod_hardware::HexapodSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>18 open-loop hobby servos on the 24-channel UART servo board (#chPusTms protocol).</description>
+  </class>
+</library>

@@ -33,9 +33,21 @@ physical_properties:
   auxiliary_imu_mass_kg: 0.01
   auxiliary_camera_mass_kg: 0.05
 
+# TD-8135MG (180 deg). Seller datasheets (Tiankong / Bot'n Roll / SharingWin):
+# 32.7 kg.cm, 0.32 s/60deg @4.8 V; 35.2 kg.cm, 0.22 s/60deg @8.4 V (SharingWin
+# quotes the same figures @7.2 V); stall 2.6-2.8 A @4.8 V, 3.4-3.8 A at the
+# high-voltage point; 500-2500 us, neutral 1500 us, dead band 5 us, 56 g.
+# The 6.0 V values are linear interpolations (TODO(verify) on the bench) and
+# match servo_effort / servo_velocity in urdf/hexapod_params.xacro, which is what
+# the simulation and hexapod_evaluation actually use. Nothing reads this block.
 servo:
+  model: TD-8135MG
   rated_voltage: 6.0
-  stall_torque_kg_cm: 20.0
-  maximum_torque_nm: 1.961
-  speed_sec_per_60deg: 0.16
-  maximum_velocity_rad_s: 6.545
+  stall_torque_kg_cm: 33.5
+  maximum_torque_nm: 3.29
+  speed_sec_per_60deg: 0.287
+  maximum_velocity_rad_s: 3.65
+  pulse_min_us: 500
+  pulse_max_us: 2500
+  pulse_neutral_us: 1500
+  stall_current_a_at_6v: 3.2   # interpolated, per servo
