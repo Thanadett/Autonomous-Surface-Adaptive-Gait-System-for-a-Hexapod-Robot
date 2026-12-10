@@ -14,7 +14,8 @@
 ## บริบทโปรเจกต์
 - นักศึกษาปี 4 วิศวกรรมหุ่นยนต์และปัญญาประดิษฐ์ อาจารย์ที่ปรึกษา อ.ดร.พงศ์ศิริ บริจินดากุล
 - Hexapod ที่สลับท่าเดินแบบปรับตัวได้แบบเรียลไทม์ (Tripod / Ripple / Wave) ตามภูมิประเทศ
-- เซนเซอร์: Depth Camera (D435i), IMU (BNO055), Limit Switch ปลายขา 6 ข้าง; คอมพิวเตอร์ RPi 5
+- เซนเซอร์: Depth Camera (D435i), IMU (ICM20948 + LPS22HB ผ่าน Pico 2W; แทน BNO055 ตั้งแต่ 10 ธ.ค.), Limit Switch ปลายขา 6 ข้าง (ยังไม่ติดตั้ง); คอมพิวเตอร์ RPi 5 (ช่วงทดลองแรกรันบนโน้ตบุ๊ก)
+- ขับเซอร์โว: TD-8135MG × 18 ผ่านบอร์ด servo 24 ช่อง V3.0 (UART 115200, open loop; แทน PCA9685 ตั้งแต่ 10 ธ.ค.); ควบคุม manual ด้วยจอย Xbox
 - AI: CNN (รับรู้พื้นจาก Depth) + RL (contextual bandit / offline RL) เลือก Gait, ความสูงลำตัว, ความสูงยกเท้า, ความเร็ว; ระดับข้อต่อใช้ Gait generator + analytic IK
 - โทน: ภาษาทางการ คงศัพท์เทคนิคภาษาอังกฤษ; โค้ดแยกโมดูล (sensor interface / gait controller / decision model) และระบุข้อควรระวังด้าน real-time/latency
 
@@ -27,5 +28,6 @@
 | แผนการทดลองฮาร์ดแวร์ H0–H8 (รายละเอียด H1–H3) | ร่าง, อยู่ใน Sheet | `docs/project_notes/2026-12-01_hardware_plan_H0-H8.md` |
 | แผนข้อมูลฝึก AI / ลดจำนวน trial | ข้อเสนอ | `docs/project_notes/2026-12-04_ai_data_plan.md` |
 | **แผนฮาร์ดแวร์ฉบับแนะนำ Core/Full (ล่าสุด, รวม H3b)** | Sheet Core + Full สร้างแล้ว, ค่า [ข้อเสนอ] รอยืนยัน | `docs/project_notes/2026-12-04_hardware_plan_core_full.md` |
+| **ฮาร์ดแวร์ชุดปัจจุบัน + ขั้นแรกของหุ่นจริง (manual control)** | โค้ดเสร็จ ทดสอบกับ serial จำลองแล้ว ยังไม่ได้ทดสอบบนหุ่นจริง (branch `p6-manual-hardware`) | `docs/project_notes/2026-12-10_hardware_bringup.md` |
 
 เอกสารรอง (การแก้เล่ม, สไลด์นำเสนอ, IS-PAIR abstract, ประวัติการจำลองรายวัน) อยู่ใน Project บน Claude app เท่านั้น

@@ -27,8 +27,8 @@
 | แรงดันเซอร์โว | 6.0 V | effort 3.29 N·m, velocity 3.65 rad/s = **ประมาณเชิงเส้น** ระหว่างจุด datasheet 4.8 V (32.7 kg·cm, 0.32 s/60°) และ 8.4 V (35.2 kg·cm, 0.22 s/60°) เพราะไม่มีจุด 6 V ที่เผยแพร่ ต้องยืนยันด้วยการวัด; stall 2.8 A @4.8 V, 3.8 A @8.4 V |
 | แบตเตอรี่ | BT LiPo 3S 11.1 V 7200 mAh 80C, XT60, 45 × 138 × 32 mm, 402 g (ก้อนเดียว) | อยู่**ภายในโครงลำตัว** ร่องกลาง (พื้น z −17 mm) ตามยาวแกน x (ปรับ 25 ก.ย. 17:30 ตามผู้ใช้; เดิมวางใต้ลำตัว) |
 | จ่ายไฟ | PCB ออกแบบเอง: regulator 6.0 V 2 ตัวแยกกันสำหรับเซอร์โว + BEC 5 V ให้ RPi 5 | มวล PCB ~65 g เป็นค่าประมาณ |
-| บอร์ดขับเซอร์โว | PCA9685 × 2 ผ่าน I2C (แทน Mini Maestro) | PWM 50–333 Hz; ยังไม่จำลอง latency I2C |
-| IMU | BNO055 แยก ติดกึ่งกลางลำตัว | 100 Hz (fusion), noise จาก datasheet Bosch: accel 150 µg/√Hz → 0.0104 m/s², gyro 0.014 °/s/√Hz → 0.0017 rad/s (แบนด์วิดท์ noise 50 Hz) |
+| บอร์ดขับเซอร์โว | ~~PCA9685 × 2 ผ่าน I2C~~ → **บอร์ด servo 24 ช่อง V3.0 ผ่าน UART (10 ธ.ค. 2569)** | ดู `2026-12-10_hardware_bringup.md` |
+| IMU | ~~BNO055~~ → **ICM20948 + LPS22HB ผ่าน Pico 2W (10 ธ.ค. 2569)**; noise model ใน Gazebo ยังเป็นของ BNO055 | 100 Hz (fusion), noise จาก datasheet Bosch: accel 150 µg/√Hz → 0.0104 m/s², gyro 0.014 °/s/√Hz → 0.0017 rad/s (แบนด์วิดท์ noise 50 Hz) |
 | Depth camera | D435i ขอบหน้าบนลำตัว **ก้ม 28°** (คำนวณ) | 424 × 240 @ 30 fps, HFOV 87° (VFOV 56.5°), 0.105–3.0 m; มองพื้นตั้งแต่ 0.21–0.25 m หน้า base_link ถึงขอบฟ้า ครอบคลุมช่วง look-ahead 0.3–1.0 m ทุก stance 70–135 mm (margin ~8° สำหรับลำตัวเอียง); Min-Z ที่ 424 × 240 ≈ 0.105 m (datasheet), ที่ความละเอียดสูงสุด ~0.28 m |
 | ปลายเท้า | พิมพ์ TPU | มวล TPU 1.21 g/cm³; `foot_mu` คง 1.0 เพื่อให้พื้นเป็นตัวแปรควบคุมใน E3 (μ จริงของ TPU = หัวข้อ Sim-to-Real) |
 | การพิมพ์ | Bambu Lab A1, หัว 0.4 mm, 4 walls, honeycomb 40% | fill factor ต่อชิ้น 0.64–1.00 จาก shell model (t = 1.5 mm) |
@@ -65,7 +65,7 @@
 2. วัดแรงบิดและความเร็วเซอร์โวที่ 6.0 V จริง (ตอนนี้ประมาณเชิงเส้น)
 3. ชั่งชิ้นพิมพ์และอุปกรณ์จริงแล้วแก้ `tools/mass_budget.yaml` (fill factor/มวล, RPi 5 + cooler, PCB, D435i ~72 g ยังไม่ยืนยันจาก datasheet)
 4. หาความสัมพันธ์ระหว่าง servo neutral (1500 µs) กับท่าศูนย์ของ URDF เพื่อตั้ง joint limit
-5. ตำแหน่งจริงของ BNO055, bracket กล้อง (ยืนยันมุม 28° และขาหน้าไม่บังภาพ), layout ถาดอุปกรณ์ใต้ลำตัว
+5. ตำแหน่งจริงของ IMU (ICM20948 บน Pico 2W), bracket กล้อง (ยืนยันมุม 28° และขาหน้าไม่บังภาพ), layout ถาดอุปกรณ์ใต้ลำตัว
 6. รัน gen.py ใหม่ด้วย STEP (เครื่อง Windows) เพื่อได้ CoM/inertia ต่อชิ้นที่แม่นยำ แล้วรัน mass_budget.py
 7. ผู้ใช้ต้องลบเอง: `ros2_ws/build/`, `ros2_ws/install/` (ของเก่า) และไฟล์ draft-1 ใน `src/hexapod_description` (config/*.yaml เก่า 3 ไฟล์, rviz/hexapod.rviz, urdf/feet.xacro, ros2_control.xacro, hexapod.canonical.urdf, urdf/cad/, meshes/visual/*.STL 19 ไฟล์) และ `scripts/generate_cad_urdf.py`
 

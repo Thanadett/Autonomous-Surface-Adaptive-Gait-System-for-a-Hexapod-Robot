@@ -150,7 +150,7 @@ def generate_launch_description():
         package="rviz2",
         executable="rviz2",
         arguments=["-d", PathJoinSubstitution(
-            [FindPackageShare("hexapod_description"), "rviz", "hexapod.rviz"])],
+            [FindPackageShare("hexapod_description"), "rviz", "display.rviz"])],
         condition=IfCondition(LaunchConfiguration("use_rviz")),
         output="screen",
     )
