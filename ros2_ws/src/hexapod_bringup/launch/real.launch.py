@@ -49,7 +49,10 @@ def generate_launch_description():
             "calibration_file",
             default_value=PathJoinSubstitution([FindPackageShare("hexapod_hardware"), "config", "calibration.yaml"]),
             description="servo calibration written by servo_calibrate.py"),
-        DeclareLaunchArgument("max_velocity", default_value="2.0",
+        # 3.3 rad/s = 0.9 x the servo's 3.65 rad/s at 6 V: the gait design limit
+        # (gait.yaml). Tripod at 100 % (0.10 m/s) peaks at ~3.2 rad/s, so the
+        # earlier 2.0 clipped the stride at top speed (12 Dec 2026).
+        DeclareLaunchArgument("max_velocity", default_value="3.3",
                               description="per-joint slew limit in HexapodSystem (rad/s)"),
         DeclareLaunchArgument("initial_gait", default_value="tripod", description="tripod | ripple | wave"),
         DeclareLaunchArgument("use_joy", default_value="false",
