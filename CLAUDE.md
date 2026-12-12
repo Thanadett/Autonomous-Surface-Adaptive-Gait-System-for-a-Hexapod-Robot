@@ -28,6 +28,6 @@
 | แผนการทดลองฮาร์ดแวร์ H0–H8 (รายละเอียด H1–H3) | ร่าง, อยู่ใน Sheet | `docs/project_notes/2026-12-01_hardware_plan_H0-H8.md` |
 | แผนข้อมูลฝึก AI / ลดจำนวน trial | ข้อเสนอ | `docs/project_notes/2026-12-04_ai_data_plan.md` |
 | **แผนฮาร์ดแวร์ฉบับแนะนำ Core/Full (ล่าสุด, รวม H3b)** | Sheet Core + Full สร้างแล้ว, ค่า [ข้อเสนอ] รอยืนยัน | `docs/project_notes/2026-12-04_hardware_plan_core_full.md` |
-| **ฮาร์ดแวร์ชุดปัจจุบัน + ขั้นแรกของหุ่นจริง (manual control)** | calibrate ครบ 18 ข้อต่อ, ใช้งานได้บนหุ่นจริงแล้ว (12 ธ.ค.) ด้วย teleop คีย์บอร์ด (`g`/`t` เปลี่ยน gait); ข้อจำกัดหุ่นจริง: ลำตัว ≥ 85 mm, ยกเท้า ≤ 35 mm; บอร์ดเคยหลุดจาก USB ยังไม่ทราบสาเหตุ (branch `p6-manual-hardware`) | `docs/project_notes/2026-12-10_hardware_bringup.md` |
+| **ฮาร์ดแวร์ชุดปัจจุบัน + ขั้นแรกของหุ่นจริง (manual control)** | calibrate ครบ 18 ข้อต่อ, ใช้งานได้บนหุ่นจริงแล้ว (12 ธ.ค.) ด้วย teleop คีย์บอร์ด (`g`/`t` เปลี่ยน gait); ข้อจำกัดหุ่นจริง: ลำตัว ≥ 85 mm, ยกเท้า ≤ 35 mm; USB ของบอร์ดหลุดตอนเดิน (EMI) จึง**ใช้ ESP32 → UART 115200 เป็นค่าเริ่มต้น เดินได้ไม่หลุด** (`esp32_servo_bridge/`); `max_velocity` 3.3 rad/s (branch `p6-manual-hardware`) | `docs/project_notes/2026-12-10_hardware_bringup.md` |
 
 เอกสารรอง (การแก้เล่ม, สไลด์นำเสนอ, IS-PAIR abstract, ประวัติการจำลองรายวัน) อยู่ใน Project บน Claude app เท่านั้น
