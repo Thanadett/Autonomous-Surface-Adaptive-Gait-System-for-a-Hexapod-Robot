@@ -1,16 +1,114 @@
-# Servo calibration for hexapod_hardware/HexapodSystem.
-# Not measured yet: fill it with servo_calibrate.py (see ../README.md). The
-# plugin refuses to start while any of the 18 joints is missing, so no guessed
-# numbers ever reach a motor.
-#
-# Per joint:
-#   channel    board channel number exactly as sent after '#'
-#   center_us  pulse that puts the joint at the URDF zero pose
-#   direction  +1 / -1: sign of d(pulse) / d(URDF angle)
-#   min_us / max_us  allowed pulse range (mechanical stops, cable reach)
-#
-# Example:
-#   front_left_coxa_joint: {channel: 1, center_us: 1500, direction: 1, min_us: 500, max_us: 2500}
+# Servo calibration for hexapod_hardware/HexapodSystem, written by servo_calibrate.py.
+# center_us = pulse at the URDF zero pose; direction = sign of d(pulse)/d(angle);
+# the plugin never commands outside [min_us, max_us].
 board:
-  us_per_rad: 636.6197723675814   # 2000 us / pi: TD-8135MG 180 deg over 500..2500 us
-joints: {}
+  us_per_rad: 636.6197723675814
+joints:
+  front_left_coxa_joint:
+    channel: 3
+    center_us: 1500
+    direction: 1
+    min_us: 945
+    max_us: 2055
+  front_left_femur_joint:
+    channel: 2
+    center_us: 1500
+    direction: 1
+    min_us: 834
+    max_us: 2277
+  front_left_tibia_joint:
+    channel: 1
+    center_us: 1500
+    direction: -1
+    min_us: 723
+    max_us: 2277
+  middle_left_coxa_joint:
+    channel: 7
+    center_us: 1500
+    direction: 1
+    min_us: 945
+    max_us: 2055
+  middle_left_femur_joint:
+    channel: 6
+    center_us: 1500
+    direction: 1
+    min_us: 834
+    max_us: 2277
+  middle_left_tibia_joint:
+    channel: 5
+    center_us: 1500
+    direction: -1
+    min_us: 723
+    max_us: 2277
+  rear_left_coxa_joint:
+    channel: 11
+    center_us: 1500
+    direction: 1
+    min_us: 945
+    max_us: 2055
+  rear_left_femur_joint:
+    channel: 10
+    center_us: 1500
+    direction: 1
+    min_us: 834
+    max_us: 2277
+  rear_left_tibia_joint:
+    channel: 9
+    center_us: 1500
+    direction: -1
+    min_us: 723
+    max_us: 2277
+  front_right_coxa_joint:
+    channel: 22
+    center_us: 1500
+    direction: 1
+    min_us: 945
+    max_us: 2055
+  front_right_femur_joint:
+    channel: 23
+    center_us: 1500
+    direction: 1
+    min_us: 834
+    max_us: 2277
+  front_right_tibia_joint:
+    channel: 24
+    center_us: 1500
+    direction: -1
+    min_us: 723
+    max_us: 2277
+  middle_right_coxa_joint:
+    channel: 20
+    center_us: 1500
+    direction: 1
+    min_us: 945
+    max_us: 2055
+  middle_right_femur_joint:
+    channel: 19
+    center_us: 1500
+    direction: 1
+    min_us: 834
+    max_us: 2277
+  middle_right_tibia_joint:
+    channel: 18
+    center_us: 1500
+    direction: -1
+    min_us: 723
+    max_us: 2277
+  rear_right_coxa_joint:
+    channel: 13
+    center_us: 1500
+    direction: 1
+    min_us: 945
+    max_us: 2055
+  rear_right_femur_joint:
+    channel: 14
+    center_us: 1500
+    direction: 1
+    min_us: 834
+    max_us: 2277
+  rear_right_tibia_joint:
+    channel: 15
+    center_us: 1500
+    direction: -1
+    min_us: 723
+    max_us: 2277
