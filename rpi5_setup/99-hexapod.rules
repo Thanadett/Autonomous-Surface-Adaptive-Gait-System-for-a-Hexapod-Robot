@@ -1,0 +1,10 @@
+# Stable names for the hexapod's serial devices on the RPi 5.
+# Installed by setup_rpi5.sh to /etc/udev/rules.d/99-hexapod.rules.
+
+# Servo board: RPi 5 UART0 TX = GPIO14 (header pin 8) -> board RX (TTL).
+# Needs dtparam=uart0=on in /boot/firmware/config.txt.
+KERNEL=="ttyAMA0", SYMLINK+="hexapod_servo", GROUP="dialout", MODE="0660"
+
+# Pico 2W running MicroPython (USB VID:PID 2e8a:0005) with the ICM20948/LPS22HB IMU.
+# Only one MicroPython board may be plugged in; with two, both get this name.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e8a", ATTRS{idProduct}=="0005", SYMLINK+="hexapod_imu", GROUP="dialout", MODE="0660"
