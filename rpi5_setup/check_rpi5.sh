@@ -11,10 +11,15 @@ ok()  { echo "  OK   $*"; }
 bad() { echo "  FAIL $*"; FAIL=1; }
 
 echo "== servo board UART"
-if pinctrl get 14 2>/dev/null | grep -qi 'txd0\|uart0_tx'; then ok "GPIO14 = UART0 TX"; else bad "GPIO14 is not UART0 TX: $(pinctrl get 14 2>&1)"; fi
+# pinctrl is not packaged for Ubuntu: fall back to debugfs (needs sudo).
+if command -v pinctrl >/dev/null; then mux=$(pinctrl get 14 2>&1)
+else mux=$(sudo grep -h '^pin 14 ' /sys/kernel/debug/pinctrl/*rp1*/pinmux-pins 2>&1); fi
+if grep -qi 'txd0\|uart0' <<<"$mux"; then ok "GPIO14 = UART0"; else bad "GPIO14 is not UART0: $mux"; fi
 [[ -e /dev/hexapod_servo ]] && ok "/dev/hexapod_servo -> $(readlink -f /dev/hexapod_servo)" || bad "/dev/hexapod_servo missing (setup_rpi5.sh, reboot)"
 [[ -w /dev/ttyAMA0 ]] && ok "/dev/ttyAMA0 writable" || bad "/dev/ttyAMA0 not writable (group dialout, log in again)"
-if grep -q 'console=ttyAMA0' /boot/firmware/cmdline.txt; then bad "console=ttyAMA0 in cmdline.txt"; else ok "no console on ttyAMA0"; fi
+if grep -q 'ttyAMA0' /proc/consoles; then bad "kernel console on ttyAMA0 (cmdline.txt, reboot)"; else ok "no kernel console on ttyAMA0"; fi
+users=$(sudo fuser /dev/ttyAMA0 2>/dev/null | xargs)
+if [[ -n "$users" ]]; then bad "ttyAMA0 held by pid(s) $users: $(ps -o comm= -p "${users// /,}" | xargs)"; else ok "ttyAMA0 free"; fi
 
 echo "== Pico 2W IMU"
 if [[ -e /dev/hexapod_imu ]]; then
