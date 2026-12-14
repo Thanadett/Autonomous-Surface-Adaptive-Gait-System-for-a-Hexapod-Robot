@@ -161,7 +161,13 @@
 - **เตรียมชุดติดตั้งแล้ว (14 ธ.ค.) รวม Pico 2W + IMU บน RPi 5:** `rpi5_setup/` (`setup_rpi5.sh`, `check_rpi5.sh`, udev `99-hexapod.rules`) และ `hexapod_bringup/launch/rpi5.launch.py`
   - udev: `/dev/hexapod_servo` (= `ttyAMA0`), `/dev/hexapod_imu` (Pico MicroPython 2e8a:0005)
   - `rpi5.launch.py` = `real.launch.py` กับ `servo_port:=/dev/hexapod_servo use_imu:=true imu_port:=/dev/hexapod_imu use_rviz:=false`
-  - ยังไม่ได้รันบน RPi 5 (ตอนเตรียม `rpi5.local` ไม่ตอบ); ทิศการติดตั้ง IMU บนลำตัวยังเป็น `imu_rpy = 0 0 0` ต้องวัดจริง
+- **ติดตั้งบน RPi 5 แล้ว (14 ธ.ค.):** repo `~/Autonomous-Surface-Adaptive-Gait-System-for-a-Hexapod-Robot` branch `p6-manual-hardware`; rosdep + build ครบ 11 แพ็กเกจ; รีบูตแล้ว `check_rpi5.sh` ผ่านทุกข้อ
+  - **พบว่า Ubuntu ใช้ ttyAMA0 เป็น console:** `enable_uart=1` ทำให้ `console=serial0` กลายเป็น `console=ttyAMA0` และมี `serial-getty@ttyAMA0` (login prompt) จับพอร์ต → ลบออกจาก `cmdline.txt` และ mask getty แล้ว (สำรอง `.bak-hexapod`)
+  - GPIO14 เป็น uart0 อยู่แล้ว (`enable_uart=1`); เพิ่ม `dtparam=uart0=on` ไว้ด้วย
+  - Pico 2W (MicroPython 1.29.0, RP2350) → `/dev/hexapod_imu`; สายเส้นแรกเป็นสายชาร์จอย่างเดียว ต้องเปลี่ยนสาย; I2C เจอ 0x68 (ICM20948) และ 0x5c (LPS22HB)
+  - `pico_imu_node.py` บน RPi 5: `/imu/data_raw` ≈ 49.5 Hz, accel ตอนวางนิ่ง ≈ (0.87, −0.57, 9.93) m/s²
+  - ไฟเลี้ยง RPi 5: `get_throttled = 0x0`
+  - **ยังไม่ได้:** สั่ง servo ผ่าน ttyAMA0 (`check_rpi5.sh --wiggle`), รัน `rpi5.launch.py` เต็ม, เดินเพื่อดูการหลุด; ทิศการติดตั้ง IMU บนลำตัวยังเป็น `imu_rpy = 0 0 0` ต้องวัดจริง
 - ข้อควรระวัง: ไฟเลี้ยง RPi 5 (5 V/5 A) ควรแยกจากไฟ servo; Pico (IMU) และ D435i ยังเป็น USB ใกล้ servo; กราวด์ยังไม่ isolate
 
 ## ความเร็วเดินบนหุ่นจริง (12 ธ.ค. 2569)
