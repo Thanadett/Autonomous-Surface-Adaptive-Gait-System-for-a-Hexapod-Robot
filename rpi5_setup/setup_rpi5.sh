@@ -63,8 +63,11 @@ fi
 
 if [[ $BUILD -eq 1 ]]; then
   echo "== 4. rosdep + build"
+  # ROS's setup.bash reads unset variables, so -u is off while sourcing it.
+  set +u
   # shellcheck disable=SC1091
   source /opt/ros/jazzy/setup.bash
+  set -u
   sudo apt-get update
   sudo apt-get install -y python3-rosdep python3-colcon-common-extensions python3-serial python3-yaml
   [[ -f /etc/ros/rosdep/sources.list.d/20-default.list ]] || sudo rosdep init
