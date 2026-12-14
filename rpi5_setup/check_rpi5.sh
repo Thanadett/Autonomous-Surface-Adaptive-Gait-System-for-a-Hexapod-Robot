@@ -13,7 +13,7 @@ bad() { echo "  FAIL $*"; FAIL=1; }
 echo "== servo board UART"
 # pinctrl is not packaged for Ubuntu: fall back to debugfs (needs sudo).
 if command -v pinctrl >/dev/null; then mux=$(pinctrl get 14 2>&1)
-else mux=$(sudo grep -h '^pin 14 ' /sys/kernel/debug/pinctrl/*rp1*/pinmux-pins 2>&1); fi
+else mux=$(sudo sh -c "grep -h '^pin 14 ' /sys/kernel/debug/pinctrl/*rp1*/pinmux-pins" 2>&1); fi  # glob as root
 if grep -qi 'txd0\|uart0' <<<"$mux"; then ok "GPIO14 = UART0"; else bad "GPIO14 is not UART0: $mux"; fi
 [[ -e /dev/hexapod_servo ]] && ok "/dev/hexapod_servo -> $(readlink -f /dev/hexapod_servo)" || bad "/dev/hexapod_servo missing (setup_rpi5.sh, reboot)"
 [[ -w /dev/ttyAMA0 ]] && ok "/dev/ttyAMA0 writable" || bad "/dev/ttyAMA0 not writable (group dialout, log in again)"
@@ -40,8 +40,10 @@ fi
 
 echo "== ROS"
 if [[ -f "$REPO/ros2_ws/install/setup.bash" ]]; then
+  set +u  # ROS's setup.bash reads unset variables
   # shellcheck disable=SC1091
   source /opt/ros/jazzy/setup.bash && source "$REPO/ros2_ws/install/setup.bash"
+  set -u
   ros2 pkg prefix hexapod_hardware >/dev/null 2>&1 && ok "hexapod_hardware built" || bad "hexapod_hardware not found"
   ros2 pkg prefix imu_filter_madgwick >/dev/null 2>&1 && ok "imu_filter_madgwick installed" || bad "imu_filter_madgwick missing (rosdep)"
 else
