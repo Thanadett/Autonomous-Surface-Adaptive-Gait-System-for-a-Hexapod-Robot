@@ -1,5 +1,5 @@
 """Keyboard teleop for the hexapod: publishes /cmd_vel, /stance_height_command
-and /gesture_command.
+and /gesture_command, and calls /set_gait_mode.
 
 A terminal can't report key releases, so movement keys *latch*: the last
 direction keeps being republished at `rate_hz` (well inside locomotion_node's
@@ -18,6 +18,8 @@ from geometry_msgs.msg import Twist
 from rclpy.node import Node
 from std_msgs.msg import Float64, String
 
+from hexapod_interfaces.srv import SetGaitMode
+
 HELP = """
 Hexapod keyboard teleop
 -----------------------
@@ -28,6 +30,8 @@ Hexapod keyboard teleop
   + / - : speed up / down (10%..100% of the limits)
   r / f : stance height up / down
   1 / 2 / 3 : gesture bow / wave / sway
+  g     : next gait: tripod -> ripple -> wave (MANUAL:<gait>)
+  t     : gait mode AUTO (gait_selector chooses)
   x or Ctrl-C : quit
 """
 
@@ -42,6 +46,7 @@ MOVES = {
     " ": (0.0, 0.0, 0.0),
 }
 GESTURES = {"1": "bow", "2": "wave", "3": "sway"}
+GAITS = ("tripod", "ripple", "wave")
 
 
 class TeleopKeyboard(Node):
@@ -55,6 +60,10 @@ class TeleopKeyboard(Node):
         self.declare_parameter("min_stance_height_m", 0.060)
         self.declare_parameter("max_stance_height_m", 0.135)
         self.declare_parameter("rate_hz", 20.0)
+        # starting speed as a fraction of the limits (real.launch.py: 0.3 for the first tests)
+        self.declare_parameter("speed_fraction", 0.5)
+        # where the "g" cycle starts; match locomotion_node's initial_gait
+        self.declare_parameter("initial_gait", "tripod")
 
         self.max_x = float(self.get_parameter("max_linear_x_m_s").value)
         self.max_y = float(self.get_parameter("max_linear_y_m_s").value)
@@ -65,11 +74,14 @@ class TeleopKeyboard(Node):
         self.max_height = float(self.get_parameter("max_stance_height_m").value)
 
         self.direction = (0.0, 0.0, 0.0)
-        self.speed = 0.5
+        self.speed = min(1.0, max(0.1, float(self.get_parameter("speed_fraction").value)))
+        initial = str(self.get_parameter("initial_gait").value)
+        self.gait_index = GAITS.index(initial) if initial in GAITS else 0
 
         self.cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
         self.height_pub = self.create_publisher(Float64, "/stance_height_command", 10)
         self.gesture_pub = self.create_publisher(String, "/gesture_command", 10)
+        self.gait_client = self.create_client(SetGaitMode, "/set_gait_mode")
         self.create_timer(1.0 / float(self.get_parameter("rate_hz").value), self.publish_command)
 
     def publish_command(self) -> None:
@@ -99,7 +111,21 @@ class TeleopKeyboard(Node):
         elif key in GESTURES:
             self.direction = MOVES[" "]
             self.gesture_pub.publish(String(data=GESTURES[key]))
+        elif key == "g":
+            self.gait_index = (self.gait_index + 1) % len(GAITS)
+            self.request_gait_mode(f"MANUAL:{GAITS[self.gait_index]}")
+        elif key == "t":
+            self.request_gait_mode("AUTO")
         return True
+
+    def request_gait_mode(self, mode: str) -> None:
+        """Async call so the key loop never blocks; the reply arrives via spin_once."""
+        if not self.gait_client.service_is_ready():
+            print("\r/set_gait_mode is not available (is locomotion_node running?)    ", end="", flush=True)
+            return
+        future = self.gait_client.call_async(SetGaitMode.Request(mode=mode))
+        future.add_done_callback(lambda f: print(
+            f"\rgait mode {mode}: {f.result().message if f.result() else 'no reply'}    ", end="", flush=True))
 
     def stop(self) -> None:
         self.direction = MOVES[" "]

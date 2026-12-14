@@ -1,14 +1,22 @@
-"""Real robot stack: servo board via ros2_control, locomotion_node, Xbox gamepad
-teleop and, optionally, the Pico IMU and RViz. Runs on any Ubuntu 24.04 + Jazzy
+"""Real robot stack: servo board via ros2_control, locomotion_node, keyboard or
+Xbox gamepad teleop and, optionally, the Pico IMU and RViz. Runs on any Ubuntu 24.04 + Jazzy
 machine the boards are plugged into (first tests: the development laptop;
 later: the RPi5 on the robot, with use_rviz:=false).
 
-    ros2 launch hexapod_bringup real.launch.py
-    ros2 launch hexapod_bringup real.launch.py servo_port:=/dev/ttyUSB0 use_imu:=true
+    ros2 launch hexapod_bringup real.launch.py servo_port:=/dev/ttyACM0
+    ros2 launch hexapod_bringup real.launch.py servo_port:=/dev/ttyACM0 use_imu:=true imu_port:=...
+
+Keyboard teleop (default) needs its own terminal, so it is not started here:
+
+    ros2 run hexapod_locomotion teleop_keyboard --ros-args \
+        -p min_stance_height_m:=0.085 -p speed_fraction:=0.3
+
+Movement keys latch until space; quitting it (x) sends a stop. use_joy:=true starts
+the Xbox gamepad teleop instead (hold LB to move).
 
 Before the first run: calibrate every joint with
 `ros2 run hexapod_hardware servo_calibrate.py` (hexapod_hardware/README.md) and
-start with the robot on a stand. Hold LB on the gamepad to move.
+start with the robot on a stand.
 
 use_rviz:=true opens RViz on this machine (shows the *commanded* pose: the board
 has no feedback). On the RPi5, run RViz on another machine with the same
@@ -23,6 +31,15 @@ from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
+# Reach limits of the real robot (calibration 11 Dec 2026): the femur hits the frame
+# at +75 deg (knee up), so calibration.yaml stops it at +70 deg. With the planner's
+# feet, a body lower than ~85 mm or a step higher than ~35 mm asks the femur for more
+# than that (80 mm / 20 mm step -> 70 deg, 70 mm -> 82 deg, 100 mm / 50 mm -> 79 deg)
+# and the hardware plugin would clamp it, so the feet would not follow the plan.
+# 85 mm / 35 mm keeps the femur at <= ~65 deg. Simulation and gait.yaml keep 70-135 mm.
+REAL_MIN_STANCE_HEIGHT_M = 0.085
+REAL_MAX_STEP_HEIGHT_M = 0.035
+
 
 def generate_launch_description():
     args = [
@@ -32,10 +49,14 @@ def generate_launch_description():
             "calibration_file",
             default_value=PathJoinSubstitution([FindPackageShare("hexapod_hardware"), "config", "calibration.yaml"]),
             description="servo calibration written by servo_calibrate.py"),
-        DeclareLaunchArgument("max_velocity", default_value="2.0",
+        # 3.3 rad/s = 0.9 x the servo's 3.65 rad/s at 6 V: the gait design limit
+        # (gait.yaml). Tripod at 100 % (0.10 m/s) peaks at ~3.2 rad/s, so the
+        # earlier 2.0 clipped the stride at top speed (12 Dec 2026).
+        DeclareLaunchArgument("max_velocity", default_value="3.3",
                               description="per-joint slew limit in HexapodSystem (rad/s)"),
         DeclareLaunchArgument("initial_gait", default_value="tripod", description="tripod | ripple | wave"),
-        DeclareLaunchArgument("use_joy", default_value="true", description="start joy_node + teleop_joy"),
+        DeclareLaunchArgument("use_joy", default_value="false",
+                              description="start joy_node + teleop_joy (default: keyboard teleop in its own terminal)"),
         DeclareLaunchArgument("joy_device_id", default_value="0"),
         DeclareLaunchArgument("speed_fraction", default_value="0.3",
                               description="starting gamepad speed as a fraction of the gait limits"),
@@ -91,7 +112,9 @@ def generate_launch_description():
         executable="locomotion_node",
         parameters=[
             PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
-            {"initial_gait": LaunchConfiguration("initial_gait")},
+            {"initial_gait": LaunchConfiguration("initial_gait"),
+             "min_stance_height_m": REAL_MIN_STANCE_HEIGHT_M,
+             "max_step_height_m": REAL_MAX_STEP_HEIGHT_M},
         ],
         output="screen",
         emulate_tty=True,  # line-buffered Python logs (see sim.launch.py)
@@ -112,7 +135,8 @@ def generate_launch_description():
         executable="teleop_joy",
         parameters=[
             {"initial_gait": LaunchConfiguration("initial_gait"),
-             "speed_fraction": ParameterValue(LaunchConfiguration("speed_fraction"), value_type=float)},
+             "speed_fraction": ParameterValue(LaunchConfiguration("speed_fraction"), value_type=float),
+             "min_stance_height_m": REAL_MIN_STANCE_HEIGHT_M},
         ],
         condition=IfCondition(LaunchConfiguration("use_joy")),
         output="screen",
