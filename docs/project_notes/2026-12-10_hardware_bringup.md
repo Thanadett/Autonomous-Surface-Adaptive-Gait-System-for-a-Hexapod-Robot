@@ -150,6 +150,20 @@
   - **ผู้ใช้ยืนยันว่ารัน ROS ผ่าน ESP32 ที่ 115200 ใช้งานได้** → ใช้เป็นค่าเริ่มต้นแทน 9600
   - ผลวิเคราะห์ด้านล่างที่อิง 9600 (ประมาณ 7 ครั้ง/วินาที) จึงไม่ใช่ข้อจำกัดแล้ว
 
+## สั่งบอร์ดจาก UART ของ RPi 5 โดยตรง (14 ธ.ค. 2569, ต่อสายแล้ว ยังไม่ทดสอบ)
+- ผู้ใช้ตัดสินใจให้ RPi 5 ส่งคำสั่งไปบอร์ดเองแทน ESP32 (ข้อเสนอ Pico ตัดทิ้ง)
+- ต่อสาย: **ขา 8 (GPIO14, TXD0) → RX (TTL) ของบอร์ด**, ขา 6 (GND) → GND; ไม่ต่อ TX ของบอร์ดกลับ (กัน 5 V เข้า GPIO 3.3 V)
+  - เดิมต่อที่ GPIO27 (ขา 13) แต่ขานั้นไม่มี UART ใน overlay มาตรฐานของ RPi 5 จึงย้ายมาที่ขา 8
+- ตั้งค่า: `dtparam=uart0=on` ใน `/boot/firmware/config.txt` → `/dev/ttyAMA0` (console debug ของ RPi 5 อยู่ที่ `ttyAMA10`); user อยู่ในกลุ่ม `dialout`
+- ไม่ต้องแก้โค้ด ROS และไม่ต้องรวมคำสั่งแบบ ESP32: ที่ 115200 บรรทัด 18 ช่อง (~140 byte) ใช้ ~12 ms < รอบ 20 ms
+  - รัน `real.launch.py servo_port:=/dev/ttyAMA0`
+- ESP32 ยังเป็นค่าเริ่มต้นจนกว่าทางนี้จะเดินได้ไม่หลุด
+- **เตรียมชุดติดตั้งแล้ว (14 ธ.ค.) รวม Pico 2W + IMU บน RPi 5:** `rpi5_setup/` (`setup_rpi5.sh`, `check_rpi5.sh`, udev `99-hexapod.rules`) และ `hexapod_bringup/launch/rpi5.launch.py`
+  - udev: `/dev/hexapod_servo` (= `ttyAMA0`), `/dev/hexapod_imu` (Pico MicroPython 2e8a:0005)
+  - `rpi5.launch.py` = `real.launch.py` กับ `servo_port:=/dev/hexapod_servo use_imu:=true imu_port:=/dev/hexapod_imu use_rviz:=false`
+  - ยังไม่ได้รันบน RPi 5 (ตอนเตรียม `rpi5.local` ไม่ตอบ); ทิศการติดตั้ง IMU บนลำตัวยังเป็น `imu_rpy = 0 0 0` ต้องวัดจริง
+- ข้อควรระวัง: ไฟเลี้ยง RPi 5 (5 V/5 A) ควรแยกจากไฟ servo; Pico (IMU) และ D435i ยังเป็น USB ใกล้ servo; กราวด์ยังไม่ isolate
+
 ## ความเร็วเดินบนหุ่นจริง (12 ธ.ค. 2569)
 - ผู้ใช้เห็นว่าเดินช้ามากแม้ตั้ง 100% และ coxa ขยับน้อย
 - **วัดด้วยพอร์ตจำลอง** (`real.launch.py` กับ pty, เดินหน้า 10 s, จำลองการรวมคำสั่งของ ESP32 ที่ 9600):
