@@ -391,3 +391,69 @@ def test_tilt_correction_follows_the_slope_plane_during_stance() -> None:
             assert abs(target[2] + k * target[0] - planner.nominal_feet[leg][2]) < 1e-4, leg
             xs[leg].append(target[0])
     assert max(max(v) - min(v) for v in xs.values()) > 0.01   # the feet did travel along x
+
+
+# -- swing profiles (comparison in simulation, 15 Dec 2026) ----------------------
+
+@pytest.mark.parametrize("profile", ["matched_quintic", "rectangular", "trapezoidal", "sinusoidal", "cycloid", "bezier"])
+def test_swing_profiles_start_and_end_on_the_stance_line(profile) -> None:
+    from hexapod_locomotion.trajectory import vector_foot_trajectory
+
+    for duty in (0.5, 2 / 3, 5 / 6):
+        phases = np.linspace(0.0, 1.0, 20001)
+        feet = np.array([vector_foot_trajectory(p, (1.0, 0.0), 0.02, duty, profile) for p in phases])
+        assert np.max(np.abs(np.diff(feet, axis=0))) < 5e-3          # position continuous (a jump ~0.1+)
+        assert np.isclose(feet[:, 2].max(), 0.02, atol=1e-4)          # apex = step height
+        assert np.all(feet[:, 2] >= -1e-9)                            # never below the ground
+        assert np.max(np.abs(feet[:, 0])) < 0.65                      # bounded overshoot
+
+
+def test_unknown_swing_profile_is_rejected(robot: CadRobotKinematics) -> None:
+    from hexapod_locomotion.trajectory import vector_foot_trajectory
+
+    with pytest.raises(ValueError):
+        vector_foot_trajectory(0.9, (1.0, 0.0), 0.02, 0.5, "zigzag")
+    with pytest.raises(ValueError):
+        CadWalkingPlanner(robot, WalkingSettings(swing_profile="zigzag"))
+
+
+def test_swing_profile_switch_waits_for_stance_and_never_jumps(robot: CadRobotKinematics) -> None:
+    switched = CadWalkingPlanner(robot, WalkingSettings(), "tripod")
+    reference = CadWalkingPlanner(robot, WalkingSettings(), "tripod")
+    for _ in range(40):
+        switched.update((0.02, 0.0, 0.0), 0.02)
+        reference.update((0.02, 0.0, 0.0), 0.02)
+    swinging = [leg for leg in LEGS if switched.leg_in_swing[leg]]
+    assert swinging
+    fast = switched.cycle_time_of("tripod")
+    assert switched.set_swing_profile("rectangular")
+    assert not switched.set_swing_profile("zigzag")
+    switched.update((0.02, 0.0, 0.0), 0.02)
+    reference.update((0.02, 0.0, 0.0), 0.02)
+    # legs already in the air finish the old shape: same targets as without the switch
+    # (up to the slower phase rate of the stretched cycle)
+    assert all(switched._leg_profile[leg] == "matched_quintic" for leg in swinging)
+    for leg in LEGS:
+        assert np.linalg.norm(switched.last_targets[leg] - reference.last_targets[leg]) < 0.002
+    assert fast < switched.cycle_time_of("tripod") < fast * 1.02     # ramped, not stepped
+    for _ in range(400):
+        switched.update((0.02, 0.0, 0.0), 0.02)
+    assert set(switched._leg_profile.values()) == {"rectangular"}
+    assert np.isclose(switched.cycle_time_of("tripod"), fast * 2.55)
+
+
+def test_swing_profile_switch_keeps_feet_on_their_paths(robot: CadRobotKinematics) -> None:
+    """Per-tick foot motion right through a switch stays within what walking itself does."""
+    planner = CadWalkingPlanner(robot, WalkingSettings(), "tripod")
+    def worst_step(ticks):
+        worst = 0.0
+        for _ in range(ticks):
+            before = {leg: planner.last_targets[leg].copy() for leg in LEGS}
+            planner.update((0.02, 0.0, 0.0), 0.02)
+            worst = max(worst, max(np.linalg.norm(planner.last_targets[l] - before[l]) for l in LEGS))
+        return worst
+    worst_step(60)
+    baseline = worst_step(100)
+    for profile in ("rectangular", "matched_quintic", "trapezoidal", "bezier", "cycloid", "sinusoidal"):
+        planner.set_swing_profile(profile)
+        assert worst_step(300) <= baseline * 1.05

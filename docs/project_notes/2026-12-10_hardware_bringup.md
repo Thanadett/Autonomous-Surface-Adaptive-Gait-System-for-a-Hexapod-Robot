@@ -161,8 +161,36 @@
 - **เตรียมชุดติดตั้งแล้ว (14 ธ.ค.) รวม Pico 2W + IMU บน RPi 5:** `rpi5_setup/` (`setup_rpi5.sh`, `check_rpi5.sh`, udev `99-hexapod.rules`) และ `hexapod_bringup/launch/rpi5.launch.py`
   - udev: `/dev/hexapod_servo` (= `ttyAMA0`), `/dev/hexapod_imu` (Pico MicroPython 2e8a:0005)
   - `rpi5.launch.py` = `real.launch.py` กับ `servo_port:=/dev/hexapod_servo use_imu:=true imu_port:=/dev/hexapod_imu use_rviz:=false`
-  - ยังไม่ได้รันบน RPi 5 (ตอนเตรียม `rpi5.local` ไม่ตอบ); ทิศการติดตั้ง IMU บนลำตัวยังเป็น `imu_rpy = 0 0 0` ต้องวัดจริง
+- **ติดตั้งบน RPi 5 แล้ว (14 ธ.ค.):** repo `~/Autonomous-Surface-Adaptive-Gait-System-for-a-Hexapod-Robot` branch `p6-manual-hardware`; rosdep + build ครบ 11 แพ็กเกจ; รีบูตแล้ว `check_rpi5.sh` ผ่านทุกข้อ
+  - **พบว่า Ubuntu ใช้ ttyAMA0 เป็น console:** `enable_uart=1` ทำให้ `console=serial0` กลายเป็น `console=ttyAMA0` และมี `serial-getty@ttyAMA0` (login prompt) จับพอร์ต → ลบออกจาก `cmdline.txt` และ mask getty แล้ว (สำรอง `.bak-hexapod`)
+  - GPIO14 เป็น uart0 อยู่แล้ว (`enable_uart=1`); เพิ่ม `dtparam=uart0=on` ไว้ด้วย
+  - Pico 2W (MicroPython 1.29.0, RP2350) → `/dev/hexapod_imu`; สายเส้นแรกเป็นสายชาร์จอย่างเดียว ต้องเปลี่ยนสาย; I2C เจอ 0x68 (ICM20948) และ 0x5c (LPS22HB)
+  - `pico_imu_node.py` บน RPi 5: `/imu/data_raw` ≈ 49.5 Hz, accel ตอนวางนิ่ง ≈ (0.87, −0.57, 9.93) m/s²
+  - ไฟเลี้ยง RPi 5: `get_throttled = 0x0`
+  - **สั่ง servo ผ่าน ttyAMA0 ได้แล้ว:** `joint_sweep.py --port /dev/hexapod_servo` ขยับครบ 18 ข้อ (ผู้ใช้ยืนยัน); ครั้งแรกไม่ขยับทั้งที่ตัวนับ tx ของ UART0 เพิ่ม (`/proc/tty/driver/ttyAMA`) จึงเป็นปัญหาฝั่งสาย/ไฟของบอร์ด ซึ่งผู้ใช้แก้แล้ว
+  - โน้ตบุ๊ก (172.20.10.4) กับ RPi 5 (172.20.10.2) วงเดียวกัน `ROS_DOMAIN_ID=69` ค้นหากันเจอ: หุ่นรันบน RPi 5, teleop/RViz รันบนโน้ตบุ๊ก
+  - **ยังไม่ได้:** รัน `rpi5.launch.py` เต็ม, เดินเพื่อดูการหลุด; ~~ทิศการติดตั้ง IMU บนลำตัวยังเป็น `imu_rpy = 0 0 0` ต้องวัดจริง~~ วัดแล้ว 15 ธ.ค. (ดูหัวข้อ "ทิศการติดตั้ง IMU")
 - ข้อควรระวัง: ไฟเลี้ยง RPi 5 (5 V/5 A) ควรแยกจากไฟ servo; Pico (IMU) และ D435i ยังเป็น USB ใกล้ servo; กราวด์ยังไม่ isolate
+
+## ทิศการติดตั้ง IMU บนหุ่นจริง (15 ธ.ค. 2569)
+- รัน `rpi5.launch.py` บน RPi 5 ครบชุดแล้ว (servo + IMU), RViz บนโน้ตบุ๊ก
+- **พบ:** `real.launch.py` สร้าง URDF ด้วย `use_sensors:=false` จึงไม่มี `imu_link` ใน TF (comment เดิมบอกว่ามี) → RViz ทิ้ง `/imu/data` ทั้งหมด
+  - แก้: `real.launch.py` ส่ง static TF `body_link → imu_link` เมื่อ `use_imu:=true` (arg `imu_xyz`, `imu_rpy`)
+- **yaw ของ Madgwick ใช้ไม่ได้** (`use_mag: false`): ค่าเริ่มต้นเท่ากับทิศที่บอร์ดเอียง (≈ −40°) ไม่ใช่ทิศหุ่น; `state_estimator` ใช้แค่ roll/pitch จึงไม่กระทบ
+- วัดด้วย accel ดิบ (ยกด้านหน้า / ยกด้านซ้าย / หมุน 180°, 2 รอบ):
+  - ยกด้านหน้า → ax เพิ่ม, ยกด้านซ้าย → ay เพิ่ม: **แกน IMU ตรงกับ `body_link` (yaw = 0)** ความเบี้ยวที่เห็น 2.5–10° เป็นความคลาดเคลื่อนจากการยกด้วยมือ
+  - ก่อน/หลังหมุน 180°: เอียงคงที่ roll ≈ −4.5°, pitch ≈ −5.0° (รอบแรก −6.3°/−4.4°), พื้นเอียง < 1.5°; ผู้ใช้ยืนยันว่า**บอร์ด IMU เอียง ไม่ใช่ลำตัว**
+  - ท่าราบเปลี่ยนได้ ~1° หลังยกแล้ววางใหม่ (เท้า/servo ไม่กลับท่าเดิมเป๊ะ)
+- **ตัดสินใจ (ผู้ใช้เลือก):** เก็บค่าไว้เฉพาะหุ่นจริง — `REAL_IMU_RPY = "-0.0785 -0.0873 0.0"` ใน `real.launch.py` (xacro / Gazebo คง `0 0 0`)
+  - `state_estimator_node` มีพารามิเตอร์ใหม่ `mount_rpy` หมุน gyro/accel เข้าแกน `body_link` ก่อน filter; `real.launch.py` ส่ง `imu_rpy` ชุดเดียวกับ TF
+  - ตรวจแล้ว: หลังแก้ `/state/attitude` ตอนวางราบ ≈ roll 0.3°, pitch −0.2° (ก่อนแก้ ≈ −4.5°/−5°)
+- **IMU หันตรงหน้าหุ่นใน RViz (15 ธ.ค.):** ซอร์ส `imu_filter_madgwick` (`stateless_orientation.cpp`) ตอนไม่มี mag ใช้ "เหนือ" สมมติ `E = (A.y, A.x, 0)` จาก accel แรก → yaw ตั้งต้นสุ่มตามทิศที่บอร์ดเอียง
+  - `state_estimator_node` พารามิเตอร์ `publish_body_imu` (เปิดใน `real.launch.py`) → `/imu/body` (frame `body_link`): หัก `mount_rpy` ออก, yaw = 0 ที่ข้อความแรก; ตั้งใหม่ด้วย service `/state_estimator_node/zero_yaw` (`std_srvs/Trigger`)
+  - RViz: Imu display ที่ `/imu/body` ผู้ใช้ยืนยันว่าตรงหน้าหุ่นแล้ว
+- **yaw drift:** gyro z เหลือ bias 0.078°/s หลัง calibrate 2 s ตอนเริ่ม (ช่วงเดียวกับที่ servo ขยับเข้าท่ายืน) → yaw ลอย ~20° ใน 4 นาที
+  - `pico_imu_node.py` เพิ่ม `gyro_bias_tracking` (ค่าเริ่มต้นเปิด): ทุก ~1 s ถ้า gyro นิ่ง (sd < 0.008 rad/s และห่าง bias ≤ 0.01 rad/s) ขยับ bias เข้าหาค่าเฉลี่ย 20%
+  - วัดหลังแก้: หุ่นนิ่ง 90 s yaw อยู่ในช่วง 0.14–0.38° (เดิมจะลอย ~8°); ขณะเดิน/หมุน bias ไม่ถูกปรับ; หมุนช้ากว่า 0.57°/s นาน ๆ จะถูกเรียนเป็น bias
+- ถ้าถอดหรือย้ายบอร์ด IMU ต้องวัดใหม่ (กลับมาอ่าน accel ตอนวางราบ ก่อน/หลังหมุน 180°)
 
 ## ความเร็วเดินบนหุ่นจริง (12 ธ.ค. 2569)
 - ผู้ใช้เห็นว่าเดินช้ามากแม้ตั้ง 100% และ coxa ขยับน้อย
@@ -200,5 +228,60 @@
    - วัดแรงบิดและความเร็วของ servo ที่ 6 V
    - แก้ `tools/mass_budget.yaml` ให้ตรงกับบอร์ดและ IMU ชุดใหม่ (เดิมคิดมวลของ PCA9685 และ BNO055)
    - เปลี่ยน noise model ของ IMU ใน Gazebo จาก BNO055 เป็น ICM20948
+
+## การปรับฮาร์ดแวร์รอบใหม่ (ผู้ใช้แจ้ง 15 ธ.ค. 2569, กำลังดำเนินการ)
+| หัวข้อ | การตัดสินใจ | สถานะ |
+|---|---|---|
+| ระยะยก femur | แก้ชิ้นส่วนให้ femur ยกได้ถึง **+90°** (เดิมชนเฟรมที่ +75°, calibration จำกัด +70°) | กำลังทำ; มุมชนจริงหลังพิมพ์ยังไม่ได้วัด |
+| น้ำหนักขา | ปรับชิ้นส่วนเล็กน้อยเพื่อลดน้ำหนัก **ขนาดและความยาวข้อต่อเท่าเดิม** (femur 80 / tibia 130 mm) | กำลังทำ; ยังไม่ได้ชั่ง |
+| แรงดัน servo | ปรับจาก 6.0 V เป็น**ประมาณ 7.2 V** | กำลังทำ; datasheet ที่หาได้ขัดกันเอง (บางแหล่งสูงสุด 7.2 V บางแหล่ง 8.4 V) จึงเลือกค่าที่ไม่เกินทั้งสองแหล่ง |
+
+ผลที่คาดไว้ (คำนวณ ยังไม่ได้วัด):
+- **femur +90°:** มุม femur ที่ต้องใช้ขึ้นกับระยะเท้าต่ำกว่าลำตัว (ความสูงลำตัว − ความสูงยกเท้า) เท่านั้น (ระยะวางเท้าปัจจุบัน 80 mm จากแกน femur)
+  - 65 mm → 62.6°, 57 mm → 70.1°, 50 mm → 76.7°, 45 mm → 81.5°, 40 mm → 86.2°, 35 mm → 90.8°
+  - ถ้าเว้นระยะจากจุดชน 5° เหมือนเดิม (จำกัด +85°) จะใช้ได้ถึงเท้าต่ำกว่าลำตัว ~41 mm → ลำตัว 85 mm + ยก 35 mm, ลำตัว 70 mm + ยก 20 mm ใช้ได้ทั้งหมด (เดิมต้องการ ≥ 57 mm)
+  - `calibration.yaml` femur `max_us` ปัจจุบัน 2277 (= +70°); +85° ≈ 2444 µs, +90° = 2500 µs (ขอบ servo)
+- **7.2 V (ประมาณเชิงเส้นระหว่างจุด datasheet 4.8 V และ 8.4 V):** แรงบิด 34.4 kg·cm = 3.37 N·m (+2%), ความเร็ว 0.253 s/60° = **4.13 rad/s (+13%)**
+  - ความเร็วข้อต่อเป็นตัวจำกัดความเร็วเดินและการยกเท้าสูง (ดู `2026-12-15_swing_profiles.md`) จึงคาดว่ารอบเดินสั้นลงได้ประมาณ 12% ที่ระยะเผื่อ 90% เท่าเดิม
+  - ข้อควรระวัง: ถ้าค่าสูงสุดจริงคือ 7.2 V จะใช้งานที่ขีดสูงสุดพอดี ไม่มีระยะเผื่อ; กระแส stall ต่อตัวจะสูงขึ้น (2.8 A @4.8 V → 3.8 A @8.4 V) ต้องตรวจว่า regulator 2 ตัวจ่ายได้ และวัดอุณหภูมิ servo หลังเดินต่อเนื่อง
+
+สิ่งที่ต้องแก้เมื่อได้ค่าจริง (ยังไม่แก้ รอค่าจากการวัด):
+1. femur: วัดมุมชนใหม่ → แก้ `max_us` ของ femur ทั้ง 6 ใน `hexapod_hardware/config/calibration.yaml` และ `REAL_MIN_STANCE_HEIGHT_M` / `REAL_MAX_STEP_HEIGHT_M` ใน `real.launch.py` (ควรเปลี่ยนเป็นเงื่อนไข ลำตัว − ยกเท้า ≥ ค่าที่ได้ แทนสองค่าแยกกัน)
+2. servo 7.2 V: วัดความเร็ว (จับเวลาหมุน 60° ทั้งไม่มีโหลดและตอนยืน) → แก้ `servo_velocity` / `servo_effort` ใน `hexapod_description/urdf/hexapod_params.xacro`, `max_velocity` ใน `real.launch.py` (ตอนนี้ 3.3 rad/s), แล้วคำนวณ `cadence.py` TABLE, `SWING_PROFILE_SCALE` และ cycle time ใน `gait.yaml` ใหม่
+3. น้ำหนัก: ชั่งชิ้นส่วนใหม่ → แก้ `tools/mass_budget.yaml` แล้วรัน `mass_budget.py`
+4. หลังข้อ 1–3: รัน E2 ชุดสั้นในการจำลองเทียบกับผลเดิม
+
+### ผลจำลองด้วยค่าประมาณ (15 ธ.ค. 2569, branch `exp/servo-7v2-estimate` commit `8e85e73`, worktree `~/49x_Hexapod_exp_servo7v2`)
+ยังเป็น**ค่าประมาณ** (servo interpolate ไม่ได้วัด, มวลเดิม 4.15 kg, femur ในการจำลองไม่มีขีดจำกัด 70° อยู่แล้ว)
+
+servo 4.13 rad/s: หารอบเดินสั้นที่สุดที่ความเร็วข้อต่อ ≤ 90% (3.72 rad/s) ทุกคำสั่งถึง 0.12 m/s และลำตัว 70–135 mm → tripod 0.95 → 0.89 s, ripple 1.30 → 1.14 s, wave 2.40 → 2.16 s, `max_linear` 0.10 → 0.12 m/s, คำนวณตาราง cadence ใหม่; ตรวจซ้ำ peak 3.71 rad/s (ทุก gait × ลำตัว 85/100/135 × ยก 20/35/50 mm)
+
+ความเร็วสูงสุดใน Gazebo (matched_quintic, flat_world, ลำตัว 100 mm; 6.0 V = ผล 15 ธ.ค. ที่คำสั่ง 100 mm/s, 7.2 V = คำสั่ง 150 mm/s):
+
+| Gait | ยกเท้า | 6.0 V (mm/s) | 7.2 V ประมาณ (mm/s) | เพิ่ม |
+|---|---|---|---|---|
+| Tripod | 20 mm | 90.0 | 99.3 | +10% |
+| Tripod | 35 mm | 74.2 | 82.6 | +11% |
+| Ripple | 20 mm | 58.9 | 66.2 | +12% |
+| Ripple | 35 mm | 42.4 | 47.8 | +13% |
+| Wave | 20 mm | 26.3 | 29.2 | +11% |
+| Wave | 35 mm | 17.6 | 20.1 | +14% |
+
+- ไม่ล้ม ไม่มี IK failure, drift ≤ 0.3 mm/s, tilt ≤ 0.6°; ได้ใกล้สัดส่วนความเร็ว servo (+13%)
+- Tripod 20 mm ที่ 6.0 V ถูกจำกัดด้วย `max_linear` 0.10 m/s ด้วย ส่วนเพิ่มจึงรวมผลของการขยายเพดานคำสั่งเป็น 0.12
+
+femur +85° (offline, planner + IK ของ URDF จริง, tripod 4 คำสั่งที่ 0.1 m/s, มุม femur สูงสุดขณะเดิน; IK✗ = เกินระยะเอื้อมของขา ไม่เกี่ยวกับ femur):
+
+| ลำตัว \ ยกเท้า | 20 | 30 | 35 | 40 | 50 mm |
+|---|---|---|---|---|---|
+| 70 mm | 81.8 | IK✗ | IK✗ | IK✗ | IK✗ |
+| 75 mm | 75.8 | 86.2 | IK✗ | IK✗ | IK✗ |
+| 80 mm | 70.1 | 80.3 | 85.6 | IK✗ | IK✗ |
+| 85 mm | 64.6 | 74.7 | 79.9 | 85.1 | IK✗ |
+| 90 mm | 59.5 | 69.3 | 74.4 | 79.5 | IK✗ |
+| 100 mm | 49.8 | 59.1 | 63.9 | 68.9 | 79.0 |
+
+- ขีดจำกัด +70° (ปัจจุบัน): ใช้ได้เมื่อ ลำตัว − ยกเท้า ≥ ~60 mm (เช่น 85/20, 90/30, 100/40)
+- ขีดจำกัด +85° (หลังแก้ ถ้าชนที่ 90°): ใช้ได้เมื่อ ลำตัว − ยกเท้า ≥ ~50 mm → ลำตัวต่ำสุด 70 mm (ยก 20), 85 mm ยกได้ 35 mm, 100 mm ยกได้ 50 mm; ช่องที่เหลือติด IK (ระยะเอื้อม) ไม่ใช่ femur
 
 แหล่งอ้างอิง: [Tiankong RC TD-8135MG](https://www.tiankongrc.com/sale-51835036-tiankongrc-td-8135mg-35kg-360-degree-continuous-rotation-servo-digital-coreless-500-s-2500-s-large-t.html), [SharingWin TD-8135MG](https://sharingwin.com/product/35kg-digital-waterproof-rc-servo-copy/)

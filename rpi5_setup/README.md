@@ -12,7 +12,7 @@
 - ไฟเลี้ยง RPi 5 ควรเป็น 5 V/5 A แยกจากไฟ servo 6 V (กราวด์ร่วม); `check_rpi5.sh` ดู under-voltage ให้
 
 ## ติดตั้ง (ครั้งเดียว บน RPi 5: Ubuntu 24.04 + ROS 2 Jazzy)
-    git clone <repo> ~/49x_Hexapod && cd ~/49x_Hexapod && git checkout p6-manual-hardware
+    cd <repo> && git pull                # บน RPi 5 ตัวนี้: ~/Autonomous-Surface-Adaptive-Gait-System-for-a-Hexapod-Robot
     ./rpi5_setup/setup_rpi5.sh          # UART0, udev, dialout, rosdep, colcon build (ใช้เวลานาน)
     sudo reboot
     ./rpi5_setup/check_rpi5.sh          # ตรวจพอร์ต, ขา GPIO14, Pico ตอบ, ROS build, ไฟเลี้ยง
@@ -22,12 +22,13 @@
 | ไฟล์ | แก้อะไร |
 |---|---|
 | `/boot/firmware/config.txt` | เพิ่ม `dtparam=uart0=on` (สำรองเป็น `.bak-hexapod`) |
-| `/boot/firmware/cmdline.txt` | ลบ `console=ttyAMA0` ถ้ามี (`console=serial0` = ขา debug `ttyAMA10` ไม่แตะ) |
+| `/boot/firmware/cmdline.txt` | ลบ `console=serial0` / `console=ttyAMA0` (สำรองเป็น `.bak-hexapod`): บน Ubuntu `enable_uart=1` ทำให้ serial0 = `ttyAMA0` ข้อความ kernel จะไปที่บอร์ด servo |
+| `serial-getty@ttyAMA0` | mask (login prompt บนพอร์ตเดียวกับบอร์ด); login ใช้ ssh หรือจอ (tty1) |
 | `/etc/udev/rules.d/99-hexapod.rules` | `/dev/hexapod_servo`, `/dev/hexapod_imu` (Pico MicroPython 2e8a:0005) |
 | กลุ่ม `dialout` | เพิ่ม user |
 
 ## รันหุ่น
-    source /opt/ros/jazzy/setup.bash && source ~/49x_Hexapod/ros2_ws/install/setup.bash
+    source /opt/ros/jazzy/setup.bash && source <repo>/ros2_ws/install/setup.bash
     ros2 launch hexapod_bringup rpi5.launch.py                  # servo + IMU (/imu/data, /state/attitude)
     ros2 launch hexapod_bringup rpi5.launch.py use_imu:=false   # ไม่มี Pico
 

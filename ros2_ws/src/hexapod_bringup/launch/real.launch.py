@@ -21,9 +21,20 @@ start with the robot on a stand.
 use_rviz:=true opens RViz on this machine (shows the *commanded* pose: the board
 has no feedback). On the RPi5, run RViz on another machine with the same
 ROS_DOMAIN_ID instead.
+
+With use_imu:=true a static transform body_link -> imu_link is published (the URDF
+here is built with use_sensors:=false, so it has no imu_link), and state_estimator_node
+gets the same imu_rpy as mount_rpy, so /state/attitude is the body's tilt, not the
+board's. imu_xyz defaults to hexapod_params.xacro; imu_rpy defaults to REAL_IMU_RPY
+(the measured mounting of the real board; Gazebo keeps the xacro's 0 0 0). Override
+with e.g.  imu_rpy:="0 0 1.5708"  (roll pitch yaw, rad).
 """
+import os
+import re
+
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, RegisterEventHandler
+from launch.actions import DeclareLaunchArgument, OpaqueFunction, RegisterEventHandler
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
@@ -39,6 +50,52 @@ from launch_ros.substitutions import FindPackageShare
 # 85 mm / 35 mm keeps the femur at <= ~65 deg. Simulation and gait.yaml keep 70-135 mm.
 REAL_MIN_STANCE_HEIGHT_M = 0.085
 REAL_MAX_STEP_HEIGHT_M = 0.035
+
+# How the Pico IMU board sits on the real body (measured 15 Dec 2026, robot standing on a
+# near-level floor, read before and after turning it 180 deg to cancel the floor slope):
+# axes match body_link (+x front, +y left, +z up: lifting the front raised ax, the left
+# side raised ay) and the board itself is tilted roll -4.5 deg, pitch -5.0 deg (the
+# user confirmed the board, not the body, is tilted). Real robot only: the xacro's
+# imu_rpy (Gazebo) stays 0 0 0.
+REAL_IMU_RPY = "-0.0785 -0.0873 0.0"
+
+
+def _xacro_property(name, default):
+    """Value of <xacro:property name=...> in hexapod_params.xacro (the URDF's own IMU pose)."""
+    path = os.path.join(get_package_share_directory("hexapod_description"), "urdf", "hexapod_params.xacro")
+    with open(path) as f:
+        m = re.search(r'<xacro:property\s+name="%s"\s+value="([^"]*)"' % re.escape(name), f.read())
+    return m.group(1) if m else default
+
+
+def _imu_nodes(context):
+    """body_link -> imu_link and state_estimator_node, both from the imu_xyz / imu_rpy arguments."""
+    def three(arg):
+        vals = LaunchConfiguration(arg).perform(context).split()
+        if len(vals) != 3:
+            raise ValueError(f"{arg} needs 3 numbers, got {vals!r}")
+        return [str(float(v)) for v in vals]
+    x, y, z = three("imu_xyz")
+    roll, pitch, yaw = three("imu_rpy")
+    return [Node(
+        package="tf2_ros",
+        executable="static_transform_publisher",
+        name="imu_static_tf",
+        arguments=["--frame-id", "body_link", "--child-frame-id", "imu_link",
+                   "--x", x, "--y", y, "--z", z, "--roll", roll, "--pitch", pitch, "--yaw", yaw],
+        condition=IfCondition(LaunchConfiguration("use_imu")),
+        output="screen",
+    ), Node(
+        package="hexapod_state_estimation",
+        executable="state_estimator_node",
+        # publish_body_imu: /imu/body = orientation in body_link, heading zeroed at start
+        # (RViz: Imu display on /imu/body; re-zero with ros2 service call
+        # /state_estimator_node/zero_yaw std_srvs/srv/Trigger).
+        parameters=[{"mount_rpy": [float(roll), float(pitch), float(yaw)], "publish_body_imu": True}],
+        condition=IfCondition(LaunchConfiguration("use_imu")),
+        output="screen",
+        emulate_tty=True,
+    )]
 
 
 def generate_launch_description():
@@ -63,6 +120,10 @@ def generate_launch_description():
         DeclareLaunchArgument("use_imu", default_value="false",
                               description="Pico IMU -> Madgwick -> /imu/data -> state_estimator (/state/attitude)"),
         DeclareLaunchArgument("imu_port", default_value="/dev/ttyACM0"),
+        DeclareLaunchArgument("imu_xyz", default_value=_xacro_property("imu_xyz", "0 0 0"),
+                              description="IMU position in body_link (m), default from hexapod_params.xacro"),
+        DeclareLaunchArgument("imu_rpy", default_value=REAL_IMU_RPY,
+                              description="IMU board mounting roll pitch yaw in body_link (rad), measured on the real robot"),
         DeclareLaunchArgument("use_rviz", default_value="false", description="open RViz on this machine"),
     ]
 
@@ -156,18 +217,12 @@ def generate_launch_description():
         package="imu_filter_madgwick",
         executable="imu_filter_madgwick_node",
         name="imu_filter",
-        # publish_tf off: imu_link already hangs off body_link in the URDF tree.
+        # publish_tf off: body_link -> imu_link comes from imu_static_tf (_imu_nodes)
+        # (the URDF here has no imu_link: use_sensors:=false).
         parameters=[{"use_mag": False, "world_frame": "enu", "publish_tf": False}],
         remappings=[("imu/data_raw", "/imu/data_raw"), ("imu/mag", "/imu/mag"), ("imu/data", "/imu/data")],
         condition=IfCondition(LaunchConfiguration("use_imu")),
         output="screen",
-    )
-    state_estimator = Node(
-        package="hexapod_state_estimation",
-        executable="state_estimator_node",
-        condition=IfCondition(LaunchConfiguration("use_imu")),
-        output="screen",
-        emulate_tty=True,
     )
 
     rviz = Node(
@@ -181,5 +236,5 @@ def generate_launch_description():
 
     return LaunchDescription(args + [
         robot_state_publisher, control_node, spawner, start_locomotion,
-        joy, teleop, imu, imu_filter, state_estimator, rviz,
+        joy, teleop, imu, imu_filter, OpaqueFunction(function=_imu_nodes), rviz,
     ])

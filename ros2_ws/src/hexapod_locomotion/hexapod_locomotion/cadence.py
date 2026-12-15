@@ -51,6 +51,22 @@ TABLE = {
 }
 
 
+# Extra cycle stretch per swing profile (trajectory.SWING_PROFILES), on top of TABLE.
+# TABLE was computed with matched_quintic; the other shapes move the joints faster
+# (rectangular: lift and carry in a quarter / half of the swing) or slower. Factor =
+# worst ratio of peak joint speed vs matched_quintic over tripod/ripple/wave, steps
+# 20 and 35 mm, body 100 mm, commands up to 0.1 m/s / 0.4 rad/s (offline planner
+# sweep, 15 Dec 2026), rounded up. Sinusoidal is slower than matched -> 1.0.
+SWING_PROFILE_SCALE = {
+    "matched_quintic": 1.0,
+    "rectangular": 2.55,
+    "trapezoidal": 1.50,
+    "sinusoidal": 1.0,
+    "cycloid": 1.30,
+    "bezier": 1.45,
+}
+
+
 def max_step_height_for(stance_m: float, absolute_max_m: float = 0.05) -> float:
     """Highest step the legs can reach at this body height (IK sweep: 20 mm at 70 mm,
     40 mm at 85 mm, 50 mm from 100 mm up); linear in between, conservative."""

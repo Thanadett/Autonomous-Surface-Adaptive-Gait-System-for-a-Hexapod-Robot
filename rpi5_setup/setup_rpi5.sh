@@ -31,14 +31,21 @@ if ! grep -q '^dtparam=uart0=on' "$CONFIG"; then
 else
   echo "   already on"
 fi
-# A login console on ttyAMA0 would send text to the servo board.
-if grep -q 'console=ttyAMA0' "$CMDLINE"; then
+# A console on ttyAMA0 would send kernel messages and a login prompt to the
+# servo board. With enable_uart=1 (Ubuntu's default) the firmware turns
+# console=serial0 into console=ttyAMA0, so both forms are removed. Login stays
+# on tty1 and over ssh.
+if grep -qE 'console=(serial0|ttyAMA0)' "$CMDLINE"; then
   sudo cp "$CMDLINE" "$CMDLINE.bak-hexapod"
-  sudo sed -i -E 's/console=ttyAMA0,[0-9]+ ?//' "$CMDLINE"
-  echo "   removed console=ttyAMA0 from cmdline.txt"
+  sudo sed -i -E 's/console=(serial0|ttyAMA0),[0-9]+ ?//g' "$CMDLINE"
+  echo "   removed the serial console from cmdline.txt (backup: $CMDLINE.bak-hexapod)"
   NEED_REBOOT=1
 fi
-# On the RPi 5, serial0 is the separate debug connector (ttyAMA10), so console=serial0 is fine.
+if [[ "$(systemctl is-enabled serial-getty@ttyAMA0.service 2>/dev/null)" != "masked" ]]; then
+  sudo systemctl stop serial-getty@ttyAMA0.service 2>/dev/null || true
+  sudo systemctl mask serial-getty@ttyAMA0.service
+  echo "   masked serial-getty@ttyAMA0 (login prompt on the servo UART)"
+fi
 
 echo "== 2. udev rules"
 sudo install -m 0644 "$REPO/rpi5_setup/99-hexapod.rules" /etc/udev/rules.d/99-hexapod.rules
@@ -56,8 +63,11 @@ fi
 
 if [[ $BUILD -eq 1 ]]; then
   echo "== 4. rosdep + build"
+  # ROS's setup.bash reads unset variables, so -u is off while sourcing it.
+  set +u
   # shellcheck disable=SC1091
   source /opt/ros/jazzy/setup.bash
+  set -u
   sudo apt-get update
   sudo apt-get install -y python3-rosdep python3-colcon-common-extensions python3-serial python3-yaml
   [[ -f /etc/ros/rosdep/sources.list.d/20-default.list ]] || sudo rosdep init

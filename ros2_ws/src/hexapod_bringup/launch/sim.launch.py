@@ -22,6 +22,10 @@ def generate_launch_description():
     gait_arg = DeclareLaunchArgument(
         "initial_gait", default_value="tripod", description="tripod | ripple | wave"
     )
+    swing_arg = DeclareLaunchArgument(
+        "swing_profile", default_value="matched_quintic",
+        description="matched_quintic | rectangular | trapezoidal | sinusoidal | cycloid | bezier",
+    )
     camera_arg = DeclareLaunchArgument(
         "use_camera", default_value="true",
         description="false: no depth-camera rendering (faster; E2/E3 runs), also skips the point-cloud nodes",
@@ -151,7 +155,11 @@ def generate_launch_description():
         executable="locomotion_node",
         parameters=[
             PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
-            {"use_sim_time": True, "initial_gait": LaunchConfiguration("initial_gait")},
+            {
+                "use_sim_time": True,
+                "initial_gait": LaunchConfiguration("initial_gait"),
+                "swing_profile": LaunchConfiguration("swing_profile"),
+            },
         ],
         output="screen",
         # Without this, Python's stdout is block-buffered when it isn't a
@@ -186,6 +194,7 @@ def generate_launch_description():
         [
             world_arg,
             gait_arg,
+            swing_arg,
             camera_arg,
             camera_visual_arg,
             x_arg,

@@ -45,4 +45,8 @@ locomotion_node:
     # IK solver: analytic (closed form, default since E1) | dls (original damped
     # least squares). See hexapod_locomotion/planner.py WalkingSettings.
     ik_solver: analytic
+    # Swing path shape: matched_quintic (validated default) | rectangular | trapezoidal | sinusoidal |
+    # cycloid | bezier. The others are for comparison in simulation (trajectory.py);
+    # /swing_profile_command (std_msgs/String) switches it at run time.
+    swing_profile: matched_quintic
     trajectory_topic: /hexapod_controller/joint_trajectory

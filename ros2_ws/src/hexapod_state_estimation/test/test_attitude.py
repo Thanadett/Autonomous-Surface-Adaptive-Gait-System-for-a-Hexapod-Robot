@@ -32,3 +32,36 @@ def test_gyro_carries_fast_motion_and_accel_noise_is_filtered() -> None:
         ax, ay, az = _accel(rate * 0.5, 0)
         f.update(k * 0.01, (0, 0, 0), (ax + 1.0, ay, az))
     assert abs(math.degrees(f.pitch)) < 1.5
+
+
+def test_tilted_mount_is_removed_by_rotating_into_body() -> None:
+    from hexapod_state_estimation.attitude import mount_rotation, rotate_to_body
+    g = 9.81
+    # Body level, board mounted at roll -4.5 deg / pitch -5.0 deg: the board sees "up" as R^T (0, 0, g).
+    r = mount_rotation(math.radians(-4.5), math.radians(-5.0), 0.0)
+    accel_imu = tuple(r[0][i] * 0 + r[1][i] * 0 + r[2][i] * g for i in range(3))
+    roll_raw, pitch_raw = ComplementaryFilter.gravity_angles(*accel_imu)
+    assert math.isclose(math.degrees(roll_raw), -4.5, abs_tol=0.05)
+    assert math.isclose(math.degrees(pitch_raw), -5.0, abs_tol=0.05)
+    roll, pitch = ComplementaryFilter.gravity_angles(*rotate_to_body(r, accel_imu))
+    assert abs(roll) < 1e-9 and abs(pitch) < 1e-9
+    # A 90 deg yaw mount maps IMU +x onto body +y.
+    v = rotate_to_body(mount_rotation(0.0, 0.0, math.pi / 2), (1.0, 0.0, 0.0))
+    assert math.isclose(v[0], 0.0, abs_tol=1e-12) and math.isclose(v[1], 1.0)
+
+
+def test_body_orientation_removes_mount_and_zeroes_heading() -> None:
+    from hexapod_state_estimation.attitude import body_orientation, quat_from_rpy, quat_mul, quat_yaw
+    mount = quat_from_rpy(math.radians(-4.5), math.radians(-5.0), 0.0)
+    # Body level, heading -40 deg in the filter's arbitrary world: the filter reports body * mount.
+    body_true = quat_from_rpy(0.0, 0.0, math.radians(-40.0))
+    q_imu = quat_mul(body_true, mount)
+    yaw0 = quat_yaw(body_orientation(q_imu, mount))
+    assert math.isclose(math.degrees(yaw0), -40.0, abs_tol=1e-6)
+    q = body_orientation(q_imu, mount, yaw0)
+    assert all(math.isclose(a, b, abs_tol=1e-9) for a, b in zip(q, (0.0, 0.0, 0.0, 1.0)))
+    # Then the body pitches nose-down 10 deg and turns left 30 deg: both show up, relative to start.
+    body_later = quat_mul(quat_from_rpy(0.0, 0.0, math.radians(-40.0 + 30.0)), quat_from_rpy(0.0, math.radians(10.0), 0.0))
+    q = body_orientation(quat_mul(body_later, mount), mount, yaw0)
+    expected = quat_mul(quat_from_rpy(0.0, 0.0, math.radians(30.0)), quat_from_rpy(0.0, math.radians(10.0), 0.0))
+    assert all(math.isclose(a, b, abs_tol=1e-9) for a, b in zip(q, expected))

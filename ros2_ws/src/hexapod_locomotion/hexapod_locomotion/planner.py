@@ -20,9 +20,9 @@ import numpy as np
 
 from hexapod_kinematics import LEGS, CadRobotKinematics, WholeBodyModel, stability_margin
 
-from .cadence import cadence_scale, max_step_height_for
+from .cadence import SWING_PROFILE_SCALE, cadence_scale, max_step_height_for
 from .gait_transition import GaitTransitionManager
-from .trajectory import smoothstep5, vector_foot_trajectory
+from .trajectory import SWING_PROFILES, smoothstep5, vector_foot_trajectory
 
 
 @dataclass(frozen=True)
@@ -69,6 +69,9 @@ class WalkingSettings:
     # the posture correction keeps every foot inside it (see set_tilt_correction).
     min_stance_height: float = 0.070
     max_stance_height: float = 0.135
+    # Swing path shape (trajectory.SWING_PROFILES); matched_quintic is the validated
+    # default, the others are for side-by-side comparison in simulation.
+    swing_profile: str = "matched_quintic"
 
 
 class CadWalkingPlanner:
@@ -91,6 +94,8 @@ class CadWalkingPlanner:
             raise ValueError(f"unknown ik_solver '{settings.ik_solver}' (analytic | dls)")
         if settings.ik_branch_jump_rad <= 0:
             raise ValueError("ik_branch_jump_rad must be positive")
+        if settings.swing_profile not in SWING_PROFILES:
+            raise ValueError(f"unknown swing_profile '{settings.swing_profile}'")
         self.robot = robot
         # Per-solver call counts (analytic, dls, branch_guard) and the worst IK
         # residual of the last update() - published in LocomotionState.
@@ -109,6 +114,15 @@ class CadWalkingPlanner:
         self._tilt_slope = (0.0, 0.0)       # (kx, ky): dz = -kx * x + ky * y at the foot's current target
         self.last_stability_margin = math.nan
         self.settings = settings
+        # Requested swing profile; each leg picks it up only while in stance (where every
+        # profile is the same line), so a switch never makes a swinging foot jump.
+        self.swing_profile = settings.swing_profile
+        self._leg_profile = {leg: settings.swing_profile for leg in LEGS}
+        # Cycle stretch of the profiles (cadence.SWING_PROFILE_SCALE), ramped at
+        # PROFILE_SCALE_RATE: the stride is velocity x stance time, so a sudden cycle
+        # change would move every foot target at once (12 mm in one tick for
+        # matched -> rectangular at 0.05 m/s), like the rate-limited step height.
+        self._profile_scale = SWING_PROFILE_SCALE[settings.swing_profile]
         self.stance_height = float(settings.stance_height)
         self.step_height = min(float(settings.step_height), self.max_step_height())
         self.transition = GaitTransitionManager(gait_name, settings.blend_cycles)
@@ -179,7 +193,7 @@ class CadWalkingPlanner:
     def cadence_scale_of(self, gait: str) -> float:
         if not self.settings.auto_cadence:
             return 1.0
-        return cadence_scale(gait, self.stance_height, self.step_height)
+        return cadence_scale(gait, self.stance_height, self.step_height) * self._profile_scale
 
     def cycle_time_of(self, gait: str) -> float:
         """Cycle time actually used: gait.yaml value x cadence scale (step/body height)."""
@@ -193,6 +207,22 @@ class CadWalkingPlanner:
         if target is None:
             return current
         return current + self.transition.blend_weight() * (self.cycle_time_of(target) - current)
+
+    PROFILE_SCALE_RATE = 0.5  # 1/s: matched -> rectangular (x1 -> x2.55) takes ~3 s
+
+    def _update_profile_scale(self, dt: float) -> None:
+        # Slowest profile still in use: legs mid-swing finish the old shape, which must
+        # not speed up; a leg starts the new shape only once the cycle is slow enough
+        # for it (see the latch in update()).
+        goal = max(SWING_PROFILE_SCALE[p] for p in {self.swing_profile, *self._leg_profile.values()})
+        step = self.PROFILE_SCALE_RATE * dt
+        self._profile_scale += max(-step, min(step, goal - self._profile_scale))
+
+    def set_swing_profile(self, name: str) -> bool:
+        if name not in SWING_PROFILES:
+            return False
+        self.swing_profile = name
+        return True
 
     def set_gait(self, name: str) -> bool:
         return self.transition.request_gait(name)
@@ -345,6 +375,7 @@ class CadWalkingPlanner:
         motion_ratio = float(np.max(np.abs(self.filtered_command) / limits))
         moving = motion_ratio > 1e-3
 
+        self._update_profile_scale(dt)
         # Freeze (don't reset) the phase accumulator while stopped, so
         # resuming motion continues smoothly instead of snapping to phase 0.
         cycle_time = self.current_cycle_time()  # per-gait, blended during a switch
@@ -381,7 +412,11 @@ class CadWalkingPlanner:
             # on the ground).
             now_phase = (self.transition.phase + sample.offsets[leg]) % 1.0
             self.leg_in_swing[leg] = moving and now_phase >= sample.duty_factor
-            offset = vector_foot_trajectory(leg_phase, stride, lift, sample.duty_factor)
+            if (leg_phase < sample.duty_factor
+                    and self._profile_scale >= SWING_PROFILE_SCALE[self.swing_profile] - 1e-9):
+                self._leg_profile[leg] = self.swing_profile
+            offset = vector_foot_trajectory(
+                leg_phase, stride, lift, sample.duty_factor, self._leg_profile[leg])
             target = nominal + offset
             # posture correction (0 unless enabled): follow the ground plane seen from the
             # levelled body at the foot's current target, see set_tilt_correction

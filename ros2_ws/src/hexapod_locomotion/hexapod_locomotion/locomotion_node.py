@@ -32,7 +32,7 @@ from hexapod_interfaces.srv import SetGaitMode
 from hexapod_kinematics import LEGS, CadRobotKinematics, WholeBodyModel
 
 from .planner import CadWalkingPlanner, WalkingSettings
-from .trajectory import smoothstep5
+from .trajectory import SWING_PROFILES, smoothstep5
 
 SEGMENTS = ("coxa", "femur", "tibia")
 GAIT_NAMES = {GaitSelection.TRIPOD: "tripod", GaitSelection.RIPPLE: "ripple", GaitSelection.WAVE: "wave"}
@@ -70,7 +70,10 @@ class LocomotionNode(Node):
         self.declare_parameter("posture_max_deg", 20.0)    # request limit (the reach limit is usually lower)
         self.declare_parameter("trajectory_horizon_s", 0.04)
         self.declare_parameter("blend_cycles", 1.0)
-        self.declare_parameter("ik_solver", "analytic")  # analytic | dls (see planner.WalkingSettings)
+        self.declare_parameter("ik_solver", "analytic")
+        # matched_quintic | rectangular | trapezoidal | sinusoidal | cycloid | bezier (trajectory.SWING_PROFILES);
+        # also switchable at run time on /swing_profile_command (std_msgs/String).
+        self.declare_parameter("swing_profile", "matched_quintic")  # analytic | dls (see planner.WalkingSettings)
         # Per-gait cycle times (0 = use cycle_time_s), see gait.yaml / WalkingSettings.cycle_time_by_gait
         for gait in ("tripod", "ripple", "wave"):
             self.declare_parameter(f"cycle_time_{gait}_s", 0.0)
@@ -138,6 +141,7 @@ class LocomotionNode(Node):
         self.create_subscription(Vector3Stamped, "/state/attitude", self.on_attitude, 10)
         self.create_subscription(Bool, "/posture_control/enable", self.on_posture_enable, 10)
         self.create_subscription(String, "/gesture_command", self.on_gesture, 10)
+        self.create_subscription(String, "/swing_profile_command", self.on_swing_profile, 10)
         self.create_subscription(GaitSelection, "/gait_selection", self.on_gait_selection, 10)
         self.create_service(SetGaitMode, "/set_gait_mode", self.on_set_gait_mode)
 
@@ -186,6 +190,7 @@ class LocomotionNode(Node):
             smoothing_time=float(self.get_parameter("command_smoothing_s").value),
             blend_cycles=float(self.get_parameter("blend_cycles").value),
             ik_solver=str(self.get_parameter("ik_solver").value),
+            swing_profile=str(self.get_parameter("swing_profile").value),
             max_step_height=float(self.get_parameter("max_step_height_m").value),
             min_stance_height=self.min_stance_height,
             max_stance_height=self.max_stance_height,
@@ -216,6 +221,15 @@ class LocomotionNode(Node):
         self.target_stance_height = float(
             np.clip(message.data, self.min_stance_height, self.max_stance_height)
         )
+
+    def on_swing_profile(self, message: String) -> None:
+        name = message.data.strip()
+        if self.planner is None:
+            self.get_logger().warning("swing profile ignored: planner not ready")
+        elif self.planner.set_swing_profile(name):
+            self.get_logger().info(f"swing profile -> {name}")
+        else:
+            self.get_logger().warning(f"unknown swing profile '{name}' ({' | '.join(SWING_PROFILES)})")
 
     def on_step_height(self, message: Float64) -> None:
         if math.isfinite(message.data):
