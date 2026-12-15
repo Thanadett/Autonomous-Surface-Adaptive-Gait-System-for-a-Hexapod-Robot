@@ -39,6 +39,44 @@ def rotate_to_body(r, v) -> tuple[float, float, float]:
     return tuple(r[i][0] * v[0] + r[i][1] * v[1] + r[i][2] * v[2] for i in range(3))
 
 
+def quat_from_rpy(roll: float, pitch: float, yaw: float) -> tuple[float, float, float, float]:
+    """(x, y, z, w) for fixed-axis roll/pitch/yaw (same convention as mount_rotation / URDF rpy)."""
+    cr, sr = math.cos(roll / 2), math.sin(roll / 2)
+    cp, sp = math.cos(pitch / 2), math.sin(pitch / 2)
+    cy, sy = math.cos(yaw / 2), math.sin(yaw / 2)
+    return (sr * cp * cy - cr * sp * sy, cr * sp * cy + sr * cp * sy,
+            cr * cp * sy - sr * sp * cy, cr * cp * cy + sr * sp * sy)
+
+
+def quat_mul(a, b) -> tuple[float, float, float, float]:
+    ax, ay, az, aw = a
+    bx, by, bz, bw = b
+    return (aw * bx + ax * bw + ay * bz - az * by,
+            aw * by - ax * bz + ay * bw + az * bx,
+            aw * bz + ax * by - ay * bx + az * bw,
+            aw * bw - ax * bx - ay * by - az * bz)
+
+
+def quat_conj(q) -> tuple[float, float, float, float]:
+    return (-q[0], -q[1], -q[2], q[3])
+
+
+def quat_yaw(q) -> float:
+    x, y, z, w = q
+    return math.atan2(2.0 * (w * z + x * y), 1.0 - 2.0 * (y * y + z * z))
+
+
+def body_orientation(q_world_imu, q_body_imu, yaw_zero: float = 0.0) -> tuple[float, float, float, float]:
+    """Body orientation from the IMU's: q_world_body = Rz(-yaw_zero) * q_world_imu * q_body_imu^-1.
+
+    Without a magnetometer the filter's yaw has no reference (imu_filter_madgwick seeds it
+    from the accelerometer's tilt direction), so yaw_zero is captured once at start-up to
+    make the body's heading 0 there; roll and pitch are unchanged by it.
+    """
+    q = quat_mul(q_world_imu, quat_conj(q_body_imu))
+    return quat_mul(quat_from_rpy(0.0, 0.0, -yaw_zero), q)
+
+
 @dataclass
 class ComplementaryFilter:
     tau_s: float = 0.5

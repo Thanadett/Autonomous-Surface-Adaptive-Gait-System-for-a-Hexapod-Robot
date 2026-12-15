@@ -4,8 +4,15 @@
   /imu/data_raw     sensor_msgs/Imu            (accel m/s^2, gyro rad/s, ไม่มี orientation)
   /imu/mag          sensor_msgs/MagneticField  (Tesla, แกนปรับให้ตรงกับ accel/gyro)
   /imu/pressure     sensor_msgs/FluidPressure  (Pa)
+
+Gyro bias: เฉลี่ยตอนเริ่ม (gyro_calib_samples) แล้วปรับต่อเรื่อย ๆ ทุกครั้งที่บอร์ดนิ่ง
+(gyro_bias_tracking): ทุก ๆ หน้าต่าง still_window_samples ถ้า gyro นิ่ง (sd < still_gyro_sd)
+และค่าเฉลี่ยห่างจาก bias เดิมไม่เกิน still_gyro_max จะขยับ bias เข้าหาค่าเฉลี่ยด้วย
+bias_tracking_gain. ไม่มี magnetometer ใน filter ดังนั้น bias z ที่เหลือคือ yaw drift โดยตรง
+(15 ธ.ค. 2569: เหลือ 0.078 deg/s หลัง calibrate 2 s ตอนเริ่ม -> yaw ลอย ~5 deg/นาที).
+ขีดจำกัด still_gyro_max 0.01 rad/s (0.57 deg/s): การหมุนที่ช้ากว่านี้นาน ๆ จะถูกเรียนเป็น bias
 """
-import math, os, time
+import math, os, statistics, time
 import rclpy, serial
 from rclpy.node import Node
 from sensor_msgs.msg import Imu, MagneticField, FluidPressure
@@ -20,6 +27,11 @@ class PicoImu(Node):
         self.declare_parameter('port', '/dev/ttyACM0')
         self.declare_parameter('frame_id', 'imu_link')
         self.declare_parameter('gyro_calib_samples', 100)
+        self.declare_parameter('gyro_bias_tracking', True)
+        self.declare_parameter('still_window_samples', 50)     # ~1 s ที่ 50 Hz
+        self.declare_parameter('still_gyro_sd', 0.008)         # rad/s ต่อแกน (ยืนนิ่ง ~0.003)
+        self.declare_parameter('still_gyro_max', 0.01)         # rad/s |ค่าเฉลี่ย - bias|
+        self.declare_parameter('bias_tracking_gain', 0.2)
         self.frame = self.get_parameter('frame_id').value
         self.pub_imu = self.create_publisher(Imu, 'imu/data_raw', 10)
         self.pub_mag = self.create_publisher(MagneticField, 'imu/mag', 10)
@@ -30,6 +42,13 @@ class PicoImu(Node):
         self.bias = [0.0, 0.0, 0.0]
         self.calib = []
         self.ncalib = self.get_parameter('gyro_calib_samples').value
+        self.track = bool(self.get_parameter('gyro_bias_tracking').value)
+        self.still_n = int(self.get_parameter('still_window_samples').value)
+        self.still_sd = float(self.get_parameter('still_gyro_sd').value)
+        self.still_max = float(self.get_parameter('still_gyro_max').value)
+        self.track_gain = float(self.get_parameter('bias_tracking_gain').value)
+        self.window = []
+        self.track_updates = 0
         self.get_logger().info('Calibrating gyro bias — keep the board still...')
         self.create_timer(0.005, self._poll)
 
@@ -65,6 +84,8 @@ class PicoImu(Node):
                 self.bias = [sum(c[i] for c in self.calib) / self.ncalib for i in range(3)]
                 self.get_logger().info('Gyro bias [rad/s]: %s — streaming' % self.bias)
             return
+        if self.track:
+            self._track_bias(gyro)
         now = self.get_clock().now().to_msg()
 
         m = Imu()
@@ -93,6 +114,24 @@ class PicoImu(Node):
         p.header.stamp, p.header.frame_id = now, self.frame
         p.fluid_pressure = hpa * 100.0
         self.pub_prs.publish(p)
+
+    def _track_bias(self, gyro):
+        """ปรับ bias เมื่อทั้งหน้าต่าง still_window_samples นิ่ง (ดู docstring ของไฟล์)."""
+        self.window.append(gyro)
+        if len(self.window) < self.still_n:
+            return
+        win, self.window = self.window, []
+        for i in range(3):
+            axis = [g[i] for g in win]
+            if statistics.pstdev(axis) > self.still_sd:
+                return
+            if abs(statistics.fmean(axis) - self.bias[i]) > self.still_max:
+                return
+        mean = [statistics.fmean(g[i] for g in win) for i in range(3)]
+        self.bias = [b + self.track_gain * (m - b) for b, m in zip(self.bias, mean)]
+        self.track_updates += 1
+        if self.track_updates % 60 == 1:   # ~ทุกนาทีที่นิ่ง
+            self.get_logger().info('Gyro bias tracked [rad/s]: [%.5f, %.5f, %.5f]' % tuple(self.bias))
 
     def destroy_node(self):
         try:

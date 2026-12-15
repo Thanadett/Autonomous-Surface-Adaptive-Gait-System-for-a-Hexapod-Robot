@@ -184,6 +184,12 @@
 - **ตัดสินใจ (ผู้ใช้เลือก):** เก็บค่าไว้เฉพาะหุ่นจริง — `REAL_IMU_RPY = "-0.0785 -0.0873 0.0"` ใน `real.launch.py` (xacro / Gazebo คง `0 0 0`)
   - `state_estimator_node` มีพารามิเตอร์ใหม่ `mount_rpy` หมุน gyro/accel เข้าแกน `body_link` ก่อน filter; `real.launch.py` ส่ง `imu_rpy` ชุดเดียวกับ TF
   - ตรวจแล้ว: หลังแก้ `/state/attitude` ตอนวางราบ ≈ roll 0.3°, pitch −0.2° (ก่อนแก้ ≈ −4.5°/−5°)
+- **IMU หันตรงหน้าหุ่นใน RViz (15 ธ.ค.):** ซอร์ส `imu_filter_madgwick` (`stateless_orientation.cpp`) ตอนไม่มี mag ใช้ "เหนือ" สมมติ `E = (A.y, A.x, 0)` จาก accel แรก → yaw ตั้งต้นสุ่มตามทิศที่บอร์ดเอียง
+  - `state_estimator_node` พารามิเตอร์ `publish_body_imu` (เปิดใน `real.launch.py`) → `/imu/body` (frame `body_link`): หัก `mount_rpy` ออก, yaw = 0 ที่ข้อความแรก; ตั้งใหม่ด้วย service `/state_estimator_node/zero_yaw` (`std_srvs/Trigger`)
+  - RViz: Imu display ที่ `/imu/body` ผู้ใช้ยืนยันว่าตรงหน้าหุ่นแล้ว
+- **yaw drift:** gyro z เหลือ bias 0.078°/s หลัง calibrate 2 s ตอนเริ่ม (ช่วงเดียวกับที่ servo ขยับเข้าท่ายืน) → yaw ลอย ~20° ใน 4 นาที
+  - `pico_imu_node.py` เพิ่ม `gyro_bias_tracking` (ค่าเริ่มต้นเปิด): ทุก ~1 s ถ้า gyro นิ่ง (sd < 0.008 rad/s และห่าง bias ≤ 0.01 rad/s) ขยับ bias เข้าหาค่าเฉลี่ย 20%
+  - วัดหลังแก้: หุ่นนิ่ง 90 s yaw อยู่ในช่วง 0.14–0.38° (เดิมจะลอย ~8°); ขณะเดิน/หมุน bias ไม่ถูกปรับ; หมุนช้ากว่า 0.57°/s นาน ๆ จะถูกเรียนเป็น bias
 - ถ้าถอดหรือย้ายบอร์ด IMU ต้องวัดใหม่ (กลับมาอ่าน accel ตอนวางราบ ก่อน/หลังหมุน 180°)
 
 ## ความเร็วเดินบนหุ่นจริง (12 ธ.ค. 2569)

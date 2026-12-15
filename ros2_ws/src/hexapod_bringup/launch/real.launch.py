@@ -88,7 +88,10 @@ def _imu_nodes(context):
     ), Node(
         package="hexapod_state_estimation",
         executable="state_estimator_node",
-        parameters=[{"mount_rpy": [float(roll), float(pitch), float(yaw)]}],
+        # publish_body_imu: /imu/body = orientation in body_link, heading zeroed at start
+        # (RViz: Imu display on /imu/body; re-zero with ros2 service call
+        # /state_estimator_node/zero_yaw std_srvs/srv/Trigger).
+        parameters=[{"mount_rpy": [float(roll), float(pitch), float(yaw)], "publish_body_imu": True}],
         condition=IfCondition(LaunchConfiguration("use_imu")),
         output="screen",
         emulate_tty=True,
