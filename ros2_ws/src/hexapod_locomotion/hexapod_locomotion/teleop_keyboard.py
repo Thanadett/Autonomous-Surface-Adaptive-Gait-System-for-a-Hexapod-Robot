@@ -20,6 +20,8 @@ from std_msgs.msg import Float64, String
 
 from hexapod_interfaces.srv import SetGaitMode
 
+from .trajectory import SWING_PROFILES
+
 HELP = """
 Hexapod keyboard teleop
 -----------------------
@@ -32,6 +34,7 @@ Hexapod keyboard teleop
   1 / 2 / 3 : gesture bow / wave / sway
   g     : next gait: tripod -> ripple -> wave (MANUAL:<gait>)
   t     : gait mode AUTO (gait_selector chooses)
+  p     : next swing profile: matched_quintic -> rectangular -> trapezoidal -> sinusoidal -> cycloid -> bezier
   x or Ctrl-C : quit
 """
 
@@ -81,6 +84,8 @@ class TeleopKeyboard(Node):
         self.cmd_pub = self.create_publisher(Twist, "/cmd_vel", 10)
         self.height_pub = self.create_publisher(Float64, "/stance_height_command", 10)
         self.gesture_pub = self.create_publisher(String, "/gesture_command", 10)
+        self.swing_pub = self.create_publisher(String, "/swing_profile_command", 10)
+        self.swing_index = 0  # SWING_PROFILES[0] = matched_quintic, locomotion_node's default
         self.gait_client = self.create_client(SetGaitMode, "/set_gait_mode")
         self.create_timer(1.0 / float(self.get_parameter("rate_hz").value), self.publish_command)
 
@@ -116,6 +121,10 @@ class TeleopKeyboard(Node):
             self.request_gait_mode(f"MANUAL:{GAITS[self.gait_index]}")
         elif key == "t":
             self.request_gait_mode("AUTO")
+        elif key == "p":
+            self.swing_index = (self.swing_index + 1) % len(SWING_PROFILES)
+            self.swing_pub.publish(String(data=SWING_PROFILES[self.swing_index]))
+            print(f"\rswing profile {SWING_PROFILES[self.swing_index]}    ", end="", flush=True)
         return True
 
     def request_gait_mode(self, mode: str) -> None:
