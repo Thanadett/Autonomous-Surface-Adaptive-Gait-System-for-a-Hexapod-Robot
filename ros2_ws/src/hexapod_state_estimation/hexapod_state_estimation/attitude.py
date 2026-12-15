@@ -20,6 +20,25 @@ from dataclasses import dataclass
 import math
 
 
+def mount_rotation(roll: float, pitch: float, yaw: float) -> tuple[tuple[float, float, float], ...]:
+    """R_body_imu for an IMU mounted at fixed-axis roll/pitch/yaw in body_link (URDF <origin rpy>).
+
+    A vector measured in the IMU frame becomes v_body = R @ v_imu (rotate_to_body).
+    """
+    cr, sr = math.cos(roll), math.sin(roll)
+    cp, sp = math.cos(pitch), math.sin(pitch)
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    return (
+        (cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr),
+        (sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr),
+        (-sp, cp * sr, cp * cr),
+    )
+
+
+def rotate_to_body(r, v) -> tuple[float, float, float]:
+    return tuple(r[i][0] * v[0] + r[i][1] * v[1] + r[i][2] * v[2] for i in range(3))
+
+
 @dataclass
 class ComplementaryFilter:
     tau_s: float = 0.5

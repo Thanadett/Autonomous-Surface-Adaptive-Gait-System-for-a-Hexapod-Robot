@@ -32,3 +32,19 @@ def test_gyro_carries_fast_motion_and_accel_noise_is_filtered() -> None:
         ax, ay, az = _accel(rate * 0.5, 0)
         f.update(k * 0.01, (0, 0, 0), (ax + 1.0, ay, az))
     assert abs(math.degrees(f.pitch)) < 1.5
+
+
+def test_tilted_mount_is_removed_by_rotating_into_body() -> None:
+    from hexapod_state_estimation.attitude import mount_rotation, rotate_to_body
+    g = 9.81
+    # Body level, board mounted at roll -4.5 deg / pitch -5.0 deg: the board sees "up" as R^T (0, 0, g).
+    r = mount_rotation(math.radians(-4.5), math.radians(-5.0), 0.0)
+    accel_imu = tuple(r[0][i] * 0 + r[1][i] * 0 + r[2][i] * g for i in range(3))
+    roll_raw, pitch_raw = ComplementaryFilter.gravity_angles(*accel_imu)
+    assert math.isclose(math.degrees(roll_raw), -4.5, abs_tol=0.05)
+    assert math.isclose(math.degrees(pitch_raw), -5.0, abs_tol=0.05)
+    roll, pitch = ComplementaryFilter.gravity_angles(*rotate_to_body(r, accel_imu))
+    assert abs(roll) < 1e-9 and abs(pitch) < 1e-9
+    # A 90 deg yaw mount maps IMU +x onto body +y.
+    v = rotate_to_body(mount_rotation(0.0, 0.0, math.pi / 2), (1.0, 0.0, 0.0))
+    assert math.isclose(v[0], 0.0, abs_tol=1e-12) and math.isclose(v[1], 1.0)
