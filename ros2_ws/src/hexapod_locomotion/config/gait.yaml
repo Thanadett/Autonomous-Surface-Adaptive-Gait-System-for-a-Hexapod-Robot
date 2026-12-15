@@ -8,9 +8,11 @@ locomotion_node:
     # (6.0 V, interpolated): tripod 3.29 rad/s (90 %), ripple 3.23 (89 %; was 1.20 s -> 96 %),
     # wave 3.31 (91 %, kept at 2.40 s so Wave still reaches the common E2 speed of 25 mm/s).
     # Top forward speeds with max_stride 50 mm: tripod 100 mm/s, ripple 57 mm/s, wave 25 mm/s.
-    cycle_time_tripod_s: 0.95
-    cycle_time_ripple_s: 1.30
-    cycle_time_wave_s: 2.40
+    # EXPERIMENT 7.2 V servo estimate (4.13 rad/s, 15 Dec 2026): shortest cycles with peak joint
+    # speed <= 90 % of 4.13 rad/s up to 0.12 m/s, stance 70-135 mm (was 0.95 / 1.30 / 2.40 at 3.65 rad/s)
+    cycle_time_tripod_s: 0.89
+    cycle_time_ripple_s: 1.14
+    cycle_time_wave_s: 2.16
     stance_height_m: 0.100
     step_height_m: 0.020        # default swing apex; /step_height_command changes it at run time
     # Step height limits (E2b, 25 Sep 2026): reach limit per body height in cadence.py
@@ -25,8 +27,8 @@ locomotion_node:
     posture_ki: 1.5
     posture_max_deg: 20.0
     max_stride_m: 0.050
-    max_linear_x_m_s: 0.10
-    max_linear_y_m_s: 0.10
+    max_linear_x_m_s: 0.12        # EXPERIMENT (was 0.10)
+    max_linear_y_m_s: 0.12
     max_angular_z_rad_s: 0.400
     command_smoothing_s: 0.18
     command_timeout_s: 0.8

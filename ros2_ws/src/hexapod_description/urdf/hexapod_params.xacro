@@ -9,8 +9,11 @@
        LINEAR INTERPOLATIONS between 4.8 V and 8.4 V - TODO(verify) with a bench test:
          torque 32.7 + (35.2 - 32.7) * 1.2/3.6 = 33.5 kg.cm = 3.29 N.m
          speed  0.32 + (0.22 - 0.32) * 1.2/3.6 = 0.287 s/60deg = 3.65 rad/s              -->
-  <xacro:property name="servo_effort"   value="3.29"/>  <!-- N.m  (33.5 kg.cm @6.0 V, interpolated) -->
-  <xacro:property name="servo_velocity" value="3.65"/>  <!-- rad/s (0.287 s / 60 deg @6.0 V, interpolated) -->
+  <!-- EXPERIMENT (exp/servo-7v2-estimate, 15 Dec 2026): supply ~7.2 V planned. Same linear
+       interpolation: torque 32.7 + 2.5 * 2.4/3.6 = 34.4 kg.cm = 3.37 N.m ; speed 0.32 - 0.10 * 2.4/3.6
+       = 0.253 s/60deg = 4.13 rad/s. NOT measured - replace with bench values. (6.0 V: 3.29 / 3.65) -->
+  <xacro:property name="servo_effort"   value="3.37"/>  <!-- N.m  (34.4 kg.cm @7.2 V, interpolated) -->
+  <xacro:property name="servo_velocity" value="4.13"/>  <!-- rad/s (0.253 s / 60 deg @7.2 V, interpolated) -->
   <xacro:property name="joint_damping"  value="0.05"/>
   <xacro:property name="joint_friction" value="0.0"/>
 

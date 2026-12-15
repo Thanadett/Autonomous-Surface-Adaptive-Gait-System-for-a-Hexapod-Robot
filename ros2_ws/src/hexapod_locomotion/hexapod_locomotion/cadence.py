@@ -9,12 +9,13 @@ max_stride, the top walking speed drops by 1/k: a high step costs speed, which i
 exactly the trade-off the gait selector has to weigh (E2b, E5).
 
 TABLE[gait][i][j] = smallest k that keeps the peak commanded joint speed <= 90 % of
-the servo limit (3.65 rad/s) over the whole command envelope (max_linear 0.10 m/s,
+the servo limit (3.65 rad/s; EXPERIMENT 4.13) over the whole command envelope (max_linear 0.10 m/s,
 max_angular 0.4 rad/s, straight/sideways/diagonal/turning, forward and backward)
 at STANCES_M[i] and STEPS_M[j]. None = unreachable (IK fails) - the planner never
 asks for those because it clamps the step with max_step_height_for(stance).
-Computed offline (25 Sep 2026) on the final1 URDF with gait.yaml's cycle times
-(tripod 0.95, ripple 1.30, wave 2.40 s) by tools/cadence_table.py in
+EXPERIMENT (exp/servo-7v2-estimate, 15 Dec 2026): recomputed for the 7.2 V estimate
+(4.13 rad/s, max_linear 0.12 m/s, cycles tripod 0.89, ripple 1.14, wave 2.16 s); the
+6.0 V table was computed offline (25 Sep 2026) with tripod 0.95, ripple 1.30, wave 2.40 s by tools/cadence_table.py in
 hexapod_locomotion; re-run it after changing the geometry, the servo limit, the
 swing profile or the cycle times.
 """
@@ -28,25 +29,25 @@ UNREACHABLE_K = 2.5  # stands in for None cells so interpolation near the limit 
 
 TABLE = {
     "tripod": (
-        (1.028, None, None, None),  # stance 70 mm
-        (1.000, 1.253, 1.786, None),  # stance 85 mm
-        (1.000, 1.131, 1.582, 2.047),  # stance 100 mm
-        (1.000, 1.084, 1.410, 1.823),  # stance 115 mm
-        (1.000, 1.122, 1.263, 1.582),  # stance 135 mm
+        (1.000, None, None, None),  # stance 70 mm
+        (1.000, 1.169, 1.668, None),  # stance 85 mm
+        (1.000, 1.066, 1.474, 1.935),  # stance 100 mm
+        (1.000, 1.028, 1.323, 1.711),  # stance 115 mm
+        (1.000, 1.066, 1.188, 1.496),  # stance 135 mm
     ),
     "ripple": (
         (1.000, None, None, None),  # stance 70 mm
-        (1.000, 1.291, 1.823, None),  # stance 85 mm
-        (1.000, 1.188, 1.647, 2.160),  # stance 100 mm
+        (1.000, 1.300, 1.823, None),  # stance 85 mm
+        (1.000, 1.197, 1.647, 2.160),  # stance 100 mm
         (1.000, 1.094, 1.496, 1.935),  # stance 115 mm
-        (1.000, 1.141, 1.323, 1.690),  # stance 135 mm
+        (1.000, 1.150, 1.345, 1.711),  # stance 135 mm
     ),
     "wave": (
-        (1.019, None, None, None),  # stance 70 mm
-        (1.000, 1.345, 1.898, None),  # stance 85 mm
-        (1.000, 1.253, 1.748, 2.276),  # stance 100 mm
-        (1.000, 1.150, 1.582, 2.047),  # stance 115 mm
-        (1.000, 1.188, 1.410, 1.823),  # stance 135 mm
+        (1.000, None, None, None),  # stance 70 mm
+        (1.000, 1.323, 1.860, None),  # stance 85 mm
+        (1.000, 1.225, 1.690, 2.197),  # stance 100 mm
+        (1.000, 1.131, 1.561, 2.010),  # stance 115 mm
+        (1.000, 1.159, 1.388, 1.786),  # stance 135 mm
     ),
 }
 

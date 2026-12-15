@@ -10,14 +10,14 @@ sys.path[:0] = ['src/hexapod_kinematics', 'src/hexapod_locomotion']
 from hexapod_kinematics import CadRobotKinematics
 from hexapod_locomotion import planner as P
 r=CadRobotKinematics.from_urdf(open(sys.argv[1] if len(sys.argv) > 1 else 'src/hexapod_description/urdf/hexapod.urdf').read())
-CT={'tripod':0.95,'ripple':1.3,'wave':2.4}
-BASE=[(0.1,0,0),(0,0.1,0),(0,0,0.4),(0.1,0,0.4),(0.07,0.07,0),(-0.1,0,0),(0.07,0.07,0.4)]
-LIM=0.9*3.65
+CT={'tripod':0.89,'ripple':1.14,'wave':2.16}  # EXPERIMENT 7.2 V (was 0.95/1.3/2.4)
+BASE=[(0.12,0,0),(0,0.12,0),(0,0,0.4),(0.12,0,0.4),(0.085,0.085,0),(-0.12,0,0),(0.085,0.085,0.4)]  # EXPERIMENT max_linear 0.12
+LIM=0.9*4.13  # EXPERIMENT 7.2 V estimate (was 3.65)
 def peak(gait,h,step,k):
     worst=0
     ct={g:v*k for g,v in CT.items()}
     for c in BASE:
-        p=P.CadWalkingPlanner(r,P.WalkingSettings(stance_height=h,step_height=step,max_linear_x=0.1,max_linear_y=0.1,cycle_time_by_gait=ct,auto_cadence=False,max_step_height=1.0),gait)
+        p=P.CadWalkingPlanner(r,P.WalkingSettings(stance_height=h,step_height=step,max_linear_x=0.12,max_linear_y=0.12,cycle_time_by_gait=ct,auto_cadence=False,max_step_height=1.0),gait)
         prev=None
         try:
             for kk in range(int(3*ct[gait]/0.02)+60):
