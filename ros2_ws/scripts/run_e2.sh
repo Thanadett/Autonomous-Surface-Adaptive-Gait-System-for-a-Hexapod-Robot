@@ -9,6 +9,7 @@
 #   bash scripts/run_e2.sh                       # full plan: 5 conditions x 10 trials x 2 m (~1-1.5 h)
 #   bash scripts/run_e2.sh --plan e2b            # E2b: body height x step height (config/e2b.yaml, ~2 h)
 #   bash scripts/run_e2.sh -- --gaits wave --n 3 --bag   # anything after -- goes to e2_runner
+#   bash scripts/run_e2.sh --real --plan s2_ramp_ladder   # real robot's constraints (sim.launch.py real_constraints:=true)
 #
 # Results: ros2_ws/results/<plan>/ (e2_summary.md, e2_trials.csv, e2_meta.json, samples/, run_e2_log.txt);
 # full launch output: ros2_ws/log/run_e2_launch.log
@@ -17,11 +18,12 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ws="$(dirname -- "$script_dir")"
 cd -- "$ws"
 
-build=0; quick=0; plan="e2"; runner_args=()
+build=0; quick=0; real=false; plan="e2"; runner_args=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --build) build=1 ;;
     --quick) quick=1 ;;
+    --real) real=true ;;
     --plan) plan="$2"; shift ;;
     --) shift; runner_args=("$@"); break ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
@@ -44,7 +46,7 @@ mkdir -p "$out_dir" "$ws/log"
 log_file="$out_dir/run_e2_log.txt"
 : > "$log_file"
 log() { echo "$@" | tee -a "$log_file"; }
-log "=== run_e2 $(date -Iseconds)  plan=$plan build=$build_base install=$install_base quick=$quick args=${runner_args[*]:-} ==="
+log "=== run_e2 $(date -Iseconds)  plan=$plan build=$build_base install=$install_base quick=$quick real=$real args=${runner_args[*]:-} ==="
 
 set +u; source /opt/ros/jazzy/setup.bash; set -u
 if [[ $build -eq 1 ]]; then
@@ -66,7 +68,7 @@ _SIM_GUARD_WS="$ws"
 log "GZ_PARTITION=$GZ_PARTITION"
 
 launch_log="$ws/log/run_e2_launch.log"
-setsid ros2 launch hexapod_bringup sim.launch.py world:=flat_world.sdf use_rviz:=false use_camera:=false \
+setsid ros2 launch hexapod_bringup sim.launch.py world:=flat_world.sdf use_rviz:=false use_camera:=false real_constraints:=$real \
   > "$launch_log" 2>&1 &
 launch_pid=$!
 cleanup() { sim_guard_stop "$launch_pid" 2>&1 | tee -a "$log_file"; }

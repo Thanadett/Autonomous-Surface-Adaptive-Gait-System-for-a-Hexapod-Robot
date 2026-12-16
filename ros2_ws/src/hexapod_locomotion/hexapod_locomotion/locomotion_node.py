@@ -79,6 +79,13 @@ class LocomotionNode(Node):
             self.declare_parameter(f"cycle_time_{gait}_s", 0.0)
         self.declare_parameter("initial_gait", "tripod")
         self.declare_parameter("trajectory_topic", "/hexapod_controller/joint_trajectory")
+        # Servo model for simulation runs under the real robot's constraints (sim.launch.py
+        # real_constraints:=true, 15 Dec 2026). The real HexapodSystem plugin slews every command
+        # at max_velocity (3.3 rad/s) and the UART line reaches the board ~one cycle later; the
+        # Gazebo position controller has neither. 0 = off (the default, also on the real robot,
+        # whose hardware plugin already does this).
+        self.declare_parameter("servo_model_slew_rad_s", 0.0)
+        self.declare_parameter("servo_model_delay_ticks", 0)
 
         self.update_rate = float(self.get_parameter("update_rate_hz").value)
         self.period = 1.0 / self.update_rate
@@ -89,6 +96,10 @@ class LocomotionNode(Node):
         self.max_stance_height = float(self.get_parameter("max_stance_height_m").value)
         self.stance_height_rate = float(self.get_parameter("stance_height_rate_m_s").value)
         self.horizon = float(self.get_parameter("trajectory_horizon_s").value)
+        self.servo_slew = float(self.get_parameter("servo_model_slew_rad_s").value)
+        self.servo_delay = max(0, int(self.get_parameter("servo_model_delay_ticks").value))
+        self.servo_sent: np.ndarray | None = None      # last slewed command (servo model)
+        self.servo_queue: list[np.ndarray] = []        # commands waiting out the delay
         self.step_height_rate = float(self.get_parameter("step_height_rate_m_s").value)
         self.posture_enabled = bool(self.get_parameter("posture_control").value)
         self.posture_ki = float(self.get_parameter("posture_ki").value)
@@ -301,7 +312,28 @@ class LocomotionNode(Node):
         return response
 
     # -- main loop -----------------------------------------------------
+    def _servo_model(self, positions: np.ndarray) -> np.ndarray:
+        """Real-servo emulation (off unless servo_model_slew_rad_s > 0): delay the command by
+        servo_model_delay_ticks update periods, then move at most slew * period per tick
+        from the last command sent - what hexapod_hardware/HexapodSystem::write does."""
+        if self.servo_slew <= 0.0 and self.servo_delay == 0:
+            return positions
+        self.servo_queue.append(np.array(positions, dtype=float))
+        if len(self.servo_queue) <= self.servo_delay:
+            target = self.servo_queue[0]
+        else:
+            target = self.servo_queue.pop(0)
+        if self.servo_sent is None or self.servo_sent.shape != target.shape:
+            self.servo_sent = target.copy()
+            return target
+        if self.servo_slew > 0.0:
+            step = self.servo_slew * self.period
+            target = self.servo_sent + np.clip(target - self.servo_sent, -step, step)
+        self.servo_sent = target
+        return target
+
     def _publish_trajectory(self, positions: np.ndarray) -> None:
+        positions = self._servo_model(positions)
         message = JointTrajectory()
         # Leave header.stamp zero: joint_trajectory_controller treats it as
         # "start now". A real stamp plus time_from_start=0 is rejected as

@@ -185,10 +185,38 @@ def ladder_markdown(rows: list[dict], plan: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def ramp_ladder_markdown(rows: list[dict], plan: dict) -> str:
+    """S2: success k/m per group (gait x ramp mu) and angle, and the steepest angle climbed."""
+    if "ramp_ladder" not in plan:
+        return ""
+    need = int(plan["ramp_ladder"].get("min_success", 2))
+    table: dict = {}
+    for r in rows:
+        group = r.get("group") or r["condition"].rsplit("_a", 1)[0]
+        angle = round(_float(r.get("slope_deg")), 1)
+        cell = table.setdefault(group, {}).setdefault(angle, [0, 0])
+        cell[0] += _bool(r["success"])
+        cell[1] += 1
+    angles = sorted({a for g in table.values() for a in g})
+    lines = ["", "## Ramp ladder: successes / trials per ramp angle (climb = at least "
+             f"{need}/{plan.get('n', 3)}; the first failing angle stops the ladder)", "",
+             "| Group | " + " | ".join(f"{a:g}°" for a in angles) + " | Steepest climbed | First failed |",
+             "|---|" + "---:|" * (len(angles) + 2)]
+    for group, cells in table.items():
+        passed = [a for a, (k, m) in cells.items() if k >= need]
+        failed = [a for a, (k, m) in cells.items() if k < need]
+        lines.append(f"| {group} | " + " | ".join(
+            f"{cells[a][0]}/{cells[a][1]}" if a in cells else "" for a in angles)
+            + f" | {max(passed) if passed else '-'}{'°' if passed else ''} | "
+            + (f"{min(failed):g}°" if failed else "not reached") + " |")
+    return "\n".join(lines) + "\n"
+
+
 def write_summary(rows: list[dict], meta: dict, out_dir: str) -> str:
     rows = [{k: (str(v) if isinstance(v, bool) else v) for k, v in r.items()} for r in rows]
     summary = summarize_conditions(rows)
-    text = markdown(summary, meta) + ladder_markdown(rows, meta.get("plan", {}))
+    text = (markdown(summary, meta) + ladder_markdown(rows, meta.get("plan", {}))
+            + ramp_ladder_markdown(rows, meta.get("plan", {})))
     with open(os.path.join(out_dir, "e2_summary.md"), "w", encoding="utf-8") as handle:
         handle.write(text)
     with open(os.path.join(out_dir, "e2_summary.json"), "w", encoding="utf-8") as handle:

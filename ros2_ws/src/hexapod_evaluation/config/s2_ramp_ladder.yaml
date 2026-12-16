@@ -1,0 +1,30 @@
+# S2 (IS-PAIR 2027 run, 15 Dec 2026) - steepest ramp each gait can climb, per ramp friction,
+# under the real robot's constraints (run with scripts/run_e2.sh --real --plan s2_ramp_ladder:
+# measured mass 4.4 kg, calibrated joint ranges, body >= 85 mm, step <= 35 mm, 50 Hz control,
+# servo slew 3.3 rad/s + one-cycle delay). The robot starts standing on a 4 m ramp
+# (scenario.py) and walks uphill with IMU posture control on. Ladder per gait x mu: the angle
+# rises in 5 deg steps until a gait no longer climbs (fewer than min_success of n trials),
+# which also covers standing still: a robot that slides off during settling fails.
+# mu = ramp friction with the foot at 1.0 (min rule), so the ramp is the limiting surface:
+# 0.5 ~ plywood (muk mid 0.50), 0.8 ~ dry concrete / yoga mat (mus 0.80 / 0.75), 1.0 = E4's grip.
+s2_ramp_ladder:
+  n: 3
+  distance_m: 0.5           # as E4: >= 4 Wave cycles after the warm-up
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  speeds: {common: 0.025}
+  nominal_posture: [0.100, 0.020]
+  ramp_ladder:
+    mu: [0.5, 0.8, 1.0]
+    angles_deg: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
+    posture_control: true
+    min_success: 2           # 2 of 3; the ladder stops at the first failing angle
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0              # includes levelling time with posture control on

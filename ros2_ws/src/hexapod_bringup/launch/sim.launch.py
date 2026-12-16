@@ -4,10 +4,10 @@ and locomotion_node. This is the P1 "walk in Gazebo" launch entry point --
 """
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, RegisterEventHandler
-from launch.conditions import IfCondition
+from launch.conditions import IfCondition, UnlessCondition
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
@@ -36,6 +36,12 @@ def generate_launch_description():
     )
     x_arg = DeclareLaunchArgument("spawn_x", default_value="-5.45")
     y_arg = DeclareLaunchArgument("spawn_y", default_value="-1.4")
+    real_arg = DeclareLaunchArgument(
+        "real_constraints", default_value="false",
+        description="true: simulate under the real robot's constraints (S-series, 15 Dec 2026) - joint "
+                    "ranges from calibration.yaml, body >= 85 mm, step <= 35 mm, 50 Hz control, "
+                    "servo slew 3.3 rad/s + one-cycle command delay (controllers_sim_real.yaml)",
+    )
     rviz_arg = DeclareLaunchArgument(
         "use_rviz", default_value="true", description="Also open RViz alongside Gazebo"
     )
@@ -51,15 +57,18 @@ def generate_launch_description():
     # (hexapod_description defaults to mock hardware). controllers_file points
     # gz_ros2_control at this package's controllers.yaml (hexapod_controller,
     # which locomotion_node publishes to) instead of hexapod_description's own.
-    controllers = PathJoinSubstitution(
-        [FindPackageShare("hexapod_bringup"), "config", "controllers.yaml"]
-    )
+    controllers = PathJoinSubstitution([
+        FindPackageShare("hexapod_bringup"), "config",
+        PythonExpression(["'controllers_sim_real.yaml' if '", LaunchConfiguration("real_constraints"),
+                          "'.lower() == 'true' else 'controllers.yaml'"]),
+    ])
     description = ParameterValue(
         Command([
             FindExecutable(name="xacro"), " ", model,
             " use_sim:=true controllers_file:=", controllers,
             " use_camera:=", LaunchConfiguration("use_camera"),
             " camera_visual:=", LaunchConfiguration("camera_visual"),
+            " real_limits:=", LaunchConfiguration("real_constraints"),
         ]),
         value_type=str,
     )
@@ -150,17 +159,33 @@ def generate_launch_description():
         emulate_tty=True,
     )
 
+    loco_params = [
+        PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
+        {
+            "use_sim_time": True,
+            "initial_gait": LaunchConfiguration("initial_gait"),
+            "swing_profile": LaunchConfiguration("swing_profile"),
+        },
+    ]
+    # Real robot's reach limits (= real.launch.py REAL_MIN_STANCE_HEIGHT_M / REAL_MAX_STEP_HEIGHT_M)
+    # and the servo model of HexapodSystem (max_velocity 3.3 rad/s, one 20 ms cycle of delay).
+    real_loco_params = loco_params + [{
+        "min_stance_height_m": 0.085, "max_step_height_m": 0.035,
+        "servo_model_slew_rad_s": 3.3, "servo_model_delay_ticks": 1,
+    }]
+    locomotion_real = Node(
+        package="hexapod_locomotion",
+        executable="locomotion_node",
+        parameters=real_loco_params,
+        output="screen",
+        emulate_tty=True,
+        condition=IfCondition(LaunchConfiguration("real_constraints")),
+    )
     locomotion = Node(
         package="hexapod_locomotion",
         executable="locomotion_node",
-        parameters=[
-            PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
-            {
-                "use_sim_time": True,
-                "initial_gait": LaunchConfiguration("initial_gait"),
-                "swing_profile": LaunchConfiguration("swing_profile"),
-            },
-        ],
+        parameters=loco_params,
+        condition=UnlessCondition(LaunchConfiguration("real_constraints")),
         output="screen",
         # Without this, Python's stdout is block-buffered when it isn't a
         # real TTY (true for every process ros2 launch starts) -- so a
@@ -199,6 +224,7 @@ def generate_launch_description():
             camera_visual_arg,
             x_arg,
             y_arg,
+            real_arg,
             rviz_arg,
             gazebo,
             robot_state_publisher,
@@ -209,6 +235,7 @@ def generate_launch_description():
             delayed_controllers,
             state_estimator,
             locomotion,
+            locomotion_real,
             rviz,
         ]
     )

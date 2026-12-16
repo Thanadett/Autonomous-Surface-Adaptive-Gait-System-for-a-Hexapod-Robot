@@ -47,6 +47,10 @@
   <xacro:arg name="controllers_file" default="$(find hexapod_description)/config/controllers.yaml"/>
   <!-- E1 (IK/FK check, hexapod_evaluation): bolt base_link to the world at fixed_base_z so the
        legs move in the air without the body falling. Off for every walking experiment. -->
+  <!-- real_limits:=true: joint ranges of the real robot (hexapod_hardware/config/calibration.yaml,
+       11 Dec 2026: coxa +-49.9, femur -59.9/+69.9, tibia +-69.9 deg) instead of the servo's +-90 deg.
+       hexapod_bringup sim.launch.py real_constraints:=true sets it (S-series runs, 15 Dec 2026). -->
+  <xacro:arg name="real_limits" default="false"/>
   <xacro:arg name="fixed_base" default="false"/>
   <xacro:arg name="fixed_base_z" default="0.30"/>
   <!-- Electronics/battery that are not in the CAD yet (PLACEHOLDER). Box inertia, fixed to base_link -->
