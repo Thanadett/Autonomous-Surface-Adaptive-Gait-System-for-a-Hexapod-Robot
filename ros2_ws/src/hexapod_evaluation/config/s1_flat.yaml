@@ -1,0 +1,19 @@
+# S1-lite (IS-PAIR 2027 run, 15 Dec 2026) - E2 repeated under the real robot's constraints
+# (scripts/run_e2.sh --real --plan s1_flat): each gait at the common 25 mm/s and at its own
+# top commanded speed, 2 m, n = 3. Compares with E2 (ideal servo, 4.147 kg): how much of the
+# commanded speed the slew-limited, delayed servo model still delivers.
+s1_flat:
+  n: 3
+  distance_m: 2.0
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  speeds:
+    common: 0.025
+    max: {tripod: 0.100, ripple: 0.057, wave: 0.025}
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 2.0

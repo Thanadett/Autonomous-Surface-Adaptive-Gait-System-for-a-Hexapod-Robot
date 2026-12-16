@@ -53,6 +53,29 @@ def scale_inertial(block: str, factor: float) -> str:
     return re.sub(r"<inertia [^>]*/>", inertia, block)
 
 
+def calibrated_safety_factor(cfg: dict, measured_kg: float, applies: set) -> float:
+    """Safety factor that makes the model's total mass equal the weighed mass.
+
+    Only the masses the factor applies to are scaled; the measured battery and
+    anything outside `safety_factor_applies_to` keep their values.
+    """
+    scaled = fixed = 0.0
+    for link in LINKS:
+        m = link_mass(cfg["links"][link], cfg)[0] * (1 if link == "base" else 6)
+        if "links" in applies:
+            scaled += m
+        else:
+            fixed += m
+    for name, item in cfg["electronics"].items():
+        if name != "battery" and "electronics" in applies:
+            scaled += item["mass_kg"]
+        else:
+            fixed += item["mass_kg"]
+    if scaled <= 0 or measured_kg <= fixed:
+        raise SystemExit(f"measured_total_kg {measured_kg} cannot be reached (unscaled part {fixed:.3f} kg)")
+    return (measured_kg - fixed) / scaled
+
+
 def main() -> int:
     pkg = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     cfg = yaml.safe_load(open(os.path.join(pkg, "tools", "mass_budget.yaml"), encoding="utf-8"))
@@ -60,6 +83,9 @@ def main() -> int:
     text = open(gen_path, encoding="utf-8").read()
     sf = float(cfg["safety_factor"])
     applies = set(cfg.get("safety_factor_applies_to", []))
+    measured = cfg.get("measured_total_kg")
+    if measured is not None:
+        sf = calibrated_safety_factor(cfg, float(measured), applies)
     sf_links = sf if "links" in applies else 1.0
     sf_elec = sf if "electronics" in applies else 1.0
 

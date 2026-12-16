@@ -5,6 +5,8 @@ E2b (e2b.yaml): gait x posture (body height, step height) at the common speed.
 E3  (e3.yaml):  gait x surface patch (friction mu, soft floor) - scenario "patch".
 E4  (e4.yaml):  gait x ramp angle x posture control off/on - scenario "ramp".
 E5  (e5.yaml):  gait x posture x obstacle height, as a ladder (see ladder_groups).
+S2  (s2_ramp_ladder.yaml): gait x ramp friction x ramp angle, as a ladder up to the angle
+    the robot can no longer climb (plan key "ramp_ladder", see ladder_groups).
 Speeds are the common speed capped per condition at what the gait reaches in that
 posture: a raised step stretches the cycle (hexapod_locomotion/cadence.py), so with
 the 50 mm stride cap the top speed falls to max_stride / (duty x cycle x k).
@@ -129,6 +131,8 @@ def ladder_groups(plan: dict, gaits: list[str] | None = None, cycles: dict | Non
     """
     cycles_ = cycles or {"tripod": 0.95, "ripple": 1.30, "wave": 2.40}
     common = float(plan["speeds"]["common"])
+    if "ramp_ladder" in plan:
+        return _ramp_ladder_groups(plan, gaits, cycles_, common, max_stride_m)
     obstacles = plan["obstacles"]
     out = []
     for gait in plan["gaits"]:
@@ -140,6 +144,33 @@ def ladder_groups(plan: dict, gaits: list[str] | None = None, cycles: dict | Non
             out.append({"gait": gait, "posture": posture_name, "stance": float(stance), "step": float(step),
                         "speed": speed, "label": "common" if speed >= common else "capped",
                         "heights": [float(h) for h in obstacles["heights_m"]],
+                        "steps": [(f"h{float(h) * 1000:03.0f}", {"type": "obstacle", "height_m": float(h)})
+                                  for h in obstacles["heights_m"]],
                         "min_success": int(obstacles.get("min_success", 8)),
                         "name": f"{gait}_{posture_name}"})
+    return out
+
+
+def _ramp_ladder_groups(plan: dict, gaits, cycles: dict, common: float, max_stride_m: float) -> list[dict]:
+    """Ramp ladders: one group per gait x ramp friction; the angle rises until the gait no
+    longer climbs the ramp (>= min_success of n), which gives the steepest climbable slope."""
+    ladder = plan["ramp_ladder"]
+    stance, step = (float(v) for v in plan.get("nominal_posture", (0.10, 0.02)))
+    out = []
+    for gait in plan["gaits"]:
+        if gaits and gait not in gaits:
+            continue
+        top = top_speed(gait, cycles[gait], stance, step, max_stride_m)
+        speed = round(min(common, 0.98 * top), 4)
+        for mu in ladder["mu"]:
+            mu = float(mu)
+            angles = [float(a) for a in ladder["angles_deg"]]
+            out.append({"gait": gait, "posture": "nominal", "stance": stance, "step": step, "speed": speed,
+                        "label": "common" if speed >= common else "capped", "mu": mu,
+                        "posture_control": bool(ladder.get("posture_control", True)),
+                        "heights": angles,
+                        "steps": [(f"a{a:04.1f}".replace(".", "p"), {"type": "ramp", "angle_deg": a, "mu": mu})
+                                  for a in angles],
+                        "min_success": int(ladder.get("min_success", 2)),
+                        "name": f"{gait}_mu{mu * 100:03.0f}"})
     return out

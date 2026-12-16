@@ -641,10 +641,9 @@ class Runner:
         for group in groups:
             need = min(group["min_success"], n)
             early_fail = n - need + 1
-            for height in group["heights"]:
-                name = f"{group['name']}_h{height * 1000:03.0f}"
-                cond = dict(group, name=name, group=group["name"],
-                            scenario={"type": "obstacle", "height_m": height})
+            for suffix, scenario in group["steps"]:
+                name = f"{group['name']}_{suffix}"
+                cond = dict(group, name=name, group=group["name"], scenario=scenario)
                 previous = [r for r in self.results if r["condition"] == name]
                 wins = sum(str(r["success"]).lower() in ("true", "1") for r in previous)
                 losses = len(previous) - wins
@@ -660,7 +659,7 @@ class Runner:
                     else:
                         losses += 1
                 if wins < need:
-                    self.log(f"{group['name']}: ladder stops at {height * 1000:.0f} mm ({wins}/{rep})")
+                    self.log(f"{group['name']}: ladder stops at {suffix} ({wins}/{rep})")
                     break
 
 
@@ -810,11 +809,11 @@ def main(argv: list[str] | None = None) -> int:
         rclpy.try_shutdown()
         return status
 
-    if "obstacles" in plan:
+    if "obstacles" in plan or "ramp_ladder" in plan:
         groups = ladder_groups(plan, args.gaits, cycles, max_stride)
         conds = []
         if args.check:
-            groups = [dict(g, heights=g["heights"][:1]) for g in groups[:1] + groups[-1:]]
+            groups = [dict(g, heights=g["heights"][:1], steps=g["steps"][:1]) for g in groups[:1] + groups[-1:]]
     else:
         groups = []
         conds = conditions(plan, args.gaits, cycles, max_stride)
@@ -854,7 +853,7 @@ def main(argv: list[str] | None = None) -> int:
     runner = Runner(node, args, plan, model, xml, meta, nominal, cycles, stand_z, log)
     if args.resume:
         names = {c["name"] for c in conds}
-        prefixes = tuple(g["name"] + "_h" for g in groups)
+        prefixes = tuple(g["name"] + "_" + g["steps"][0][0][0] for g in groups)
         redo = re.compile(args.redo) if args.redo else None
         runner.prune(lambda c: (c in names or (bool(prefixes) and c.startswith(prefixes)))
                      and not (redo and redo.search(c)), meta["distance_m"])

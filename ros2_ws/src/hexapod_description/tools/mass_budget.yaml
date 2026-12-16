@@ -19,6 +19,10 @@
 
 safety_factor: 1.15          # fasteners, wiring, connectors, glue, limit switches (not in the CAD)
 safety_factor_applies_to: [links, electronics]   # battery is a measured mass -> no factor
+# Whole robot weighed on 2026-12-15: 4.4 kg (current build; legs are being redesigned - weigh again).
+# When set, tools/mass_budget.py replaces safety_factor with the value that makes the model total
+# equal this mass (battery unchanged). Remove it to go back to safety_factor (4.147 kg, E1-E5).
+measured_total_kg: 4.4
 
 materials:                   # bulk density, kg/m^3
   petg: 1270
