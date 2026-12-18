@@ -155,22 +155,35 @@ def _ramp_ladder_groups(plan: dict, gaits, cycles: dict, common: float, max_stri
     """Ramp ladders: one group per gait x ramp friction; the angle rises until the gait no
     longer climbs the ramp (>= min_success of n), which gives the steepest climbable slope."""
     ladder = plan["ramp_ladder"]
-    stance, step = (float(v) for v in plan.get("nominal_posture", (0.10, 0.02)))
+    # postures: [[body, step], ...] (H2, 18 Dec 2026) or the single nominal_posture (S2)
+    postures = [tuple(float(v) for v in p) for p in ladder.get("postures", [])] or \
+        [tuple(float(v) for v in plan.get("nominal_posture", (0.10, 0.02)))]
+    directions = ladder.get("directions", ["up"])
+    multi = "postures" in ladder or "directions" in ladder
     out = []
     for gait in plan["gaits"]:
         if gaits and gait not in gaits:
             continue
-        top = top_speed(gait, cycles[gait], stance, step, max_stride_m)
-        speed = round(min(common, 0.98 * top), 4)
-        for mu in ladder["mu"]:
-            mu = float(mu)
-            angles = [float(a) for a in ladder["angles_deg"]]
-            out.append({"gait": gait, "posture": "nominal", "stance": stance, "step": step, "speed": speed,
-                        "label": "common" if speed >= common else "capped", "mu": mu,
-                        "posture_control": bool(ladder.get("posture_control", True)),
-                        "heights": angles,
-                        "steps": [(f"a{a:04.1f}".replace(".", "p"), {"type": "ramp", "angle_deg": a, "mu": mu})
-                                  for a in angles],
-                        "min_success": int(ladder.get("min_success", 2)),
-                        "name": f"{gait}_mu{mu * 100:03.0f}"})
+        for stance, step in postures:
+            top = top_speed(gait, cycles[gait], stance, step, max_stride_m)
+            speed = round(min(common, 0.98 * top), 4)
+            for direction in directions:
+                for mu in ladder["mu"]:
+                    mu = float(mu)
+                    angles = [float(a) for a in ladder["angles_deg"]]
+                    scenario = {"type": "ramp", "mu": mu}
+                    if direction != "up":
+                        scenario["direction"] = direction
+                    name = (f"{gait}_{direction}_mu{mu * 100:03.0f}_b{stance * 1000:.0f}_s{step * 1000:.0f}"
+                            if multi else f"{gait}_mu{mu * 100:03.0f}")
+                    out.append({"gait": gait, "posture": f"{stance * 1000:.0f}/{step * 1000:.0f}",
+                                "stance": stance, "step": step, "speed": speed,
+                                "label": "common" if speed >= common else "capped", "mu": mu,
+                                "direction": direction,
+                                "posture_control": bool(ladder.get("posture_control", True)),
+                                "heights": angles,
+                                "steps": [(f"a{a:04.1f}".replace(".", "p"), dict(scenario, angle_deg=a))
+                                          for a in angles],
+                                "min_success": int(ladder.get("min_success", 2)),
+                                "name": name})
     return out

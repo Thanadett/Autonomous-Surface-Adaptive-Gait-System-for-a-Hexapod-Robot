@@ -9,6 +9,10 @@
 
   <depend>hexapod_interfaces</depend>
   <depend>rclpy</depend>
+  <depend>std_srvs</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>python3-numpy</depend>
+  <exec_depend>hexapod_locomotion</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 

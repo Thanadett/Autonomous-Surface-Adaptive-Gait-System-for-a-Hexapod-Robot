@@ -1,0 +1,39 @@
+# Mixed-terrain course (user, 18 Dec 2026 19:45): does the AI beat every fixed gait ON AVERAGE
+# when the terrain changes along the way? Pre-registered before the runs:
+#   criterion  AI's mean course reward (reward v2, equal weights) higher than the best fixed
+#              gait's on that course, Welch t-test p < 0.05; reported as is either way
+#   courses    two, decided before any run; only terrain types the AI was trained on, no
+#              downhill (never trained); rough layouts (seeds 41 / 42) not in the training data
+#   policies   ai, rule, fixed tripod / ripple / wave (nominal posture 100 / 20 mm, 100 %)
+#   n          5 per policy per course
+#   bash scripts/run_e2.sh --real --ai --headless --plan ai_course -- \
+#     --config $PWD/src/hexapod_evaluation/config/ai_course.yaml --model $PWD/results/ai_model/bandit.npz --resume
+ai_course:
+  ai: true
+  stall_s: 15.0
+  distance_m: 2.12   # meta default only; each course uses its own length (ai_plan._distance)
+  mode: eval
+  n: 5
+  posture_control: true
+  policies: [ai, rule, fixed_tripod, fixed_ripple, fixed_wave]
+  nominal: {stance_m: 0.100, step_m: 0.020, speed_frac: 1.0}
+  terrains:
+    # A: flat -> rough -> flat -> ramp up 12 deg -> 28 deg, ends on the ramp. A ramp-start course
+    #    with a 25-30 deg climb was the plan; in the check runs (18 Dec) every gait stalled at the
+    #    ramp-top edge even with a 12-15 deg transition: the blind planner puts the front feet on
+    #    the steep plane extended, above the real surface after the break (a planner limit)
+    - {type: course, name: A, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.5}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 41},
+       {flat: 0.5}, {ramp: 0.25, deg: 12, mu: 0.9}, {ramp: 0.7, deg: 28, mu: 0.9}]}
+    # B: moderate ramp 20 deg -> long flat -> rough -> flat
+    - {type: course, name: B, ramp_deg: 20, ramp_mu: 0.9, ramp_run_m: 0.6, fillet_deg: 10, fillet_run_m: 0.25, plateau_mu: 0.8,
+       flat1_m: 1.0, rough: {min_m: 0.010, amp_m: 0.030, seed: 42, length_m: 0.6}, flat2_m: 0.5}
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

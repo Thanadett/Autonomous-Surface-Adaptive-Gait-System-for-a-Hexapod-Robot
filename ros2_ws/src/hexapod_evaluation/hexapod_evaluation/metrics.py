@@ -32,6 +32,7 @@ import xml.etree.ElementTree as ET
 import numpy as np
 
 from hexapod_kinematics import LEGS, SEGMENTS, WholeBodyModel, stability_margin
+from hexapod_kinematics.whole_body import convex_hull
 
 G = 9.80665
 JOINTS = tuple(f"{leg}_{seg}_joint" for leg in LEGS for seg in SEGMENTS)
@@ -104,6 +105,10 @@ class TrialSpec:
     slope_yaw_deg: float = 0.0
     ground_point: tuple = (0.0, 0.0, 0.0)
     measure_sink: bool = False       # E3 soft floor: foot sinkage below ground_point's height
+    # mixed-terrain course: segments (x_from, x_to, slope_deg, x_ref, z_ref) - the plane under
+    # the robot for the fall rule (tilt relative to it, height above it); progress is then
+    # measured horizontally (slope_deg 0)
+    profile: tuple = ()
 
     @property
     def time_limit_s(self) -> float:
@@ -156,14 +161,24 @@ def plane_normal(slope_deg: float, slope_yaw_deg: float = 0.0) -> np.ndarray:
     return np.array((-math.sin(a) * math.cos(psi), -math.sin(a) * math.sin(psi), math.cos(a)))
 
 
+def local_plane(profile, x: float):
+    """(slope_deg, ground_point) of the course segment under world x (nearest at the ends)."""
+    segs = sorted(profile, key=lambda s: s[0])
+    seg = next((s for s in segs if s[0] <= x < s[1]), segs[0] if x < segs[0][0] else segs[-1])
+    return seg[2], (seg[3], 0.0, seg[4])
+
+
 def fall_reason(pos, quat, tilt_deg: float, min_z_m: float, slope_deg: float = 0.0,
-                ground_point=(0.0, 0.0, 0.0), slope_yaw_deg: float = 0.0) -> str | None:
+                ground_point=(0.0, 0.0, 0.0), slope_yaw_deg: float = 0.0, profile=()) -> str | None:
     """'roll' / 'pitch' / 'height' when the fall criterion is met, else None.
 
     On a slope the tilt is taken relative to the slope (walking up a 25 deg ramp
     normally is not a fall: the body is pitched -25 deg) and the height is measured
     along the plane normal above the ground plane.
     """
+    if profile:
+        slope_deg, ground_point = local_plane(profile, float(pos[0]))
+        ground_point = (ground_point[0], float(pos[1]), ground_point[2])
     roll, pitch, _ = quat_to_rpy(quat)
     if abs(math.degrees(roll)) > tilt_deg:
         return "roll"
@@ -253,6 +268,65 @@ def measured_ssm(com: np.ndarray, centres: np.ndarray, contact: np.ndarray) -> n
     return out
 
 
+def nesm(com: np.ndarray, feet: np.ndarray) -> float:
+    """Normalized Energy Stability Margin (m) of one instant (Hirose 1998; Garcia & Gonzalez
+    de Santos 2005): the smallest rise of the CoM when the body tips about an edge of the
+    support polygon - i.e. the potential energy per unit weight needed to tip it over.
+
+    com: (3,) world CoM; feet: (k, 3) world support points; gravity along -z. For an edge
+    p1-p2 with unit axis e, R = the component of (com - p1) perpendicular to e: tipping
+    turns R about e, the highest point it reaches is |R| sqrt(1 - e_z^2) above the axis, so
+    the rise is |R| sqrt(1 - e_z^2) - R_z. Unlike the SSM it grows when the CoM is lower
+    (same horizontal margin, smaller R_z -> a larger rise) and
+    it accounts for footholds at different heights (ramps, rough ground).
+    CoM outside the polygon: the (negative) SSM is returned, so the two agree at 0.
+    """
+    feet = np.asarray(feet, float).reshape(-1, 3)
+    com = np.asarray(com, float).reshape(3)
+    ssm = stability_margin(feet[:, :2], com[:2])
+    if not ssm > 0 or len(feet) < 3:
+        return float(ssm)
+    hull = convex_hull(feet[:, :2])
+    idx = [int(np.argmin(np.linalg.norm(feet[:, :2] - h, axis=1))) for h in hull]
+    best = math.inf
+    for i in range(len(idx)):
+        p1, p2 = feet[idx[i]], feet[idx[(i + 1) % len(idx)]]
+        axis = p2 - p1
+        length = float(np.linalg.norm(axis))
+        if length < 1e-9:
+            continue
+        e = axis / length
+        v = com - p1
+        r = v - (v @ e) * e
+        rise = float(np.linalg.norm(r)) * math.sqrt(max(0.0, 1.0 - e[2] ** 2)) - float(r[2])
+        best = min(best, rise)
+    return float(best) if math.isfinite(best) else float(ssm)
+
+
+def measured_nesm(com: np.ndarray, centres: np.ndarray, support: np.ndarray, foot_radius: float = 0.0) -> np.ndarray:
+    """NESM per sample from the supporting feet (contact point = ball centre - radius in z)."""
+    out = np.empty(len(com))
+    down = np.array((0.0, 0.0, foot_radius))
+    for k in range(len(com)):
+        feet = centres[k, support[k]] - down
+        out[k] = nesm(com[k], feet) if len(feet) else -math.inf
+    return out
+
+
+def stability_window(samples: "TrialSamples", model: WholeBodyModel, i0: int, end: int, ground_point,
+                     slope_deg: float, slope_yaw_deg: float = 0.0, foot_radius: float = 0.0) -> dict:
+    """NESM statistics over samples i0..end (also used to re-score logged trials)."""
+    centres, _, com = body_quantities(samples, model)
+    support = support_mask(samples.contact, samples.swing_plan, centres,
+                           plane=(ground_point, plane_normal(slope_deg, slope_yaw_deg)), foot_radius=foot_radius)
+    w = slice(i0, end + 1)
+    values = measured_nesm(com[w], centres[w], support[w], foot_radius)
+    finite = values[np.isfinite(values)]
+    return {"nesm_min_m": float(finite.min()) if finite.size else float("nan"),
+            "nesm_mean_m": float(finite.mean()) if finite.size else float("nan"),
+            "nesm_p5_m": float(np.percentile(finite, 5)) if finite.size else float("nan")}
+
+
 def _runs(mask: np.ndarray) -> list[tuple[int, int]]:
     """Inclusive (start, end) index pairs of consecutive True values."""
     runs, start = [], None
@@ -330,7 +404,7 @@ def evaluate(samples: TrialSamples, spec: TrialSpec, model: WholeBodyModel, *,
     fall_index, reason = None, None
     for k in np.nonzero(t >= t_command)[0]:
         reason = fall_reason(samples.pos[k], samples.quat[k], spec.tilt_deg, spec.min_z_m,
-                             spec.slope_deg, spec.ground_point, spec.slope_yaw_deg)
+                             spec.slope_deg, spec.ground_point, spec.slope_yaw_deg, spec.profile)
         if reason:
             fall_index = int(k)
             break
@@ -398,7 +472,7 @@ def evaluate(samples: TrialSamples, spec: TrialSpec, model: WholeBodyModel, *,
 
     centres, rotations, com = body_quantities(samples, model)
     support = support_mask(samples.contact, samples.swing_plan, centres,
-                           plane=(spec.ground_point, plane_normal(spec.slope_deg, spec.slope_yaw_deg)),
+                           plane=None if spec.profile else (spec.ground_point, plane_normal(spec.slope_deg, spec.slope_yaw_deg)),
                            foot_radius=foot_radius)
     ssm = measured_ssm(com[w], centres[w], support[w])
     finite = ssm[np.isfinite(ssm)]
@@ -415,6 +489,12 @@ def evaluate(samples: TrialSamples, spec: TrialSpec, model: WholeBodyModel, *,
         support_feet_mean=float(support[w].sum(axis=1).mean()),
         stance_feet_planned_mean=float((~samples.swing_plan[w]).sum(axis=1).mean()),
     )
+
+    nesm_values = measured_nesm(com[w], centres[w], support[w], foot_radius)
+    nesm_finite = nesm_values[np.isfinite(nesm_values)]
+    out.update(nesm_min_m=float(nesm_finite.min()) if nesm_finite.size else float("nan"),
+               nesm_mean_m=float(nesm_finite.mean()) if nesm_finite.size else float("nan"),
+               nesm_p5_m=float(np.percentile(nesm_finite, 5)) if nesm_finite.size else float("nan"))
 
     if spec.measure_sink:
         # lowest foot-ball bottom while in contact, below the (flat) ground height

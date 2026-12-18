@@ -1,0 +1,465 @@
+{
+  "generated": "2026-12-18 16:40:28",
+  "seed": 2,
+  "n": 3,
+  "distance_m": 0.6,
+  "plan": {
+    "ai": true,
+    "stall_s": 15.0,
+    "mode": "eval",
+    "n": 3,
+    "posture_control": true,
+    "policies": [
+      "ai",
+      "rule",
+      "fixed_tripod",
+      "fixed_ripple",
+      "fixed_wave"
+    ],
+    "nominal": {
+      "stance_m": 0.1,
+      "step_m": 0.02,
+      "speed_frac": 1.0
+    },
+    "terrains": [
+      {
+        "type": "patch",
+        "mu": 0.6
+      },
+      {
+        "type": "ramp",
+        "angle_deg": 12,
+        "mu": 0.6
+      },
+      {
+        "type": "ramp",
+        "angle_deg": 22,
+        "mu": 0.9
+      },
+      {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.03,
+        "seed": 31
+      }
+    ],
+    "distance_m": 0.6,
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "record_camera": false,
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "ai_eval"
+  },
+  "cycle_times_s": {
+    "tripod": 0.95,
+    "ripple": 1.3,
+    "wave": 2.4
+  },
+  "conditions": [
+    {
+      "group": "patch_mu0.6",
+      "terrain": "patch_mu0.6",
+      "scenario": {
+        "type": "patch",
+        "mu": 0.6
+      },
+      "posture_control": true,
+      "distance_m": 0.6,
+      "name": "e00_patch_mu0.6_ai",
+      "policy": "ai",
+      "label": "ai",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "group": "patch_mu0.6",
+      "terrain": "patch_mu0.6",
+      "scenario": {
+        "type": "patch",
+        "mu": 0.6
+      },
+      "posture_control": true,
+      "distance_m": 0.6,
+      "name": "e00_patch_mu0.6_rule",
+      "policy": "rule",
+      "label": "rule",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "name": "e00_patch_mu0.6_fixed_tripod",
+      "group": "patch_mu0.6",
+      "terrain": "patch_mu0.6",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.1,
+      "label": "fixed_tripod",
+      "posture_control": true,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.6
+      },
+      "distance_m": 0.6
+    },
+    {
+      "name": "e00_patch_mu0.6_fixed_ripple",
+      "group": "patch_mu0.6",
+      "terrain": "patch_mu0.6",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.0577,
+      "label": "fixed_ripple",
+      "posture_control": true,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.6
+      },
+      "distance_m": 0.6
+    },
+    {
+      "name": "e00_patch_mu0.6_fixed_wave",
+      "group": "patch_mu0.6",
+      "terrain": "patch_mu0.6",
+      "policy": "fixed",
+      "gait": "wave",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.025,
+      "label": "fixed_wave",
+      "posture_control": true,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.6
+      },
+      "distance_m": 0.6
+    },
+    {
+      "group": "ramp12_mu0.6",
+      "terrain": "ramp12_mu0.6",
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 12,
+        "mu": 0.6
+      },
+      "posture_control": true,
+      "distance_m": 0.5,
+      "name": "e01_ramp12_mu0.6_ai",
+      "policy": "ai",
+      "label": "ai",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "group": "ramp12_mu0.6",
+      "terrain": "ramp12_mu0.6",
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 12,
+        "mu": 0.6
+      },
+      "posture_control": true,
+      "distance_m": 0.5,
+      "name": "e01_ramp12_mu0.6_rule",
+      "policy": "rule",
+      "label": "rule",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "name": "e01_ramp12_mu0.6_fixed_tripod",
+      "group": "ramp12_mu0.6",
+      "terrain": "ramp12_mu0.6",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.1,
+      "label": "fixed_tripod",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 12,
+        "mu": 0.6
+      },
+      "distance_m": 0.5
+    },
+    {
+      "name": "e01_ramp12_mu0.6_fixed_ripple",
+      "group": "ramp12_mu0.6",
+      "terrain": "ramp12_mu0.6",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.0577,
+      "label": "fixed_ripple",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 12,
+        "mu": 0.6
+      },
+      "distance_m": 0.5
+    },
+    {
+      "name": "e01_ramp12_mu0.6_fixed_wave",
+      "group": "ramp12_mu0.6",
+      "terrain": "ramp12_mu0.6",
+      "policy": "fixed",
+      "gait": "wave",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.025,
+      "label": "fixed_wave",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 12,
+        "mu": 0.6
+      },
+      "distance_m": 0.5
+    },
+    {
+      "group": "ramp22_mu0.9",
+      "terrain": "ramp22_mu0.9",
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 22,
+        "mu": 0.9
+      },
+      "posture_control": true,
+      "distance_m": 0.5,
+      "name": "e02_ramp22_mu0.9_ai",
+      "policy": "ai",
+      "label": "ai",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "group": "ramp22_mu0.9",
+      "terrain": "ramp22_mu0.9",
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 22,
+        "mu": 0.9
+      },
+      "posture_control": true,
+      "distance_m": 0.5,
+      "name": "e02_ramp22_mu0.9_rule",
+      "policy": "rule",
+      "label": "rule",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "name": "e02_ramp22_mu0.9_fixed_tripod",
+      "group": "ramp22_mu0.9",
+      "terrain": "ramp22_mu0.9",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.1,
+      "label": "fixed_tripod",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 22,
+        "mu": 0.9
+      },
+      "distance_m": 0.5
+    },
+    {
+      "name": "e02_ramp22_mu0.9_fixed_ripple",
+      "group": "ramp22_mu0.9",
+      "terrain": "ramp22_mu0.9",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.0577,
+      "label": "fixed_ripple",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 22,
+        "mu": 0.9
+      },
+      "distance_m": 0.5
+    },
+    {
+      "name": "e02_ramp22_mu0.9_fixed_wave",
+      "group": "ramp22_mu0.9",
+      "terrain": "ramp22_mu0.9",
+      "policy": "fixed",
+      "gait": "wave",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.025,
+      "label": "fixed_wave",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 22,
+        "mu": 0.9
+      },
+      "distance_m": 0.5
+    },
+    {
+      "group": "rough10-30_s31",
+      "terrain": "rough10-30_s31",
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.03,
+        "seed": 31
+      },
+      "posture_control": true,
+      "distance_m": 0.6,
+      "name": "e03_rough10-30_s31_ai",
+      "policy": "ai",
+      "label": "ai",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "group": "rough10-30_s31",
+      "terrain": "rough10-30_s31",
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.03,
+        "seed": 31
+      },
+      "posture_control": true,
+      "distance_m": 0.6,
+      "name": "e03_rough10-30_s31_rule",
+      "policy": "rule",
+      "label": "rule",
+      "gait": "auto",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed": null,
+      "speed_frac": null
+    },
+    {
+      "name": "e03_rough10-30_s31_fixed_tripod",
+      "group": "rough10-30_s31",
+      "terrain": "rough10-30_s31",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.1,
+      "label": "fixed_tripod",
+      "posture_control": true,
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.03,
+        "seed": 31
+      },
+      "distance_m": 0.6
+    },
+    {
+      "name": "e03_rough10-30_s31_fixed_ripple",
+      "group": "rough10-30_s31",
+      "terrain": "rough10-30_s31",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.0577,
+      "label": "fixed_ripple",
+      "posture_control": true,
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.03,
+        "seed": 31
+      },
+      "distance_m": 0.6
+    },
+    {
+      "name": "e03_rough10-30_s31_fixed_wave",
+      "group": "rough10-30_s31",
+      "terrain": "rough10-30_s31",
+      "policy": "fixed",
+      "gait": "wave",
+      "stance": 0.1,
+      "step": 0.02,
+      "speed_frac": 1.0,
+      "speed": 0.025,
+      "label": "fixed_wave",
+      "posture_control": true,
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.03,
+        "seed": 31
+      },
+      "distance_m": 0.6
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_44244_e2",
+  "mode": "full"
+}

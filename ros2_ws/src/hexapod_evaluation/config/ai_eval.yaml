@@ -1,0 +1,33 @@
+# AI pipeline, closed-loop evaluation (18 Dec 2026) - the simulated twin of H4-H6:
+#   bash scripts/run_e2.sh --real --ai --plan ai_eval -- --model results/ai_model/bandit.npz --resume
+# Terrains NOT seen in ai_collect (other angles / frictions / heights / rough seeds).
+# Policies:
+#   ai           AUTO with the trained bandit (gait + body/step height + speed cap)
+#   rule         AUTO with the rule-based gait at the nominal posture, full speed
+#   fixed_<gait> one gait, nominal posture (body 100 / step 20 mm), full speed
+ai_eval:
+  ai: true
+  # a trial without 10 mm of forward progress for 15 s (sim time) ends there as a failure (user, 18 Dec 2026)
+  stall_s: 15.0
+  mode: eval
+  n: 3
+  posture_control: true
+  policies: [ai, rule, fixed_tripod, fixed_ripple, fixed_wave]
+  nominal: {stance_m: 0.100, step_m: 0.020, speed_frac: 1.0}
+  terrains:
+    - {type: patch, mu: 0.6}
+    - {type: ramp, angle_deg: 12, mu: 0.6}
+    - {type: ramp, angle_deg: 22, mu: 0.9}
+    - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 31}   # unseen layout
+    - {type: ramp, angle_deg: 32, mu: 0.9}   # steep, unseen (user, 18 Dec 2026): Wave / Ripple vs Tripod
+  distance_m: 0.6
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

@@ -42,6 +42,17 @@ def generate_launch_description():
                     "ranges from calibration.yaml, body >= 85 mm, step <= 35 mm, 50 Hz control, "
                     "servo slew 3.3 rad/s + one-cycle command delay (controllers_sim_real.yaml)",
     )
+    headless_arg = DeclareLaunchArgument(
+        "headless", default_value="false", description="true: Gazebo server only (no GUI window)")
+    ai_arg = DeclareLaunchArgument(
+        "ai_pipeline", default_value="false",
+        description="true: AI pipeline (18 Dec 2026) - terrain_estimator_node (depth plane fit -> "
+                    "/terrain_features, needs use_camera:=true) + gait_selector_node (AUTO decisions)",
+    )
+    model_arg = DeclareLaunchArgument(
+        "model_path", default_value="",
+        description="gait_selector_node model (.npz from ai_train); empty = rule-based gait only",
+    )
     rviz_arg = DeclareLaunchArgument(
         "use_rviz", default_value="true", description="Also open RViz alongside Gazebo"
     )
@@ -77,7 +88,7 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(
             PathJoinSubstitution([FindPackageShare("hexapod_simulation"), "launch", "gazebo.launch.py"])
         ),
-        launch_arguments={"world": LaunchConfiguration("world")}.items(),
+        launch_arguments={"world": LaunchConfiguration("world"), "headless": LaunchConfiguration("headless")}.items(),
     )
 
     robot_state_publisher = Node(
@@ -159,6 +170,31 @@ def generate_launch_description():
         emulate_tty=True,
     )
 
+    # Foot contact sensors -> /foot_contacts (FootContacts): stand-in for the limit-switch driver,
+    # read by state_estimator_node for contact_ratio / slip_index
+    contacts = Node(
+        package="hexapod_simulation",
+        executable="contacts_aggregator.py",
+        parameters=[{"use_sim_time": True}],
+        output="screen",
+    )
+    terrain_estimator = Node(
+        package="hexapod_perception",
+        executable="terrain_estimator_node",
+        parameters=[{"use_sim_time": True, "depth_noise": True}],
+        output="screen",
+        emulate_tty=True,
+        condition=IfCondition(LaunchConfiguration("ai_pipeline")),
+    )
+    gait_selector = Node(
+        package="hexapod_gait_selector",
+        executable="gait_selector_node",
+        parameters=[{"use_sim_time": True, "model_path": LaunchConfiguration("model_path")}],
+        output="screen",
+        emulate_tty=True,
+        condition=IfCondition(LaunchConfiguration("ai_pipeline")),
+    )
+
     loco_params = [
         PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
         {
@@ -225,6 +261,9 @@ def generate_launch_description():
             x_arg,
             y_arg,
             real_arg,
+            headless_arg,
+            ai_arg,
+            model_arg,
             rviz_arg,
             gazebo,
             robot_state_publisher,
@@ -234,6 +273,9 @@ def generate_launch_description():
             spawn,
             delayed_controllers,
             state_estimator,
+            contacts,
+            terrain_estimator,
+            gait_selector,
             locomotion,
             locomotion_real,
             rviz,

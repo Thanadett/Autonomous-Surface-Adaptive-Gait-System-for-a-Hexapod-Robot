@@ -10,6 +10,9 @@
   <depend>hexapod_interfaces</depend>
   <depend>rclpy</depend>
   <depend>sensor_msgs</depend>
+  <depend>sensor_msgs_py</depend>
+  <depend>geometry_msgs</depend>
+  <depend>python3-numpy</depend>
   <depend>std_srvs</depend>
   <depend>tf2_ros_py</depend>
 

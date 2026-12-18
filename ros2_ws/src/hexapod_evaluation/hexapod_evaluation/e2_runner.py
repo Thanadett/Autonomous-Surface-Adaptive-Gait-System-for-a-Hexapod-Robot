@@ -52,14 +52,16 @@ from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from sensor_msgs.msg import Image, Imu, JointState
 from std_msgs.msg import Bool, Float64, String
+from std_srvs.srv import Trigger
 from tf2_msgs.msg import TFMessage
 
-from hexapod_interfaces.msg import LocomotionState
+from hexapod_interfaces.msg import GaitSelection, LocomotionState, TerrainFeatures
 from hexapod_interfaces.srv import SetGaitMode
 from hexapod_kinematics import LEGS, SEGMENTS, WholeBodyModel
 
 from .metrics import JOINTS, TrialSamples, TrialSpec, evaluate, fall_reason, foot_radius_from_urdf, quat_to_rpy
 from .e2_plan import conditions, gait_cycle_times, gait_params, ladder_groups, load_plan
+from . import ai_plan
 from .e2_report import write_summary
 from . import scenario as scn
 
@@ -73,11 +75,17 @@ SNAPSHOT_PERIOD_S = 0.5  # camera snapshots while walking (E6 dataset)
 SNAPSHOT_STRIDE = 4      # 424 x 240 -> 106 x 60
 BAG_TOPICS = ["/tf", "/joint_states", "/locomotion_state", "/cmd_vel", "/imu/data", "/state/attitude"] + \
     [f"/foot_contacts/{leg}" for leg in LEGS] + [f"/joint_wrench/{leg}_{seg}" for leg in LEGS for seg in SEGMENTS]
+STALL_STEP_M = 0.010   # forward progress that counts as "still walking" (stall rule)
 ROW_KEYS = ("trial", "condition", "group", "speed_label", "rep", "t_command", "warmup_s", "distance_m",
             "stance_m", "step_m", "cadence_scale", "posture_control", "scenario", "surface_mu", "soft",
             "slope_deg", "obstacle_h_m", "ground_x", "ground_y", "ground_z",
             "start_x", "start_y", "start_yaw_deg", "torque_msgs", "contact_msgs",
             "imu_msgs", "snapshots", "start_height_mm", "rtf")
+CONTEXT_KEYS = ("slope_pitch_rad", "slope_roll_rad", "roughness_m", "max_step_height_m",
+                "body_roll_rad", "body_pitch_rad", "tilt_variance", "contact_ratio", "slip_index")
+WALK_FEATURE_KEYS = ("tilt_variance", "contact_ratio", "slip_index")
+CONTEXT_WINDOW_S = 1.0                  # terrain features averaged (median) over this, standing at the start
+AUTO_ENGAGE_S = 20.0                    # AUTO trials: time for the selector's posture to be reached
 TERRAIN_PREFIXES = ("scn_", "calib_")   # models this runner creates (everything else belongs to the world)
 START_HEIGHT_TOL_M = 0.025              # base_link height above the terrain surface after settling vs expected
 MIN_WALL_RTF = 0.25                     # a walk that runs slower than this is aborted (wall-clock guard)
@@ -125,6 +133,11 @@ class TrialRecorder(Node):
         self.depth_msg = None
         self.snapshots: list[dict] = []
         self.last_snapshot_t = -math.inf
+        self.features: TerrainFeatures | None = None      # AI pipeline: latest /terrain_features
+        self.feature_log: list[TerrainFeatures] = []      # while recording (walk statistics)
+        self.selection: GaitSelection | None = None       # latest /gait_selection
+        self.gait_log: list[str] = []                     # active gait per LocomotionState while recording
+        self.speed_caps: list[float] = []                 # selector speed caps while recording
 
         self.create_subscription(TFMessage, "/tf", self.on_tf, 100)
         self.create_subscription(JointState, "/joint_states", self.on_joint_state, 50)
@@ -142,6 +155,12 @@ class TrialRecorder(Node):
         if record_camera:
             self.create_subscription(Image, "/camera/image", self.on_rgb, qos_profile_sensor_data)
             self.create_subscription(Image, "/camera/depth_image", self.on_depth, qos_profile_sensor_data)
+        self.create_subscription(TerrainFeatures, "/terrain_features", self.on_features, 10)
+        self.create_subscription(GaitSelection, "/gait_selection", self.on_selection, 10)
+        self.selector_reset = self.create_client(Trigger, "/gait_selector_node/reset")
+        from rcl_interfaces.srv import SetParameters
+        self.selector_params = self.create_client(SetParameters, "/gait_selector_node/set_parameters")
+        self.selector_model: str | None = None   # model_path last set on the selector
         self.cmd = self.create_publisher(Twist, "/cmd_vel", 10)
         self.stance_cmd = self.create_publisher(Float64, "/stance_height_command", 10)
         self.step_cmd = self.create_publisher(Float64, "/step_height_command", 10)
@@ -176,6 +195,18 @@ class TrialRecorder(Node):
 
     def on_loco(self, msg: LocomotionState) -> None:
         self.loco = msg
+        if self.recording:
+            self.gait_log.append(msg.active_gait)
+
+    def on_features(self, msg: TerrainFeatures) -> None:
+        self.features = msg
+        if self.recording:
+            self.feature_log.append(msg)
+
+    def on_selection(self, msg: GaitSelection) -> None:
+        self.selection = msg
+        if self.recording and math.isfinite(msg.speed_m_s):
+            self.speed_caps.append(msg.speed_m_s)
 
     def on_imu(self, msg: Imu) -> None:
         g, a = msg.angular_velocity, msg.linear_acceleration
@@ -273,6 +304,61 @@ class TrialRecorder(Node):
         return self.spin_sim(5.0, every=lambda: self.send(0.0),
                              stop=lambda: self.loco is not None and self.loco.active_gait == gait
                              and self.loco.transition_state != "blending")
+
+    def call_mode(self, mode: str, timeout: float = 10.0) -> bool:
+        if not self.set_mode.wait_for_service(timeout_sec=timeout):
+            return False
+        future = self.set_mode.call_async(SetGaitMode.Request(mode=mode))
+        end = time.monotonic() + timeout
+        while not future.done() and time.monotonic() < end:
+            rclpy.spin_once(self, timeout_sec=0.05)
+        return future.done() and future.result().accepted
+
+    def set_selector_model(self, path: str, timeout: float = 10.0) -> bool:
+        """model_path parameter of gait_selector_node ('' = rule-based); no call if unchanged."""
+        if self.selector_model == path:
+            return True
+        from rcl_interfaces.msg import Parameter as ParamMsg, ParameterType, ParameterValue
+        from rcl_interfaces.srv import SetParameters
+        if not self.selector_params.wait_for_service(timeout_sec=timeout):
+            return False
+        request = SetParameters.Request(parameters=[ParamMsg(
+            name="model_path", value=ParameterValue(type=ParameterType.PARAMETER_STRING, string_value=path))])
+        future = self.selector_params.call_async(request)
+        end = time.monotonic() + timeout
+        while not future.done() and time.monotonic() < end:
+            rclpy.spin_once(self, timeout_sec=0.05)
+        ok = future.done() and all(r.successful for r in future.result().results)
+        if ok:
+            self.selector_model = path
+        return ok
+
+    def reset_selector(self, timeout: float = 5.0) -> bool:
+        if not self.selector_reset.wait_for_service(timeout_sec=timeout):
+            return False
+        future = self.selector_reset.call_async(Trigger.Request())
+        end = time.monotonic() + timeout
+        while not future.done() and time.monotonic() < end:
+            rclpy.spin_once(self, timeout_sec=0.05)
+        return future.done() and future.result().success
+
+    def capture_context(self, seconds: float = CONTEXT_WINDOW_S) -> dict:
+        """Median of the valid /terrain_features over `seconds` (robot standing at the start)."""
+        got: list[TerrainFeatures] = []
+        last = [None]
+
+        def grab():
+            msg = self.features
+            if msg is not None and msg is not last[0]:
+                last[0] = msg
+                got.append(msg)
+        self.spin_sim(seconds, every=lambda: (self.send(0.0), grab()))
+        valid = [m for m in got if m.valid]
+        out = {"ctx_msgs": len(got), "ctx_valid_frac": (len(valid) / len(got)) if got else 0.0}
+        for key in CONTEXT_KEYS:
+            values = [getattr(m, key) for m in valid if math.isfinite(getattr(m, key))]
+            out[f"ctx_{key}"] = float(np.median(values)) if values else math.nan
+        return out
 
 
 def teleport(world: str, model: str, x: float, y: float, z: float, yaw: float,
@@ -437,6 +523,7 @@ class Runner:
         offsets = self.rng.uniform(-1.0, 1.0, size=3)
         row = None
         for attempt in range(1 + self.SKIP_RETRIES):
+            self.last_attempt = attempt == self.SKIP_RETRIES
             if attempt:
                 self.log(f"{trial_id}: retry {attempt}/{self.SKIP_RETRIES} after a skip")
             row = self._trial(cond, trial_id, rep, extra, offsets)
@@ -452,7 +539,9 @@ class Runner:
         stance, step = cond.get("stance", self.nominal[0]), cond.get("step", self.nominal[1])
         posture_control = bool(cond.get("posture_control", False))
         scenario = cond.get("scenario")
-        distance = self.args.distance or (0.3 if self.args.check else 0.5 if self.args.quick else float(plan["distance_m"]))
+        distance = self.args.distance or (0.3 if self.args.check else 0.5 if self.args.quick
+                                          else float(cond.get("distance_m") or plan["distance_m"]))
+        auto = cond.get("policy") in ("ai", "rule")
         dx, dy, dyaw_u = offsets
         # 1. stop, posture, gait (at rest the switch completes at once)
         node.spin_sim(3.0, every=lambda: node.send(0.0))
@@ -460,7 +549,7 @@ class Runner:
             log(f"{trial_id}: SKIP - posture body {stance * 1000:.0f} / step {step * 1000:.0f} mm / "
                 f"posture control {posture_control} not confirmed by locomotion_node (rebuilt?)")
             return None
-        if not node.set_gait(gait):
+        if not node.set_gait("tripod" if auto else gait):   # AUTO trials start standing in tripod
             log(f"{trial_id}: SKIP - set_gait_mode MANUAL:{gait} failed or never applied")
             return None
         # 2. terrain piece (park first: never create / delete under the robot)
@@ -481,6 +570,10 @@ class Runner:
             return self._walk(cond, trial_id, rep, gait, speed, stance, step, posture_control, scenario, piece,
                               distance, (dx, dy, dyaw_u), extra)
         finally:
+            if auto:   # back to MANUAL so the selector no longer moves the posture between trials
+                current = node.loco.active_gait if node.loco is not None else "tripod"
+                if not node.call_mode(f"MANUAL:{current}"):
+                    log(f"{trial_id}: could not switch back to MANUAL:{current}")
             if spawned:
                 self.park()
                 ok, detail = scn.gz_remove(plan["world"], f"scn_{trial_id}")
@@ -519,18 +612,50 @@ class Runner:
         _, p_now, _ = node.pose
         start_height = -math.sin(a) * (p_now[0] - gx) + math.cos(a) * (p_now[2] - gz)
         if abs(start_height - base_height) > START_HEIGHT_TOL_M:
+            if plan.get("ai") and abs(piece["slope_deg"]) > 0 and getattr(self, "last_attempt", False):
+                # AI datasets: a robot that cannot even stand on the ramp (slides off while
+                # settling, every attempt) is a failed trial of that action, not a missing one -
+                # otherwise the model never sees that steep ramps fail (S2: Wave at 45 deg)
+                return self._start_failure(cond, trial_id, rep, piece, scenario, start_height, base_height,
+                                           (x0, y0, yaw0), extra)
             log(f"{trial_id}: SKIP - start check: base {start_height * 1000:.0f} mm above the {piece['describe']} "
                 f"surface, expected {base_height * 1000:.0f} mm (terrain not as planned / bad teleport)")
             return None
+        # 3b. AI pipeline: context the robot senses standing at the start; AUTO trials hand over
+        ai_row: dict = {}
+        policy = cond.get("policy", "fixed")
+        if plan.get("ai"):
+            ai_row.update(node.capture_context())
+            if ai_row["ctx_valid_frac"] < 0.5:   # slow point clouds (overloaded machine): one longer try
+                log(f"{trial_id}: only {ai_row['ctx_valid_frac']:.0%} of {ai_row['ctx_msgs']} "
+                    "/terrain_features messages valid at the start - capturing again (3 s)")
+                ai_row.update(node.capture_context(3.0))
+            if ai_row["ctx_valid_frac"] < 0.5:
+                log(f"{trial_id}: SKIP - no valid context ({ai_row['ctx_valid_frac']:.0%} valid): a trial "
+                    "without the context the policy would see is no training sample")
+                return None
+        command_speed = speed
+        if policy in ("ai", "rule"):
+            chosen = self.engage_auto(trial_id, policy)
+            if chosen is None:
+                return None
+            ai_row.update(chosen)
+            gait, stance, step = chosen["ai_gait"], chosen["ai_stance_m"], chosen["ai_step_m"]
+            # time limit from the slowest speed the selector could pick (it may switch to Wave
+            # on the way); the operator command is the maximum, capped by the selector
+            speed = min(chosen["ai_speed_m_s"], 0.3 * 0.025) if policy == "ai" else 0.3 * 0.025
+            command_speed = 0.10
         # 4. walk
         loco = node.loco
         cadence = loco.cadence_scale if loco is not None and getattr(loco, "cadence_scale", 0) > 0 else 1.0
         spec = TrialSpec(gait, speed, distance_m=distance, time_factor=float(plan["time_factor"]),
                          warmup_s=float(plan["warmup_cycles"]) * self.cycles[gait] * cadence,
                          tilt_deg=float(fall_cfg["tilt_deg"]), min_z_m=float(fall_cfg["min_z_m"]),
-                         slope_deg=piece["slope_deg"], ground_point=tuple(piece["ground_point"]),
+                         slope_deg=piece.get("metric_slope_deg", piece["slope_deg"]),
+                         ground_point=tuple(piece["ground_point"]), profile=tuple(piece.get("profile", ())),
                          measure_sink=bool(scenario and scenario.get("type") == "patch"))
         node.rows, node.snapshots = [], []
+        node.feature_log, node.gait_log, node.speed_caps = [], [], []
         node.last_snapshot_t = -math.inf
         node.torque_messages = node.contact_messages = node.imu_messages = 0
         bag = start_bag(os.path.join(self.args.out, "bags", trial_id)) if self.args.bag else None
@@ -543,7 +668,8 @@ class Runner:
             if node.pose is None:
                 return False
             t, pos, quat = node.pose
-            if fall_reason(pos, quat, spec.tilt_deg, spec.min_z_m, spec.slope_deg, spec.ground_point):
+            if fall_reason(pos, quat, spec.tilt_deg, spec.min_z_m, spec.slope_deg, spec.ground_point,
+                           profile=spec.profile):
                 return True
             if t < t_command + spec.warmup_s:
                 return False
@@ -552,11 +678,20 @@ class Runner:
                 origin.update(p=np.array(pos), h=np.array((math.cos(yaw), math.sin(yaw))))
             d = np.array(pos) - origin["p"]
             progress = along[0] * float(d[:2] @ origin["h"]) + along[1] * float(d[2])
+            # stall (user, 18 Dec 2026): no forward progress of STALL_STEP_M for STALL_S of sim
+            # time -> the trial ends here and counts as a failure (goal not reached)
+            if stall_s > 0:
+                if "best" not in origin or progress > origin["best"] + STALL_STEP_M:
+                    origin.update(best=progress, t_best=t)
+                elif t - origin["t_best"] >= stall_s:
+                    origin["stalled"] = t - origin["t_best"]
+                    return True
             return progress >= spec.distance_m + 0.01
 
+        stall_s = float(plan.get("stall_s", 0.0) or 0.0)
         sim_budget = spec.warmup_s + spec.time_limit_s + 1.0
         wall0, sim0 = time.monotonic(), node.now()
-        finished = node.spin_sim(sim_budget, every=lambda: node.send(speed), stop=done,
+        finished = node.spin_sim(sim_budget, every=lambda: node.send(command_speed), stop=done,
                                  wall_limit=30.0 + sim_budget / MIN_WALL_RTF)
         sim_elapsed, wall_elapsed = node.now() - sim0, time.monotonic() - wall0
         rtf = sim_elapsed / max(wall_elapsed, 1e-3)
@@ -600,8 +735,11 @@ class Runner:
                     "imu_msgs": node.imu_messages, "snapshots": n_snap,
                     "start_height_mm": start_height * 1000.0, "rtf": rtf})
         row.update(extra or {})
+        row["stalled_s"] = round(origin["stalled"], 2) if "stalled" in origin else ""
         row.update(evaluate(samples, spec, self.model, t_command=t_command, foot_radius=self.foot_radius,
                             effort_limit=self.effort_limit, velocity_limit=self.velocity_limit))
+        if plan.get("ai"):
+            row.update(self.ai_columns(cond, policy, ai_row, row))
         self._write(row)
         log(f"{trial_id}: {'OK  ' if row['success'] else 'FAIL'} [{piece['describe']}] "
             f"v {row.get('speed_m_s', math.nan) * 1000:6.1f} mm/s  "
@@ -610,9 +748,100 @@ class Runner:
             f"pitch {row.get('pitch_mean_deg', math.nan):5.1f} deg  "
             f"{('fall:' + row['fall_reason']) if row.get('fell') else ''}"
             + ("" if node.torque_messages else "  [no /joint_wrench data -> CoT NaN]")
-            + ("" if node.contact_messages else "  [no contact data]"))
+            + ("" if node.contact_messages else "  [no contact data]")
+            + (f"  R {row['reward']:+.3f}" if "reward" in row else ""))
         node.spin_sim(1.0, every=lambda: node.send(0.0))
         return row
+
+    def _start_failure(self, cond, trial_id, rep, piece, scenario, start_height, base_height, start, extra):
+        node, log = self.node, self.log
+        ai_row = node.capture_context()
+        row = {key: "" for key in ROW_KEYS}
+        x0, y0, yaw0 = start
+        row.update({"trial": trial_id, "condition": cond["name"], "group": cond.get("group", ""),
+                    "speed_label": cond.get("label", ""), "rep": rep, "stance_m": cond.get("stance"),
+                    "step_m": cond.get("step"), "posture_control": bool(cond.get("posture_control", False)),
+                    "scenario": json.dumps(scenario or {}, sort_keys=True),
+                    "surface_mu": (scenario or {}).get("mu", ""), "slope_deg": piece["slope_deg"],
+                    "ground_x": piece["ground_point"][0], "ground_y": piece["ground_point"][1],
+                    "ground_z": piece["ground_point"][2], "start_x": x0, "start_y": y0,
+                    "start_yaw_deg": math.degrees(yaw0), "start_height_mm": start_height * 1000.0,
+                    "gait": cond["gait"], "speed_cmd_m_s": cond.get("speed"), "success": False, "fell": True,
+                    "fall_reason": "start_slide", "speed_m_s": 0.0, "progress_m": 0.0})
+        row.update(extra or {})
+        row.update(self.ai_columns(cond, cond.get("policy", "fixed"), ai_row, row))
+        self._write(row)
+        log(f"{trial_id}: FAIL [{piece['describe']}] cannot stand on the ramp (base {start_height * 1000:.0f} mm "
+            f"above the surface, expected {base_height * 1000:.0f} mm, every attempt) - recorded as a failed trial  "
+            f"R {row['reward']:+.3f}")
+        return row
+
+    def engage_auto(self, trial_id: str, policy: str) -> dict | None:
+        """AUTO trials: clear the selector, switch locomotion to AUTO and wait (standing) until
+        the gait and - for the model - the body / step height it chose are reached."""
+        node, log = self.node, self.log
+        model = os.path.abspath(self.args.model or self.plan.get("model_path", "")) if policy == "ai" else ""
+        if policy == "ai" and not os.path.isfile(model):
+            raise RunAbort(f"policy 'ai' needs a model: --model or plan model_path ({model!r} not found)")
+        if not node.set_selector_model(model):
+            log(f"{trial_id}: SKIP - could not set gait_selector_node model_path={model!r}")
+            return None
+        node.selection = None
+        if not node.reset_selector():
+            log(f"{trial_id}: SKIP - /gait_selector_node/reset unavailable (is the selector running?)")
+            return None
+        if not node.call_mode("AUTO"):
+            log(f"{trial_id}: SKIP - set_gait_mode AUTO refused")
+            return None
+        names = {GaitSelection.TRIPOD: "tripod", GaitSelection.RIPPLE: "ripple", GaitSelection.WAVE: "wave"}
+
+        def ready() -> bool:
+            sel, loco = node.selection, node.loco
+            if sel is None or loco is None:
+                return False
+            if loco.active_gait != names.get(sel.gait) or loco.transition_state == "blending":
+                return False
+            if policy == "ai":
+                if not (sel.source == "model" and math.isfinite(sel.stance_height_m)):
+                    return False
+                return (abs(loco.stance_height_m - sel.stance_height_m) < 1e-3
+                        and abs(loco.step_height_m - sel.step_height_m) < 1e-3)
+            return True
+        if not node.spin_sim(AUTO_ENGAGE_S, every=lambda: node.send(0.0), stop=ready):
+            sel = node.selection
+            log(f"{trial_id}: SKIP - AUTO did not settle in {AUTO_ENGAGE_S:.0f} s "
+                f"(selection {'none' if sel is None else names.get(sel.gait)} / source "
+                f"{'-' if sel is None else sel.source})")
+            return None
+        sel, loco = node.selection, node.loco
+        return {"ai_gait": loco.active_gait, "ai_stance_m": loco.stance_height_m, "ai_step_m": loco.step_height_m,
+                "ai_speed_m_s": sel.speed_m_s if math.isfinite(sel.speed_m_s) else math.nan,
+                "ai_confidence": sel.confidence, "ai_source": sel.source, "ai_model": sel.model_version,
+                "ai_probabilities": json.dumps([round(p, 4) for p in sel.probabilities]),
+                "ai_inference_ms": sel.inference_ms}
+
+    def ai_columns(self, cond: dict, policy: str, ai_row: dict, row: dict) -> dict:
+        from hexapod_gait_selector.reward import components_from_row, reward_from_row
+        from hexapod_gait_selector.action_space import top_speed
+        frac = cond.get("speed_frac")
+        if frac is None and policy == "fixed":   # ladders (H2) command a speed, not a fraction
+            frac = float(cond["speed"]) / top_speed(cond["gait"], float(cond["stance"]), float(cond["step"]))
+        out = dict(ai_row, policy=policy,
+                   terrain=cond.get("terrain") or ai_plan.terrain_label(cond.get("scenario") or {"type": "flat"}),
+                   speed_frac=round(frac, 4) if frac is not None else "")
+        if policy in ("ai", "rule"):
+            out.update(stance_m=ai_row.get("ai_stance_m", math.nan), step_m=ai_row.get("ai_step_m", math.nan))
+            gaits = self.node.gait_log
+            out["gait_switches"] = sum(1 for a, b in zip(gaits, gaits[1:]) if a != b)
+            out["gaits_used"] = "+".join(dict.fromkeys(gaits))
+            caps = self.node.speed_caps
+            out["ai_speed_cap_mean"] = float(np.mean(caps)) if caps else math.nan
+        for key in WALK_FEATURE_KEYS:
+            values = [getattr(m, key) for m in self.node.feature_log if math.isfinite(getattr(m, key))]
+            out[f"walk_{key}_mean"] = float(np.mean(values)) if values else math.nan
+        out.update(components_from_row(row))
+        out["reward"] = reward_from_row(row)
+        return out
 
     def _write(self, row: dict) -> None:
         self.results.append(row)
@@ -629,13 +858,78 @@ class Runner:
 
     # -- plan kinds -------------------------------------------------------------
     def run_conditions(self, conds: list[dict], n: int) -> None:
+        ramp_angles = sorted({float(c["scenario"]["angle_deg"]) for c in conds
+                              if (c.get("scenario") or {}).get("type") == "ramp"})
         for rep in range(1, n + 1):
             for cond in conds:
                 trial_id = f"{cond['name']}_{rep:02d}"
                 if trial_id in self.done_ids:
                     self.rng.uniform(size=3)
                     continue
+                if self.plan.get("ramp_skip_rule") and self._ramp_inferred_fail(cond, ramp_angles, trial_id):
+                    self.rng.uniform(size=3)   # keep the offsets of later trials as without the skip
+                    continue
                 self.trial(cond, trial_id, rep)
+
+    def _ramp_inferred_fail(self, cond: dict, angles: list[float], trial_id: str) -> bool:
+        """Monotonic skip rule for uphill ramps (user, 18 Dec 2026): if EVERY trial of this
+        gait at the next lower ramp angle of the same friction failed (or was itself skipped by
+        this rule), the steeper angle is not run - "not tested, inferred to fail", logged in
+        inferred_skips.csv (not a training row: there is no measured context)."""
+        scenario = cond.get("scenario") or {}
+        if scenario.get("type") != "ramp" or scenario.get("direction", "up") != "up" or cond.get("policy") != "fixed":
+            return False
+        if not hasattr(self, "inferred"):   # resumed run: the skips decided before
+            self.inferred = set()
+            path = os.path.join(self.args.out, "inferred_skips.csv")
+            if os.path.exists(path):
+                with open(path, encoding="utf-8") as handle:
+                    for r in csv.DictReader(handle):
+                        self.inferred.add((r["gait"], float(r["mu"]), float(r["angle_deg"])))
+                        self.inferred_ids = getattr(self, "inferred_ids", set()) | {r["trial"]}
+        if trial_id in getattr(self, "inferred_ids", set()):
+            return True
+        angle, mu = float(scenario["angle_deg"]), float(scenario.get("mu", 0.8))
+        # a ramp nobody can stand on (static friction mu < tan(angle)): after 2 trials whose robot
+        # slid off while settling and none that stood, the rest of this ramp is not run either
+        here = [r for r in self.results if r.get("terrain") == cond.get("terrain")]
+        slides = sum(r.get("fall_reason") == "start_slide" for r in here)
+        lower = [a for a in angles if a < angle]
+        prev = lower[-1] if lower else None
+        key = (cond["gait"], mu, prev)
+        if slides >= 2 and slides == len(here):
+            reason = f"robot could not stand on this ramp in {slides} trial(s) (slid off while settling)"
+        elif prev is None:
+            return False
+        elif key in getattr(self, "inferred", set()):
+            reason = f"{prev:g} deg already inferred to fail"
+        else:
+            results = []
+            for row in self.results:
+                try:
+                    sc = json.loads(row.get("scenario") or "{}")
+                except ValueError:
+                    continue
+                if (sc.get("type") == "ramp" and sc.get("direction", "up") == "up" and row.get("gait") == cond["gait"]
+                        and abs(float(sc.get("angle_deg", -1)) - prev) < 1e-6 and abs(float(sc.get("mu", 0.8)) - mu) < 1e-6
+                        and row.get("policy", "fixed") == "fixed"):
+                    results.append(str(row.get("success")).lower() in ("true", "1"))
+            if not results or any(results):
+                return False
+            reason = f"all {len(results)} {cond['gait']} trial(s) at {prev:g} deg / mu {mu:g} failed"
+        if not hasattr(self, "inferred"):
+            self.inferred = set()
+        self.inferred.add((cond["gait"], mu, angle))
+        path = os.path.join(self.args.out, "inferred_skips.csv")
+        new = not os.path.exists(path)
+        with open(path, "a", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            if new:
+                writer.writerow(["trial", "gait", "mu", "angle_deg", "stance_m", "step_m", "speed_frac", "reason"])
+            writer.writerow([trial_id, cond["gait"], mu, angle, cond.get("stance"), cond.get("step"),
+                             cond.get("speed_frac"), reason])
+        self.log(f"{trial_id}: NOT RUN - inferred to fail ({reason})")
+        return True
 
     def run_ladders(self, groups: list[dict], n: int) -> None:
         for group in groups:
@@ -771,6 +1065,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="with --resume: run the conditions matching REGEX again (their rows are dropped, "
                              "the csv before is kept as e2_trials.pruned_<time>.csv), e.g. '_pc$'")
     parser.add_argument("--bag", action="store_true", help="rosbag2 per trial (bags/<trial>)")
+    parser.add_argument("--shard", metavar="K/N",
+                        help="AI plans: run only conditions i with i %% N == K (parallel simulations, "
+                             "one output folder each; ai_train reads them all)")
+    parser.add_argument("--model", help="AI plans: bandit model (.npz) for the 'ai' policy (default: plan model_path)")
     parser.add_argument("--no-samples", action="store_true", help="do not keep samples/<trial>.npz")
     args = parser.parse_args(argv)
 
@@ -809,7 +1107,18 @@ def main(argv: list[str] | None = None) -> int:
         rclpy.try_shutdown()
         return status
 
-    if "obstacles" in plan or "ramp_ladder" in plan:
+    if plan.get("ai") and "ramp_ladder" not in plan and "obstacles" not in plan:
+        groups = []
+        conds = ai_plan.conditions(plan)
+        if args.gaits:
+            conds = [c for c in conds if c["gait"] in args.gaits or c.get("policy") in ("ai", "rule")]
+        if args.shard:
+            k, n_shards = (int(v) for v in args.shard.split("/"))
+            conds = [c for i, c in enumerate(conds) if i % n_shards == k]
+            log(f"shard {k}/{n_shards}: {len(conds)} condition(s)")
+        if args.check:
+            conds = conds[:1] + (conds[-1:] if len(conds) > 1 else [])
+    elif "obstacles" in plan or "ramp_ladder" in plan:
         groups = ladder_groups(plan, args.gaits, cycles, max_stride)
         conds = []
         if args.check:
@@ -851,7 +1160,9 @@ def main(argv: list[str] | None = None) -> int:
                 "(launch with use_camera:=true) - trials run without snapshots")
 
     runner = Runner(node, args, plan, model, xml, meta, nominal, cycles, stand_z, log)
-    if args.resume:
+    if args.resume and plan.get("ai"):
+        pass   # per-condition course lengths: done trials are skipped by id, nothing to prune
+    elif args.resume:
         names = {c["name"] for c in conds}
         prefixes = tuple(g["name"] + "_" + g["steps"][0][0][0] for g in groups)
         redo = re.compile(args.redo) if args.redo else None

@@ -1,0 +1,55 @@
+trial,gait,mu,angle_deg,stance_m,step_m,speed_frac,reason
+c09_ramp45_mu0.5_a00_01,wave,0.5,45.0,0.0907,0.0246,0.565,all 4 wave trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a01_01,tripod,0.5,45.0,0.0898,0.0182,0.453,all 3 tripod trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a02_01,tripod,0.5,45.0,0.1244,0.035,0.697,all 3 tripod trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a03_01,wave,0.5,45.0,0.1294,0.0166,0.404,all 4 wave trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a04_01,ripple,0.5,45.0,0.12,0.0314,0.64,all 3 ripple trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a05_01,ripple,0.5,45.0,0.1119,0.0266,0.758,all 3 ripple trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a06_01,ripple,0.5,45.0,0.1086,0.0309,0.866,all 3 ripple trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a07_01,ripple,0.5,45.0,0.1334,0.02,0.8,all 3 ripple trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a08_01,tripod,0.5,45.0,0.1019,0.0277,0.946,all 3 tripod trial(s) at 30 deg / mu 0.5 failed
+c09_ramp45_mu0.5_a09_01,wave,0.5,45.0,0.0981,0.0216,0.3,all 4 wave trial(s) at 30 deg / mu 0.5 failed
+c10_ramp45_mu0.8_a04_01,ripple,0.8,45.0,0.0904,0.0312,0.615,robot could not stand on this ramp in 4 trial(s) (slid off while settling)
+c10_ramp45_mu0.8_a05_01,wave,0.8,45.0,0.1228,0.0152,0.778,robot could not stand on this ramp in 4 trial(s) (slid off while settling)
+c10_ramp45_mu0.8_a06_01,tripod,0.8,45.0,0.1159,0.025,0.946,robot could not stand on this ramp in 4 trial(s) (slid off while settling)
+c10_ramp45_mu0.8_a07_01,tripod,0.8,45.0,0.1146,0.0185,0.303,robot could not stand on this ramp in 4 trial(s) (slid off while settling)
+c10_ramp45_mu0.8_a08_01,ripple,0.8,45.0,0.1052,0.0301,0.915,robot could not stand on this ramp in 4 trial(s) (slid off while settling)
+c10_ramp45_mu0.8_a09_01,wave,0.8,45.0,0.0886,0.0249,0.428,robot could not stand on this ramp in 4 trial(s) (slid off while settling)
+c12_ramp50_mu0.5_a00_01,tripod,0.5,50.0,0.0916,0.0306,0.378,45 deg already inferred to fail
+c12_ramp50_mu0.5_a01_01,wave,0.5,50.0,0.0881,0.0204,0.961,45 deg already inferred to fail
+c12_ramp50_mu0.5_a02_01,tripod,0.5,50.0,0.1212,0.0346,0.855,45 deg already inferred to fail
+c12_ramp50_mu0.5_a03_01,ripple,0.5,50.0,0.1024,0.0171,0.458,45 deg already inferred to fail
+c12_ramp50_mu0.5_a04_01,ripple,0.5,50.0,0.1052,0.024,0.765,45 deg already inferred to fail
+c12_ramp50_mu0.5_a05_01,wave,0.5,50.0,0.1273,0.0154,0.631,45 deg already inferred to fail
+c12_ramp50_mu0.5_a06_01,tripod,0.5,50.0,0.0996,0.0317,0.868,45 deg already inferred to fail
+c12_ramp50_mu0.5_a07_01,ripple,0.5,50.0,0.1324,0.0222,0.666,45 deg already inferred to fail
+c12_ramp50_mu0.5_a08_01,tripod,0.5,50.0,0.117,0.0274,0.36,45 deg already inferred to fail
+c12_ramp50_mu0.5_a09_01,wave,0.5,50.0,0.1119,0.0269,0.551,45 deg already inferred to fail
+c13_ramp50_mu0.8_a00_01,ripple,0.8,50.0,0.1027,0.0178,0.68,45 deg already inferred to fail
+c13_ramp50_mu0.8_a01_01,wave,0.8,50.0,0.1184,0.0331,0.751,45 deg already inferred to fail
+c13_ramp50_mu0.8_a02_01,wave,0.8,50.0,0.1116,0.029,0.307,45 deg already inferred to fail
+c13_ramp50_mu0.8_a03_01,ripple,0.8,50.0,0.1346,0.0195,0.614,45 deg already inferred to fail
+c13_ramp50_mu0.8_a04_01,ripple,0.8,50.0,0.1251,0.0223,0.997,45 deg already inferred to fail
+c13_ramp50_mu0.8_a05_01,wave,0.8,50.0,0.107,0.0305,0.577,45 deg already inferred to fail
+c13_ramp50_mu0.8_a06_01,wave,0.8,50.0,0.0854,0.0269,0.9,45 deg already inferred to fail
+c13_ramp50_mu0.8_a07_01,tripod,0.8,50.0,0.1233,0.0327,0.451,45 deg already inferred to fail
+c13_ramp50_mu0.8_a08_01,tripod,0.8,50.0,0.0952,0.0153,0.374,45 deg already inferred to fail
+c13_ramp50_mu0.8_a09_01,tripod,0.8,50.0,0.0934,0.0246,0.818,45 deg already inferred to fail
+c14_ramp50_mu1_a00_01,ripple,1.0,50.0,0.1091,0.0177,0.699,all 4 ripple trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a01_01,tripod,1.0,50.0,0.1023,0.0333,0.743,all 3 tripod trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a02_01,ripple,1.0,50.0,0.1298,0.0298,0.791,all 4 ripple trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a03_01,tripod,1.0,50.0,0.0988,0.0252,0.636,all 3 tripod trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a04_01,tripod,1.0,50.0,0.1134,0.0161,0.998,all 3 tripod trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a05_01,ripple,1.0,50.0,0.1176,0.0219,0.455,all 4 ripple trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a06_01,wave,1.0,50.0,0.1223,0.0209,0.353,all 3 wave trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a07_01,wave,1.0,50.0,0.1339,0.0243,0.58,all 3 wave trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a08_01,wave,1.0,50.0,0.09,0.0283,0.867,all 3 wave trial(s) at 45 deg / mu 1 failed
+c14_ramp50_mu1_a09_01,tripod,1.0,50.0,0.087,0.0329,0.379,all 3 tripod trial(s) at 45 deg / mu 1 failed
+c17_ramp40_mu0.8_a02_01,tripod,0.8,40.0,0.0966,0.0328,0.757,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a03_01,wave,0.8,40.0,0.1006,0.026,0.688,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a04_01,ripple,0.8,40.0,0.1312,0.0297,0.338,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a05_01,ripple,0.8,40.0,0.1195,0.0335,0.611,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a06_01,wave,0.8,40.0,0.1087,0.0222,0.805,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a07_01,tripod,0.8,40.0,0.1212,0.0187,0.555,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a08_01,ripple,0.8,40.0,0.0909,0.0249,0.904,robot could not stand on this ramp in 2 trial(s) (slid off while settling)
+c17_ramp40_mu0.8_a09_01,tripod,0.8,40.0,0.0873,0.0162,0.504,robot could not stand on this ramp in 2 trial(s) (slid off while settling)

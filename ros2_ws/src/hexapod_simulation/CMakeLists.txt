@@ -9,7 +9,7 @@ install(
 )
 
 install(
-  PROGRAMS scripts/points_frame_relabel.py
+  PROGRAMS scripts/points_frame_relabel.py scripts/contacts_aggregator.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

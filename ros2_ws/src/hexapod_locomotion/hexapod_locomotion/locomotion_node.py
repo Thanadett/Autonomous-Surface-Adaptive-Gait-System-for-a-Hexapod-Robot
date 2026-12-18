@@ -126,6 +126,10 @@ class LocomotionNode(Node):
         self.manual_gait = str(self.get_parameter("initial_gait").value)
         self.auto_gait = self.manual_gait
         self.gait_selection_stamp = None
+        self.auto_action = (math.nan, math.nan, math.nan)   # (stance m, step m, speed cap m/s)
+        # a speed cap older than this is ignored (selector died): the operator's command stands
+        self.declare_parameter("auto_action_timeout_s", 1.0)
+        self.auto_action_timeout = float(self.get_parameter("auto_action_timeout_s").value)
 
         self.gesture_name: str | None = None
         self.gesture_start_time = None
@@ -289,6 +293,34 @@ class LocomotionNode(Node):
     def on_gait_selection(self, message: GaitSelection) -> None:
         self.auto_gait = GAIT_NAMES.get(message.gait, self.auto_gait)
         self.gait_selection_stamp = self.get_clock().now()
+        # continuous action (AI pipeline): NaN or <= 0 = keep the current value (a publisher that
+        # leaves the fields at the message default 0.0 must not drop the body); AUTO only
+        self.auto_action = (float(getattr(message, "stance_height_m", math.nan)),
+                            float(getattr(message, "step_height_m", math.nan)),
+                            float(getattr(message, "speed_m_s", math.nan)))
+        if self.gait_mode != "AUTO":
+            return
+        stance, step, _ = self.auto_action
+        if math.isfinite(stance) and stance > 0.0:
+            self.target_stance_height = float(np.clip(stance, self.min_stance_height, self.max_stance_height))
+        if math.isfinite(step) and step > 0.0:
+            self.target_step_height = float(np.clip(
+                step, 0.0, float(self.get_parameter("max_step_height_m").value)))
+
+    def _auto_speed_cap(self, command: np.ndarray, now) -> np.ndarray:
+        """AUTO: limit the operator's planar speed to the selector's speed_m_s (if fresh)."""
+        if self.gait_mode != "AUTO" or self.gait_selection_stamp is None:
+            return command
+        cap = self.auto_action[2]
+        age = (now - self.gait_selection_stamp).nanoseconds * 1e-9
+        if not math.isfinite(cap) or cap <= 0.0 or age > self.auto_action_timeout:
+            return command
+        linear = float(np.hypot(command[0], command[1]))
+        if linear <= cap:
+            return command
+        scaled = command.copy()
+        scaled[:2] *= cap / linear
+        return scaled
 
     def on_set_gait_mode(self, request: SetGaitMode.Request, response: SetGaitMode.Response):
         mode = request.mode.strip()
@@ -449,6 +481,7 @@ class LocomotionNode(Node):
             or (now - self.last_command_time).nanoseconds * 1e-9 > self.command_timeout
         ):
             command = np.zeros(3)
+        command = self._auto_speed_cap(command, now)
 
         try:
             positions = self.planner.update(command, dt, lookahead=self.horizon)

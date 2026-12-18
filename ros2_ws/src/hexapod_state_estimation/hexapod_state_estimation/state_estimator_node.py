@@ -17,10 +17,15 @@ the first message, so RViz shows the IMU facing the robot's front. Madgwick runs
 a magnetometer, so its own yaw is arbitrary (seeded from the board's tilt direction).
 ~/zero_yaw (std_srvs/Trigger) re-zeroes the heading to the current one.
 
-Still not implemented (the fused TerrainFeatures message, contact ratio / slip index):
-publishing fabricated values would mislead hexapod_gait_selector, see the README.
+Body features (AI pipeline, 18 Dec 2026): /state/body_features (TerrainFeatures with only
+the body-state fields filled, terrain fields NaN) at body_features_rate_hz from the
+attitude estimate, the gyro, /foot_contacts (FootContacts) and the gait plan
+(/locomotion_state) - see body_features.py. hexapod_perception's terrain_estimator_node
+merges it with the depth-camera half into /terrain_features.
 """
 from __future__ import annotations
+
+import math
 
 import rclpy
 from geometry_msgs.msg import Vector3Stamped
@@ -30,8 +35,11 @@ from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu
 from std_srvs.srv import Trigger
 
+from hexapod_interfaces.msg import FootContacts, LocomotionState, TerrainFeatures
+
 from .attitude import (ComplementaryFilter, body_orientation, mount_rotation, quat_from_rpy,
                        quat_yaw, rotate_to_body)
+from .body_features import BodyFeatureTracker
 
 
 class StateEstimatorNode(Node):
@@ -54,6 +62,14 @@ class StateEstimatorNode(Node):
             self.create_service(Trigger, "~/zero_yaw", self.on_zero_yaw)
         self.publisher = self.create_publisher(Vector3Stamped, "/state/attitude", 10)
         self.create_subscription(Imu, "/imu/data", self.on_imu, qos_profile_sensor_data)
+        # body half of TerrainFeatures (AI pipeline)
+        self.declare_parameter("body_features_rate_hz", 10.0)
+        self.declare_parameter("body_features_window_s", 1.0)
+        self.body = BodyFeatureTracker(window_s=float(self.get_parameter("body_features_window_s").value))
+        self.body_pub = self.create_publisher(TerrainFeatures, "/state/body_features", 10)
+        self.create_subscription(FootContacts, "/foot_contacts", self.on_contacts, 10)
+        self.create_subscription(LocomotionState, "/locomotion_state", self.on_loco, 10)
+        self.create_timer(1.0 / float(self.get_parameter("body_features_rate_hz").value), self.publish_body)
         self.get_logger().info(
             "state_estimator_node: /imu/data -> /state/attitude (complementary filter), "
             f"IMU mount rpy {mount} rad")
@@ -65,12 +81,34 @@ class StateEstimatorNode(Node):
         if self.mount is not None:
             gyro, accel = rotate_to_body(self.mount, gyro), rotate_to_body(self.mount, accel)
         roll, pitch = self.filter.update(t, gyro, accel)
+        self.body.add_attitude(t, float(roll), float(pitch), float(gyro[0]), float(gyro[1]))
         out = Vector3Stamped()
         out.header = msg.header
         out.vector.x, out.vector.y, out.vector.z = float(roll), float(pitch), 0.0
         self.publisher.publish(out)
         if self.body_imu_pub is not None:
             self.publish_body_imu(msg, gyro, accel)
+
+    def _now_s(self) -> float:
+        return self.get_clock().now().nanoseconds * 1e-9
+
+    def on_contacts(self, msg: FootContacts) -> None:
+        self.body.add_contacts(self._now_s(), msg.contact)
+
+    def on_loco(self, msg: LocomotionState) -> None:
+        self.body.add_swing(msg.leg_in_swing)
+
+    def publish_body(self) -> None:
+        f = self.body.features(self._now_s())
+        out = TerrainFeatures()
+        out.header.stamp = self.get_clock().now().to_msg()
+        out.header.frame_id = "base_link"
+        out.slope_pitch_rad = out.slope_roll_rad = out.roughness_m = out.max_step_height_m = math.nan
+        for key in ("body_roll_rad", "body_pitch_rad", "body_roll_rate_rad_s", "body_pitch_rate_rad_s",
+                    "tilt_variance", "contact_ratio", "slip_index"):
+            setattr(out, key, float(f[key]))
+        out.valid = bool(f["valid"])
+        self.body_pub.publish(out)
 
     def publish_body_imu(self, msg: Imu, gyro, accel) -> None:
         o = msg.orientation

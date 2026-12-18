@@ -1,0 +1,395 @@
+{
+  "loto": {
+    "rmse": 0.42905583586006235,
+    "r2": 0.004936204255650001,
+    "gait_agreement": 0.4666666666666667,
+    "terrains": 15,
+    "per_terrain": [
+      {
+        "terrain": "patch_mu0.5",
+        "n": 10,
+        "model_gait": "ripple",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.5868931478594851,
+          "ripple": 0.5925851780200085,
+          "wave": 0.5656449353120845
+        },
+        "model_action": {
+          "gait": "ripple",
+          "stance_m": 0.135,
+          "step_m": 0.025,
+          "speed_frac": 0.8999999999999999,
+          "score": 0.3913128408795423,
+          "mean": 0.5264280627302125,
+          "std": 0.06755761092533506
+        }
+      },
+      {
+        "terrain": "patch_mu0.8",
+        "n": 46,
+        "model_gait": "tripod",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.5593861186331786,
+          "ripple": 0.5611466761780888,
+          "wave": 0.5336740689750422
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.025,
+          "speed_frac": 0.8999999999999999,
+          "score": 0.391896968297084,
+          "mean": 0.5162653096560448,
+          "std": 0.06218417067948039
+        }
+      },
+      {
+        "terrain": "patch_mu1",
+        "n": 10,
+        "model_gait": "ripple",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.5542540969145039,
+          "ripple": 0.5568764464825432,
+          "wave": 0.5255615506319148
+        },
+        "model_action": {
+          "gait": "ripple",
+          "stance_m": 0.135,
+          "step_m": 0.025,
+          "speed_frac": 1.0,
+          "score": 0.4119024692775159,
+          "mean": 0.5533886795769787,
+          "std": 0.0707431051497314
+        }
+      },
+      {
+        "terrain": "ramp15_mu0.5",
+        "n": 10,
+        "model_gait": "ripple",
+        "best_observed_gait": "wave",
+        "observed_mean_by_gait": {
+          "tripod": 0.48541883077481635,
+          "ripple": 0.49353889833504055,
+          "wave": 0.4992947438266193
+        },
+        "model_action": {
+          "gait": "ripple",
+          "stance_m": 0.125,
+          "step_m": 0.02,
+          "speed_frac": 0.7999999999999999,
+          "score": 0.3204797173615993,
+          "mean": 0.3861382215720971,
+          "std": 0.03282925210524888
+        }
+      },
+      {
+        "terrain": "ramp15_mu0.8",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.4515649574048015,
+          "ripple": 0.4819905509108341,
+          "wave": 0.4695914941417054
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.025,
+          "speed_frac": 0.7,
+          "score": 0.352596491042402,
+          "mean": 0.4434136202770936,
+          "std": 0.0454085646173458
+        }
+      },
+      {
+        "terrain": "ramp15_mu1",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "wave",
+        "observed_mean_by_gait": {
+          "tripod": 0.42764631836107664,
+          "ripple": 0.4563172433584998,
+          "wave": 0.4652731820333081
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 0.8999999999999999,
+          "score": 0.3648341349536979,
+          "mean": 0.5248994561917044,
+          "std": 0.08003266061900326
+        }
+      },
+      {
+        "terrain": "ramp30_mu0.5",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": -0.6375354939892116,
+          "ripple": -0.060832861287762795,
+          "wave": -0.138306614724993
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 0.6,
+          "score": 0.22993574206467993,
+          "mean": 0.29824412792653876,
+          "std": 0.034154192930929424
+        }
+      },
+      {
+        "terrain": "ramp30_mu0.8",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.24320870629836508,
+          "ripple": 0.2919984631105116,
+          "wave": 0.2707300310449096
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 0.6,
+          "score": 0.27552721924225465,
+          "mean": 0.3550387170032393,
+          "std": 0.03975574888049231
+        }
+      },
+      {
+        "terrain": "ramp30_mu1",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.22613414471772603,
+          "ripple": 0.2775772970593318,
+          "wave": 0.26734063326668694
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 0.6,
+          "score": 0.2209134834886304,
+          "mean": 0.35365604693667574,
+          "std": 0.06637128172402267
+        }
+      },
+      {
+        "terrain": "ramp35_mu0.8",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "tripod",
+        "observed_mean_by_gait": {
+          "tripod": 0.2196278261321102,
+          "ripple": 0.1625477432944466,
+          "wave": 0.20611886261541668
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.025,
+          "speed_frac": 0.7999999999999999,
+          "score": 0.1704215806914351,
+          "mean": 0.29805210333184273,
+          "std": 0.06381526132020382
+        }
+      },
+      {
+        "terrain": "ramp35_mu1",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "tripod",
+        "observed_mean_by_gait": {
+          "tripod": 0.19765715049233246,
+          "ripple": 0.186226323474842,
+          "wave": 0.17795373429480732
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.125,
+          "step_m": 0.02,
+          "speed_frac": 0.6,
+          "score": 0.09972378270841578,
+          "mean": 0.22281333401912312,
+          "std": 0.06154477565535367
+        }
+      },
+      {
+        "terrain": "ramp40_mu1",
+        "n": 10,
+        "model_gait": "tripod",
+        "best_observed_gait": "ripple",
+        "observed_mean_by_gait": {
+          "tripod": 0.10090292636142646,
+          "ripple": 0.1422442467795286,
+          "wave": 0.06135417267125897
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 0.7999999999999999,
+          "score": 0.10647229653819909,
+          "mean": 0.249271489246706,
+          "std": 0.07139959635425346
+        }
+      },
+      {
+        "terrain": "ramp45_mu1",
+        "n": 5,
+        "model_gait": "tripod",
+        "best_observed_gait": "tripod",
+        "observed_mean_by_gait": {
+          "tripod": -1.5,
+          "ripple": -1.5,
+          "wave": -1.5
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 1.0,
+          "score": 0.18172537869643937,
+          "mean": 0.34797236883022986,
+          "std": 0.08312349506689524
+        }
+      },
+      {
+        "terrain": "rough10-30_s21",
+        "n": 24,
+        "model_gait": "tripod",
+        "best_observed_gait": "tripod",
+        "observed_mean_by_gait": {
+          "tripod": -0.1403785462130131,
+          "ripple": -0.263507645260708,
+          "wave": -0.3857126649472335
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.02,
+          "speed_frac": 1.0,
+          "score": 0.4114709739543473,
+          "mean": 0.5418186657002064,
+          "std": 0.06517384587292957
+        }
+      },
+      {
+        "terrain": "rough10-30_s22",
+        "n": 24,
+        "model_gait": "tripod",
+        "best_observed_gait": "tripod",
+        "observed_mean_by_gait": {
+          "tripod": -0.07305549091317028,
+          "ripple": -0.22174833444810393,
+          "wave": -0.39351057563352143
+        },
+        "model_action": {
+          "gait": "tripod",
+          "stance_m": 0.135,
+          "step_m": 0.025,
+          "speed_frac": 0.7999999999999999,
+          "score": 0.4120916644656756,
+          "mean": 0.4874121065219558,
+          "std": 0.03766022102814011
+        }
+      }
+    ]
+  },
+  "curve": [
+    [
+      0.25,
+      {
+        "rmse": 0.4901761403111311,
+        "r2": -0.29875620041007056,
+        "gait_agreement": 0.26666666666666666
+      }
+    ],
+    [
+      0.5,
+      {
+        "rmse": 0.47917779160935353,
+        "r2": -0.24112825191200793,
+        "gait_agreement": 0.26666666666666666
+      }
+    ],
+    [
+      0.75,
+      {
+        "rmse": 0.4460726219097773,
+        "r2": -0.07555948871362617,
+        "gait_agreement": 0.26666666666666666
+      }
+    ],
+    [
+      1.0,
+      {
+        "rmse": 0.42905583586006235,
+        "r2": 0.004936204255650001,
+        "gait_agreement": 0.4666666666666667
+      }
+    ]
+  ],
+  "meta": {
+    "trained": "20261218_1646",
+    "trials": 209,
+    "reward_weights": {
+      "speed": 0.2,
+      "ssm": 0.6,
+      "cot": 0.2
+    },
+    "data": "/home/t/49x_Hexapod/ros2_ws/results/ai_collect",
+    "ridge": 5.0,
+    "n_members": 20,
+    "kappa": 2.0,
+    "seed": 0,
+    "samples_per_gait": {
+      "tripod": 71,
+      "ripple": 70,
+      "wave": 68
+    },
+    "context_keys": [
+      "slope_pitch_rad",
+      "slope_roll_rad",
+      "roughness_m",
+      "max_step_height_m"
+    ],
+    "context_scale": [
+      0.6,
+      0.35,
+      0.015,
+      0.04
+    ],
+    "bounds": {
+      "stance_m": [
+        0.085,
+        0.135
+      ],
+      "step_m": [
+        0.015,
+        0.035
+      ],
+      "speed_frac": [
+        0.3,
+        1.0
+      ]
+    },
+    "format_version": 1
+  },
+  "dropped": {
+    "not_fixed": 0,
+    "context": 11,
+    "reward": 0
+  }
+}

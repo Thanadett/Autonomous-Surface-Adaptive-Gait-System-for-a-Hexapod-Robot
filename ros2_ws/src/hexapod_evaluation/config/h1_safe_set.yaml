@@ -1,0 +1,30 @@
+# H1 in simulation (18 Dec 2026): safe action set on flat ground ("concrete", mu 0.8), the
+# procedure of 2026-12-01_hardware_plan_H0-H8.md on the coarse posture grid the user chose:
+# body 85 / 110 / 135 mm x step 20 / 35 mm x 3 gaits = 18 (gait, posture) x 3 repetitions = 54.
+# Speed = the posture's top speed (speed_frac 1.0, H1 "max speed of the pose").
+# Pass (ai_plan.safe_set): all 3 repetitions succeed (no fall, goal in time) at >= 80 % of the
+# commanded speed. H3 uses only the passing pairs.
+#   bash scripts/run_e2.sh --real --ai --headless --plan h1_safe_set -- --resume
+h1_safe_set:
+  ai: true
+  mode: grid
+  reps: 3
+  speed: top
+  action_seed: 1
+  stances_m: [0.085, 0.110, 0.135]
+  steps_m: [0.020, 0.035]
+  posture_control: true
+  terrains:
+    - {type: patch, mu: 0.8}
+  n: 1
+  distance_m: 0.6
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: true
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

@@ -1,0 +1,143 @@
+=== run_e2 2026-12-18T14:47:53+07:00  plan=ai_collect build=build_final1 install=install_final1 quick=0 real=true ai=true args=--resume ===
+ROS_DOMAIN_ID=69 slot=none
+GZ_PARTITION=hexapod_29185_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/ai_collect.yaml --resume ---
+waiting for locomotion_node and ground-truth pose ...
+standing base_link z = 116.3 mm; mass 4.400 kg; 234 conditions x 1 trials, 0.6 m; camera snapshots on
+resume: 94 trial(s) already in /home/t/49x_Hexapod/ros2_ws/results/ai_collect/e2_trials.csv
+world state readable via pose/info; no terrain left over
+c10_ramp45_mu0.8_a04_01: NOT RUN - inferred to fail (robot could not stand on this ramp in 4 trial(s) (slid off while settling))
+c10_ramp45_mu0.8_a05_01: NOT RUN - inferred to fail (robot could not stand on this ramp in 4 trial(s) (slid off while settling))
+c10_ramp45_mu0.8_a06_01: NOT RUN - inferred to fail (robot could not stand on this ramp in 4 trial(s) (slid off while settling))
+c10_ramp45_mu0.8_a07_01: NOT RUN - inferred to fail (robot could not stand on this ramp in 4 trial(s) (slid off while settling))
+c10_ramp45_mu0.8_a08_01: NOT RUN - inferred to fail (robot could not stand on this ramp in 4 trial(s) (slid off while settling))
+c10_ramp45_mu0.8_a09_01: NOT RUN - inferred to fail (robot could not stand on this ramp in 4 trial(s) (slid off while settling))
+c11_ramp45_mu1_a00_01: SKIP - start check: base 311 mm above the ramp 45 deg surface, expected 151 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a00_01: retry 1/2 after a skip
+c11_ramp45_mu1_a00_01: SKIP - start check: base 312 mm above the ramp 45 deg surface, expected 151 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a00_01: retry 2/2 after a skip
+c11_ramp45_mu1_a00_01: FAIL [ramp 45 deg] cannot stand on the ramp (base 310 mm above the surface, expected 151 mm, every attempt) - recorded as a failed trial  R -1.500
+c11_ramp45_mu1_a01_01: SKIP - start check: base 316 mm above the ramp 45 deg surface, expected 134 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a01_01: retry 1/2 after a skip
+c11_ramp45_mu1_a01_01: FAIL [ramp 45 deg] v    nan mm/s  SSMmin    nan mm  slip   nan mm  CoT    nan  pitch   nan deg  fall:pitch  R -1.500
+c11_ramp45_mu1_a02_01: only 36% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+c11_ramp45_mu1_a02_01: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+c11_ramp45_mu1_a02_01: retry 1/2 after a skip
+c11_ramp45_mu1_a02_01: SKIP - start check: base 289 mm above the ramp 45 deg surface, expected 138 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a02_01: retry 2/2 after a skip
+c11_ramp45_mu1_a02_01: FAIL [ramp 45 deg] cannot stand on the ramp (base 295 mm above the surface, expected 138 mm, every attempt) - recorded as a failed trial  R -1.500
+c11_ramp45_mu1_a03_01: FAIL [ramp 45 deg] v    nan mm/s  SSMmin    nan mm  slip   nan mm  CoT    nan  pitch   nan deg  fall:pitch  R -1.500
+c11_ramp45_mu1_a04_01: FAIL [ramp 45 deg] v   -4.1 mm/s  SSMmin  -37.6 mm  slip   8.9 mm  CoT  21.24  pitch -58.1 deg  fall:pitch  R -1.500
+c11_ramp45_mu1_a05_01: SKIP - start check: base 292 mm above the ramp 45 deg surface, expected 143 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a05_01: retry 1/2 after a skip
+c11_ramp45_mu1_a05_01: SKIP - start check: base 209 mm above the ramp 45 deg surface, expected 143 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a05_01: retry 2/2 after a skip
+c11_ramp45_mu1_a05_01: FAIL [ramp 45 deg] cannot stand on the ramp (base 291 mm above the surface, expected 143 mm, every attempt) - recorded as a failed trial  R -1.500
+c11_ramp45_mu1_a06_01: FAIL [ramp 45 deg] v   -6.3 mm/s  SSMmin  -54.9 mm  slip   6.9 mm  CoT  13.37  pitch -58.7 deg  fall:pitch  R -1.500
+c11_ramp45_mu1_a07_01: FAIL [ramp 45 deg] v  -22.7 mm/s  SSMmin  -62.8 mm  slip  10.8 mm  CoT   4.84  pitch -60.9 deg  fall:pitch  R -1.500
+c11_ramp45_mu1_a08_01: SKIP - start check: base 213 mm above the ramp 45 deg surface, expected 128 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a08_01: retry 1/2 after a skip
+c11_ramp45_mu1_a08_01: SKIP - start check: base 291 mm above the ramp 45 deg surface, expected 128 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a08_01: retry 2/2 after a skip
+c11_ramp45_mu1_a08_01: FAIL [ramp 45 deg] cannot stand on the ramp (base 251 mm above the surface, expected 128 mm, every attempt) - recorded as a failed trial  R -1.500
+c11_ramp45_mu1_a09_01: SKIP - start check: base 239 mm above the ramp 45 deg surface, expected 125 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a09_01: retry 1/2 after a skip
+c11_ramp45_mu1_a09_01: SKIP - start check: base 189 mm above the ramp 45 deg surface, expected 125 mm (terrain not as planned / bad teleport)
+c11_ramp45_mu1_a09_01: retry 2/2 after a skip
+c11_ramp45_mu1_a09_01: FAIL [ramp 45 deg] cannot stand on the ramp (base 201 mm above the surface, expected 125 mm, every attempt) - recorded as a failed trial  R -1.500
+c12_ramp50_mu0.5_a00_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a01_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a02_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a03_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a04_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a05_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a06_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a07_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a08_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c12_ramp50_mu0.5_a09_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a00_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a01_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a02_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a03_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a04_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a05_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a06_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a07_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a08_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c13_ramp50_mu0.8_a09_01: NOT RUN - inferred to fail (45 deg already inferred to fail)
+c14_ramp50_mu1_a00_01: NOT RUN - inferred to fail (all 4 ripple trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a01_01: NOT RUN - inferred to fail (all 3 tripod trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a02_01: NOT RUN - inferred to fail (all 4 ripple trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a03_01: NOT RUN - inferred to fail (all 3 tripod trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a04_01: NOT RUN - inferred to fail (all 3 tripod trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a05_01: NOT RUN - inferred to fail (all 4 ripple trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a06_01: NOT RUN - inferred to fail (all 3 wave trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a07_01: NOT RUN - inferred to fail (all 3 wave trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a08_01: NOT RUN - inferred to fail (all 3 wave trial(s) at 45 deg / mu 1 failed)
+c14_ramp50_mu1_a09_01: NOT RUN - inferred to fail (all 3 tripod trial(s) at 45 deg / mu 1 failed)
+p_patch_mu0.8_tripod_b85_s20_v40_01: OK   [patch mu=0.8] v   41.0 mm/s  SSMmin   96.3 mm  slip   1.1 mm  CoT   1.22  pitch  -0.0 deg    R +0.257
+p_patch_mu0.8_tripod_b85_s20_v70_01: OK   [patch mu=0.8] v   71.7 mm/s  SSMmin   91.0 mm  slip   1.8 mm  CoT   1.14  pitch   0.0 deg    R +0.355
+p_patch_mu0.8_tripod_b85_s20_v100_01: OK   [patch mu=0.8] v  102.4 mm/s  SSMmin   85.6 mm  slip   2.6 mm  CoT   1.10  pitch   0.0 deg    R +0.439
+p_patch_mu0.8_tripod_b85_s35_v40_01: OK   [patch mu=0.8] v   28.5 mm/s  SSMmin   95.9 mm  slip   1.1 mm  CoT   1.25  pitch   0.0 deg    R +0.208
+p_patch_mu0.8_tripod_b85_s35_v70_01: OK   [patch mu=0.8] v   45.0 mm/s  SSMmin   89.6 mm  slip   4.0 mm  CoT   1.28  pitch   0.0 deg    R +0.241
+p_patch_mu0.8_tripod_b85_s35_v100_01: OK   [patch mu=0.8] v   65.1 mm/s  SSMmin   84.2 mm  slip   5.3 mm  CoT   1.18  pitch   0.0 deg    R +0.308
+p_patch_mu0.8_tripod_b110_s20_v40_01: OK   [patch mu=0.8] v   41.2 mm/s  SSMmin   96.2 mm  slip   1.2 mm  CoT   1.14  pitch   0.1 deg    R +0.271
+p_patch_mu0.8_tripod_b110_s20_v70_01: OK   [patch mu=0.8] v   72.0 mm/s  SSMmin   90.8 mm  slip   2.1 mm  CoT   1.04  pitch   0.0 deg    R +0.374
+p_patch_mu0.8_tripod_b110_s20_v100_01: OK   [patch mu=0.8] v  102.9 mm/s  SSMmin   85.3 mm  slip   3.0 mm  CoT   0.99  pitch   0.0 deg    R +0.458
+p_patch_mu0.8_tripod_b110_s35_v40_01: OK   [patch mu=0.8] v   33.8 mm/s  SSMmin   95.7 mm  slip   1.3 mm  CoT   1.23  pitch  -0.0 deg    R +0.230
+p_patch_mu0.8_tripod_b110_s35_v70_01: OK   [patch mu=0.8] v   59.2 mm/s  SSMmin   89.5 mm  slip   2.2 mm  CoT   1.19  pitch  -0.0 deg    R +0.302
+p_patch_mu0.8_tripod_b110_s35_v100_01: OK   [patch mu=0.8] v   84.5 mm/s  SSMmin   84.0 mm  slip   3.2 mm  CoT   1.10  pitch  -0.1 deg    R +0.384
+p_patch_mu0.8_ripple_b85_s20_v40_01: OK   [patch mu=0.8] v   24.2 mm/s  SSMmin  103.0 mm  slip   0.4 mm  CoT   1.18  pitch   0.0 deg    R +0.218
+p_patch_mu0.8_ripple_b85_s20_v70_01: OK   [patch mu=0.8] v   42.2 mm/s  SSMmin  101.9 mm  slip   0.8 mm  CoT   1.21  pitch   0.0 deg    R +0.272
+p_patch_mu0.8_ripple_b85_s20_v100_01: OK   [patch mu=0.8] v   60.4 mm/s  SSMmin  100.9 mm  slip   1.1 mm  CoT   1.21  pitch   0.0 deg    R +0.332
+p_patch_mu0.8_ripple_b85_s20_v100_01: remove reply: Service call timed out - checking the world
+p_patch_mu0.8_ripple_b85_s35_v40_01: OK   [patch mu=0.8] v   15.5 mm/s  SSMmin  102.8 mm  slip   0.4 mm  CoT   1.25  pitch   0.0 deg    R +0.177
+p_patch_mu0.8_ripple_b85_s35_v70_01: OK   [patch mu=0.8] v   27.1 mm/s  SSMmin  101.7 mm  slip   0.7 mm  CoT   1.19  pitch   0.0 deg    R +0.226
+p_patch_mu0.8_ripple_b85_s35_v100_01: teleport attempt 1 failed (Service call timed out), retrying
+p_patch_mu0.8_ripple_b85_s35_v100_01: OK   [patch mu=0.8] v   38.8 mm/s  SSMmin  100.3 mm  slip   1.0 mm  CoT   1.20  pitch   0.0 deg    R +0.262
+p_patch_mu0.8_ripple_b110_s20_v40_01: OK   [patch mu=0.8] v   24.3 mm/s  SSMmin  103.0 mm  slip   0.4 mm  CoT   0.97  pitch  -0.2 deg    R +0.253
+p_patch_mu0.8_ripple_b110_s20_v70_01: OK   [patch mu=0.8] v   42.5 mm/s  SSMmin  101.9 mm  slip   0.7 mm  CoT   0.99  pitch  -0.0 deg    R +0.310
+p_patch_mu0.8_ripple_b110_s20_v100_01: OK   [patch mu=0.8] v   60.6 mm/s  SSMmin  101.2 mm  slip   1.1 mm  CoT   0.97  pitch  -0.3 deg    R +0.373
+p_patch_mu0.8_ripple_b110_s35_v40_01: OK   [patch mu=0.8] v   18.3 mm/s  SSMmin  102.9 mm  slip   0.4 mm  CoT   1.10  pitch  -0.1 deg    R +0.211
+p_patch_mu0.8_ripple_b110_s35_v70_01: OK   [patch mu=0.8] v   31.7 mm/s  SSMmin  101.8 mm  slip   0.7 mm  CoT   1.06  pitch  -0.2 deg    R +0.263
+p_patch_mu0.8_ripple_b110_s35_v100_01: OK   [patch mu=0.8] v   45.4 mm/s  SSMmin  100.3 mm  slip   1.1 mm  CoT   1.04  pitch  -0.3 deg    R +0.312
+p_patch_mu0.8_wave_b85_s20_v40_01: OK   [patch mu=0.8] v   10.5 mm/s  SSMmin  106.2 mm  slip   0.3 mm  CoT   1.07  pitch   0.0 deg    R +0.190
+p_patch_mu0.8_wave_b85_s20_v70_01: OK   [patch mu=0.8] v   18.4 mm/s  SSMmin  107.7 mm  slip   0.5 mm  CoT   1.11  pitch   0.0 deg    R +0.210
+p_patch_mu0.8_wave_b85_s20_v70_01: remove reply: Service call timed out - checking the world
+p_patch_mu0.8_wave_b85_s20_v100_01: OK   [patch mu=0.8] v   26.2 mm/s  SSMmin  109.6 mm  slip   0.8 mm  CoT   1.07  pitch   0.0 deg    R +0.242
+p_patch_mu0.8_wave_b85_s35_v40_01: OK   [patch mu=0.8] v    6.5 mm/s  SSMmin  106.1 mm  slip   0.6 mm  CoT   0.79  pitch   0.0 deg    R +0.223
+p_patch_mu0.8_wave_b85_s35_v70_01: OK   [patch mu=0.8] v   11.3 mm/s  SSMmin  107.7 mm  slip   0.5 mm  CoT   1.06  pitch   0.0 deg    R +0.194
+p_patch_mu0.8_wave_b85_s35_v100_01: OK   [patch mu=0.8] v   16.2 mm/s  SSMmin  109.3 mm  slip   0.7 mm  CoT   1.11  pitch   0.0 deg    R +0.202
+p_patch_mu0.8_wave_b110_s20_v40_01: OK   [patch mu=0.8] v   10.6 mm/s  SSMmin  106.1 mm  slip   0.4 mm  CoT   0.91  pitch  -0.0 deg    R +0.217
+p_patch_mu0.8_wave_b110_s20_v70_01: OK   [patch mu=0.8] v   18.5 mm/s  SSMmin  107.7 mm  slip   0.6 mm  CoT   0.95  pitch  -0.1 deg    R +0.238
+p_patch_mu0.8_wave_b110_s20_v100_01: create reply lost (Service call timed out) but the piece is in the world - continuing
+p_patch_mu0.8_wave_b110_s20_v100_01: OK   [patch mu=0.8] v   26.3 mm/s  SSMmin  109.6 mm  slip   0.8 mm  CoT   0.89  pitch  -0.1 deg    R +0.272
+p_patch_mu0.8_wave_b110_s35_v40_01: OK   [patch mu=0.8] v    7.5 mm/s  SSMmin  106.0 mm  slip   0.3 mm  CoT   0.97  pitch  -0.1 deg    R +0.198
+p_patch_mu0.8_wave_b110_s35_v70_01: OK   [patch mu=0.8] v   13.1 mm/s  SSMmin  107.4 mm  slip   0.6 mm  CoT   0.97  pitch  -0.0 deg    R +0.216
+p_patch_mu0.8_wave_b110_s35_v100_01: OK   [patch mu=0.8] v   18.7 mm/s  SSMmin  109.2 mm  slip   0.7 mm  CoT   0.98  pitch  -0.1 deg    R +0.232
+p_rough10-30_s21_tripod_b85_s20_v50_01: OK   [rough 10-30 mm (seed 21)] v   33.4 mm/s  SSMmin  -99.2 mm  slip   1.8 mm  CoT   2.48  pitch  -1.3 deg    R -0.310
+p_rough10-30_s21_tripod_b85_s20_v100_01: teleport attempt 1 failed (Service call timed out), retrying
+p_rough10-30_s21_tripod_b85_s20_v100_01: OK   [rough 10-30 mm (seed 21)] v   67.1 mm/s  SSMmin  -89.9 mm  slip   4.7 mm  CoT   2.04  pitch  -1.1 deg    R -0.123
+p_rough10-30_s21_tripod_b85_s35_v50_01: OK   [rough 10-30 mm (seed 21)] v   29.4 mm/s  SSMmin   -6.0 mm  slip   1.3 mm  CoT   2.22  pitch  -1.7 deg    R -0.280
+p_rough10-30_s21_tripod_b85_s35_v100_01: OK   [rough 10-30 mm (seed 21)] v   40.0 mm/s  SSMmin   -7.0 mm  slip   7.3 mm  CoT   2.57  pitch  -0.7 deg    R -0.298
+p_rough10-30_s21_tripod_b110_s20_v50_01: OK   [rough 10-30 mm (seed 21)] v   32.5 mm/s  SSMmin  -98.8 mm  slip   1.9 mm  CoT   2.75  pitch  -0.1 deg    R -0.359
+p_rough10-30_s21_tripod_b110_s20_v100_01: teleport attempt 1 failed (Service call timed out), retrying
+p_rough10-30_s21_tripod_b110_s20_v100_01: OK   [rough 10-30 mm (seed 21)] v   59.5 mm/s  SSMmin  -85.1 mm  slip   4.6 mm  CoT   2.07  pitch   0.3 deg    R -0.149
+p_rough10-30_s21_tripod_b110_s35_v50_01: OK   [rough 10-30 mm (seed 21)] v   35.9 mm/s  SSMmin   -5.8 mm  slip   1.5 mm  CoT   2.38  pitch   0.0 deg    R -0.281
+p_rough10-30_s21_tripod_b110_s35_v100_01: OK   [rough 10-30 mm (seed 21)] v   77.9 mm/s  SSMmin   -7.0 mm  slip   2.9 mm  CoT   1.46  pitch   0.2 deg    R +0.015
+p_rough10-30_s21_ripple_b85_s20_v50_01: FAIL [rough 10-30 mm (seed 21)] v    6.8 mm/s  SSMmin   -9.9 mm  slip   4.7 mm  CoT   8.33  pitch  -3.0 deg    R -0.663
+p_rough10-30_s21_ripple_b85_s20_v100_01: OK   [rough 10-30 mm (seed 21)] v   42.1 mm/s  SSMmin  -12.0 mm  slip   4.3 mm  CoT   1.99  pitch  -1.9 deg    R -0.214
+p_rough10-30_s21_ripple_b85_s20_v100_01: remove reply: Service call timed out - checking the world
+p_rough10-30_s21_ripple_b85_s35_v50_01: OK   [rough 10-30 mm (seed 21)] v    9.9 mm/s  SSMmin  -10.0 mm  slip   2.7 mm  CoT   3.29  pitch  -1.8 deg    R -0.528
+p_rough10-30_s21_ripple_b85_s35_v50_01: remove reply: Service call timed out - checking the world
+p_rough10-30_s21_ripple_b85_s35_v100_01: OK   [rough 10-30 mm (seed 21)] v   32.1 mm/s  SSMmin  -13.7 mm  slip   1.5 mm  CoT   1.59  pitch  -2.2 deg    R -0.181
+p_rough10-30_s21_ripple_b110_s20_v50_01: FAIL [rough 10-30 mm (seed 21)] v    6.4 mm/s  SSMmin  -99.4 mm  slip   3.8 mm  CoT  10.73  pitch   0.0 deg    R -0.666
+p_rough10-30_s21_ripple_b110_s20_v100_01: OK   [rough 10-30 mm (seed 21)] v   43.2 mm/s  SSMmin -103.1 mm  slip   3.8 mm  CoT   1.95  pitch   0.1 deg    R -0.210
+p_rough10-30_s21_ripple_b110_s35_v50_01: OK   [rough 10-30 mm (seed 21)] v   12.5 mm/s  SSMmin  -11.1 mm  slip   1.7 mm  CoT   3.47  pitch  -0.2 deg    R -0.552
+p_rough10-30_s21_ripple_b110_s35_v100_01: OK   [rough 10-30 mm (seed 21)] v   39.9 mm/s  SSMmin -101.5 mm  slip   1.1 mm  CoT   1.64  pitch  -0.3 deg    R -0.166
+p_rough10-30_s21_wave_b85_s20_v50_01: FAIL [rough 10-30 mm (seed 21)] v    0.9 mm/s  SSMmin   -0.6 mm  slip   5.9 mm  CoT  31.98  pitch  -2.1 deg    R -0.661
+p_rough10-30_s21_wave_b85_s20_v100_01: teleport attempt 1 failed (Service call timed out), retrying
+p_rough10-30_s21_wave_b85_s20_v100_01: FAIL [rough 10-30 mm (seed 21)] v    4.7 mm/s  SSMmin  -12.5 mm  slip   6.0 mm  CoT   9.49  pitch  -2.8 deg    R -0.670
+p_rough10-30_s21_wave_b85_s35_v50_01: create reply lost (Service call timed out) but the piece is in the world - continuing
+p_rough10-30_s21_wave_b85_s35_v50_01: FAIL [rough 10-30 mm (seed 21)] v    0.7 mm/s  SSMmin   -1.3 mm  slip   4.9 mm  CoT  24.05  pitch  -2.2 deg    R -0.661
+p_rough10-30_s21_wave_b85_s35_v100_01: FAIL [rough 10-30 mm (seed 21)] v    3.2 mm/s  SSMmin  -13.0 mm  slip   6.6 mm  CoT   7.81  pitch  -3.0 deg    R -0.677

@@ -1,0 +1,117 @@
+# AI pipeline, data collection (18 Dec 2026) - the simulated twin of H3 on the real robot:
+#   bash scripts/run_e2.sh --real --ai --plan ai_collect -- --resume
+# Per terrain, actions_per_terrain actions from a Latin hypercube over the safe action set
+# (hexapod_gait_selector/action_space.py: gait x body 85-135 mm x step 15-35 mm x speed
+# 30-100 % of that posture's top speed); one trial each. Before walking the runner records the
+# context (median /terrain_features over 1 s, robot standing at the start); after it, the
+# reward components (reward.py). Ground truth is used for the metrics only, never as input.
+# Course lengths are shorter than the real plan (2 m flat / 1 m ramp) to keep Wave at 30 %
+# speed (7.5 mm/s) within ~1.5 min of sim time; the speed, not the length, enters the reward.
+# Ramps (user, 18 Dec 2026): 15 / 30 / 45 / 50 deg x mu 0.5 / 0.8 / 1.0. S2 (body 100 / step 20,
+# 25 mm/s) failed from 30 deg at mu 0.5, 40 at 0.8, 45 at 1.0 - the steep ones are there so the
+# model learns where climbing ends. A robot that cannot stand on the ramp is a failed trial.
+# Evaluation terrains (ai_eval.yaml) are NOT in this list. Obstacles removed 18 Dec 2026 (user); rough ground only as the posture grid below:
+# obstacle crossing is the last stage of the plan (H8), not part of this dataset.
+ai_collect:
+  ai: true
+  # a trial without 10 mm of forward progress for 15 s (sim time) ends there as a failure (user, 18 Dec 2026)
+  stall_s: 15.0
+  mode: collect
+  actions_per_terrain: 10
+  action_seed: 7
+  n: 1
+  posture_control: true
+  # uphill ramps: a gait whose every trial at the next lower angle (same mu) failed is not run
+  # at the steeper angle (logged in inferred_skips.csv) - user, 18 Dec 2026
+  ramp_skip_rule: true
+  terrains:
+    - {type: patch, mu: 0.5}
+    - {type: patch, mu: 0.8}
+    - {type: patch, mu: 1.0}
+    - {type: ramp, angle_deg: 15, mu: 0.5}
+    - {type: ramp, angle_deg: 15, mu: 0.8}
+    - {type: ramp, angle_deg: 15, mu: 1.0}
+    - {type: ramp, angle_deg: 30, mu: 0.5}
+    - {type: ramp, angle_deg: 30, mu: 0.8}
+    - {type: ramp, angle_deg: 30, mu: 1.0}
+    - {type: ramp, angle_deg: 45, mu: 0.5}
+    - {type: ramp, angle_deg: 45, mu: 0.8}
+    - {type: ramp, angle_deg: 45, mu: 1.0}
+    - {type: ramp, angle_deg: 50, mu: 0.5}
+    - {type: ramp, angle_deg: 50, mu: 0.8}
+    - {type: ramp, angle_deg: 50, mu: 1.0}
+    # added after the first pass (user, 18 Dec 2026): the limit lies between 30 and 45 deg
+    # (S2: mu 0.8 passed 35 / failed 40, mu 1.0 passed 40 / failed 45). Appended at the end so
+    # the names / actions of the trials already run do not change.
+    - {type: ramp, angle_deg: 35, mu: 0.8}
+    - {type: ramp, angle_deg: 35, mu: 1.0}
+    - {type: ramp, angle_deg: 40, mu: 0.8}
+    - {type: ramp, angle_deg: 40, mu: 1.0}
+  # flat-ground posture grid (user, 18 Dec 2026): does body / step height matter? 3 gaits x
+  # body/step 85/20, 85/35, 110/20, 110/35 mm x 40 / 70 / 100 % of the posture's top speed = 36
+  # rough ground (user, 18 Dec 2026): 10 x 10 cm blocks of random height 10-30 mm over 1.4 x 1.0 m,
+  # two layouts (seeds 21, 22): 3 gaits x the same 4 postures x 50 / 100 % speed = 24 per layout.
+  # Step 20 vs 35 mm against 10-30 mm blocks and body 85 vs 110 mm clearance are what should matter.
+  posture_grid:
+    - terrain: {type: patch, mu: 0.8}
+      postures: [[0.085, 0.020], [0.085, 0.035], [0.110, 0.020], [0.110, 0.035]]
+      speed_fracs: [0.40, 0.70, 1.00]
+    - terrains:
+        - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 21}
+        - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 22}
+      postures: [[0.085, 0.020], [0.085, 0.035], [0.110, 0.020], [0.110, 0.035]]
+      speed_fracs: [0.50, 1.00]
+    # ramp posture grid (user, 18 Dec 2026, reward v2 equal weights): the LHS gave only ~3
+    # trials per gait per ramp - too few to compare gaits / body heights. Same posture and
+    # speed for every gait: 3 gaits x body 85 / 110 (step 20) x 70 / 100 % = 12 per ramp, 72
+    - terrains:
+        - {type: ramp, angle_deg: 15, mu: 0.8}
+        - {type: ramp, angle_deg: 30, mu: 0.8}
+        - {type: ramp, angle_deg: 30, mu: 1.0}
+        - {type: ramp, angle_deg: 35, mu: 0.8}
+        - {type: ramp, angle_deg: 35, mu: 1.0}
+        - {type: ramp, angle_deg: 40, mu: 1.0}
+      postures: [[0.085, 0.020], [0.110, 0.020]]
+      speed_fracs: [0.70, 1.00]
+    # flat repeats (user, 18 Dec 2026): is body 85 really better than 110 mm? (one trial each
+    # gave +0.20 vs +0.18 - within the trial-to-trial spread). Tripod / Ripple at 100 %, runs 2-5
+    - terrain: {type: patch, mu: 0.8}
+      gaits: [tripod, ripple]
+      postures: [[0.085, 0.020], [0.110, 0.020]]
+      speed_fracs: [1.00]
+      repeats: [2, 3, 4, 5]
+    # before the mixed-terrain course (user, 18 Dec 2026 19:45): the AI's weak spots in ai_eval
+    # round 2 - posture on unseen rough layouts, body too high (114 mm) for Ripple on ramps.
+    # (1) rough 10-30 mm, 3 more layouts x 3 gaits x the 4 postures at 100 % = 36
+    - terrains:
+        - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 23}
+        - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 24}
+        - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 25}
+      postures: [[0.085, 0.020], [0.085, 0.035], [0.110, 0.020], [0.110, 0.035]]
+      speed_fracs: [1.00]
+    # (2) ramps: Ripple at body 95 / 100 mm and Tripod at 95 mm (step 20, 100 %) = 18
+    - terrains: &ramps6_terrains
+        - {type: ramp, angle_deg: 15, mu: 0.8}
+        - {type: ramp, angle_deg: 30, mu: 0.8}
+        - {type: ramp, angle_deg: 30, mu: 1.0}
+        - {type: ramp, angle_deg: 35, mu: 0.8}
+        - {type: ramp, angle_deg: 35, mu: 1.0}
+        - {type: ramp, angle_deg: 40, mu: 1.0}
+      gaits: [ripple]
+      postures: [[0.095, 0.020], [0.100, 0.020]]
+      speed_fracs: [1.00]
+    - terrains: *ramps6_terrains
+      gaits: [tripod]
+      postures: [[0.095, 0.020]]
+      speed_fracs: [1.00]
+  distance_m: 0.6            # nominal (meta only); per terrain type: ai_plan.DEFAULT_DISTANCE
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: true        # 2 Hz RGB + depth snapshots: the dataset for the CNN stage
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

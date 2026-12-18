@@ -41,7 +41,13 @@ _sim_guard_patterns() {
 }
 
 # Kill leftover simulation processes of this user. $1 = workspace, $2 = label for the log.
+# SIM_GUARD_PARALLEL=1 (parallel runs, run_e2.sh --slot): no sweep - every run then stops only
+# its own process group, and runs are kept apart by their own ROS_DOMAIN_ID + GZ_PARTITION.
 sim_guard_kill_leftovers() {
+  if [[ "${SIM_GUARD_PARALLEL:-0}" == "1" ]]; then
+    echo "sim_guard (${2:-before start}): parallel mode - no sweep of other simulations"
+    return 0
+  fi
   local ws="$1" label="${2:-before start}" pids="" pattern p
   while IFS= read -r pattern; do
     for p in $(pgrep -u "$(id -u)" -f -- "$pattern" 2>/dev/null); do

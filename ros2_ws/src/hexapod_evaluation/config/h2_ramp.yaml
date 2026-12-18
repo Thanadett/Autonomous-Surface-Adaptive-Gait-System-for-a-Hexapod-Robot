@@ -1,0 +1,31 @@
+# H2 in simulation (18 Dec 2026): steepest ramp angle, up AND down, as in the hardware plan:
+# material (plywood mu 0.5, yoga mat mu 0.8) x direction x 3 gaits x 4 postures (the user's
+# choice: body/step 85/20, 85/30, 110/20, 110/30 mm) x angle 5-60 deg in 5 deg steps,
+# n = 3 per angle, an angle passes with 3/3, the ladder stops at the first failing angle.
+# 25 mm/s (capped at the posture's top speed), posture control on. Every trial also records
+# the depth context and the reward (ai: true), so H2 trials are training data too.
+# Course 0.5 m along the slope (hardware plan: 1 m) to keep the run time down.
+#   bash scripts/run_e2.sh --real --ai --headless --plan h2_ramp -- --resume
+h2_ramp:
+  ai: true
+  n: 3
+  distance_m: 0.5
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  speeds: {common: 0.025}
+  ramp_ladder:
+    mu: [0.5, 0.8]
+    directions: [up, down]
+    postures: [[0.085, 0.020], [0.085, 0.030], [0.110, 0.020], [0.110, 0.030]]
+    angles_deg: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]
+    posture_control: true
+    min_success: 3
+  record_camera: true
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

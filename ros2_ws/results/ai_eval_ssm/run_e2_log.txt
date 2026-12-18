@@ -1,0 +1,102 @@
+=== run_e2 2026-12-18T17:15:46+07:00  plan=ai_eval_ssm build=build_final1 install=install_final1 quick=0 real=true ai=true args=--config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/ai_eval_ssm.yaml --model /home/t/49x_Hexapod/ros2_ws/results/ai_model_ssm/bandit.npz --resume ===
+ROS_DOMAIN_ID=69 slot=none
+GZ_PARTITION=hexapod_50843_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/ai_eval_ssm.yaml --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/ai_eval_ssm.yaml --model /home/t/49x_Hexapod/ros2_ws/results/ai_model_ssm/bandit.npz --resume ---
+waiting for locomotion_node and ground-truth pose ...
+standing base_link z = 116.3 mm; mass 4.400 kg; 4 conditions x 3 trials, 0.6 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+e00_patch_mu0.6_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e00_patch_mu0.6_ai_01: retry 1/2 after a skip
+e00_patch_mu0.6_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e00_patch_mu0.6_ai_01: retry 2/2 after a skip
+e00_patch_mu0.6_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e01_ramp12_mu0.6_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e01_ramp12_mu0.6_ai_01: retry 1/2 after a skip
+e01_ramp12_mu0.6_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e01_ramp12_mu0.6_ai_01: retry 2/2 after a skip
+e01_ramp12_mu0.6_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e02_ramp22_mu0.9_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e02_ramp22_mu0.9_ai_01: retry 1/2 after a skip
+e02_ramp22_mu0.9_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e02_ramp22_mu0.9_ai_01: retry 2/2 after a skip
+e02_ramp22_mu0.9_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e03_rough10-30_s31_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e03_rough10-30_s31_ai_01: retry 1/2 after a skip
+e03_rough10-30_s31_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e03_rough10-30_s31_ai_01: retry 2/2 after a skip
+e03_rough10-30_s31_ai_01: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e03_rough10-30_s31_ai_01: remove reply: Service call timed out - checking the world
+e00_patch_mu0.6_ai_02: SKIP - AUTO did not settle in 20 s (selection none / source -)
+e00_patch_mu0.6_ai_02: retry 1/2 after a skip
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 570, in _trial
+    return self._walk(cond, trial_id, rep, gait, speed, stance, step, posture_control, scenario, piece,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 639, in _walk
+    chosen = self.engage_auto(trial_id, policy)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 808, in engage_auto
+    if not node.spin_sim(AUTO_ENGAGE_S, every=lambda: node.send(0.0), stop=ready):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 266, in spin_sim
+    every()
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 808, in <lambda>
+    if not node.spin_sim(AUTO_ENGAGE_S, every=lambda: node.send(0.0), stop=ready):
+                                                      ^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 274, in send
+    self.cmd.publish(msg)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 1177, in main
+    runner.run_conditions(conds, n)
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 870, in run_conditions
+    self.trial(cond, trial_id, rep)
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 529, in trial
+    row = self._trial(cond, trial_id, rep, extra, offsets)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 575, in _trial
+    if not node.call_mode(f"MANUAL:{current}"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 309, in call_mode
+    if not self.set_mode.wait_for_service(timeout_sec=timeout):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/client.py", line 191, in wait_for_service
+    return self.service_is_ready()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/client.py", line 170, in service_is_ready
+    return self.__client.service_server_is_available()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to check service availability: rcl node's context is invalid, at ./src/rcl/node.c:404
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/lib/hexapod_evaluation/e2_runner", line 33, in <module>
+    sys.exit(load_entry_point('hexapod-evaluation', 'console_scripts', 'e2_runner')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 1182, in main
+    node.set_posture(*nominal)  # leave the robot in the nominal posture, posture control off
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 292, in set_posture
+    return self.spin_sim(timeout_sim, every=send, stop=reached)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 266, in spin_sim
+    every()
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 280, in send
+    self.send(0.0)
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 274, in send
+    self.cmd.publish(msg)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[ros2run]: Process exited with failure 1
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+
+results: /home/t/49x_Hexapod/ros2_ws/results/ai_eval_ssm (exit 1)

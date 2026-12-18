@@ -7,7 +7,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.substitutions import FindPackageShare
 
 
@@ -17,6 +17,11 @@ def generate_launch_description():
         default_value="hexapod_training_course.sdf",
         description="World file in hexapod_simulation/worlds to load "
         "(flat_world.sdf | hexapod_training_course.sdf | obstacle_course.sdf)",
+    )
+
+    headless_arg = DeclareLaunchArgument(
+        "headless", default_value="false",
+        description="true: server only, no GUI (-s --headless-rendering: sensors still render; batch runs)",
     )
 
     # robot_state_publisher/ros_gz_sim rewrite the URDF's package:// mesh URIs
@@ -41,10 +46,12 @@ def generate_launch_description():
         launch_arguments={
             "gz_args": [
                 "-r ",
+                PythonExpression(["'-s --headless-rendering ' if '", LaunchConfiguration("headless"),
+                                  "'.lower() == 'true' else ''"]),
                 PathJoinSubstitution(
                     [FindPackageShare("hexapod_simulation"), "worlds", LaunchConfiguration("world")]
                 ),
             ]
         }.items(),
     )
-    return LaunchDescription([world_arg, set_resource_path, gazebo])
+    return LaunchDescription([world_arg, headless_arg, set_resource_path, gazebo])

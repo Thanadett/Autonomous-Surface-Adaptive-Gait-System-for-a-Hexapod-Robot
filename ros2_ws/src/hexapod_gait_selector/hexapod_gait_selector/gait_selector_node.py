@@ -1,20 +1,38 @@
-"""AUTO gait selection: rule-based today, ONNX inference is a documented
-follow-up (see README.md P4). Subscribes hexapod_interfaces/TerrainFeatures
-(from hexapod_state_estimation, P2 -- not implemented yet), applies the
-safety filter, and publishes hexapod_interfaces/GaitSelection for
-hexapod_locomotion's AUTO mode to consume.
+"""AUTO decision node: /terrain_features -> model or rules -> safety filter -> /gait_selection.
+
+model_path = ''          rule-based gait only (stance / step / speed left NaN: locomotion keeps
+                         the operator's values) - the permanent fallback and baseline.
+model_path = <file.npz>  contextual-bandit model (bandit.py, trained by
+                         hexapod_evaluation's ai_train): gait AND body height, step height,
+                         speed cap. Its softmax over the gaits' scores is the confidence the
+                         safety filter gates on (hysteresis, dwell time, staleness, tilt).
+
+The continuous action follows the gait the filter commits to (the model's best action
+for that gait) and is re-chosen at most every action_hold_s unless the gait changes, so
+noisy features do not make the body bob. ~/reset (std_srvs/Trigger) forgets the filter
+state: the next valid feature message starts fresh (a new trial / a new run).
+
+Latency: one model call per feature message (10 Hz); inference_ms is reported in every
+message (numpy, ~0.3 ms on a laptop).
 """
 from __future__ import annotations
 
+import math
+import time
+
 import rclpy
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
+from std_srvs.srv import Trigger
 
 from hexapod_interfaces.msg import GaitSelection, TerrainFeatures
 
+from .action_space import GAITS, speed_m_s
 from .rule_based import select_gait
 from .safety_filter import RuleBasedFallbackInputs, SafetyFilter, SafetyFilterConfig
 
 GAIT_CODES = {"tripod": GaitSelection.TRIPOD, "ripple": GaitSelection.RIPPLE, "wave": GaitSelection.WAVE}
+FEATURE_KEYS = ("slope_pitch_rad", "slope_roll_rad", "roughness_m", "max_step_height_m")
 
 
 class GaitSelectorNode(Node):
@@ -23,64 +41,132 @@ class GaitSelectorNode(Node):
         self.declare_parameter("min_dwell_s", 1.9)
         self.declare_parameter("confidence_threshold", 0.7)
         self.declare_parameter("max_feature_age_s", 0.5)
+        self.declare_parameter("model_path", "")
+        self.declare_parameter("kappa", -1.0)            # < 0: the value the model was trained with
+        self.declare_parameter("action_hold_s", 2.0)
 
-        config = SafetyFilterConfig(
+        self.config = SafetyFilterConfig(
             confidence_threshold=float(self.get_parameter("confidence_threshold").value),
             min_dwell_s=float(self.get_parameter("min_dwell_s").value),
             max_feature_age_s=float(self.get_parameter("max_feature_age_s").value),
         )
-        self.filter = SafetyFilter(config)
-        self.last_features: TerrainFeatures | None = None
-        self.last_update_time = self.get_clock().now()
+        self.filter: SafetyFilter | None = None
+        self.action_hold = float(self.get_parameter("action_hold_s").value)
+        self.model = None
+        self.model_version = "rule_based_v0"
+        path = str(self.get_parameter("model_path").value)
+        if path:
+            from .bandit import BanditModel
+            self.model = BanditModel.load(path)
+            kappa = float(self.get_parameter("kappa").value)
+            if kappa >= 0.0:
+                self.model.kappa = kappa
+            self.model_version = f"bandit:{path.rsplit('/', 1)[-1]}:{self.model.meta.get('trained', '?')}"
+        self.add_on_set_parameters_callback(self.on_parameters)
+        self.held_action: dict | None = None
+        self.held_since = None
+        self.last_update_time = None
 
         self.publisher = self.create_publisher(GaitSelection, "/gait_selection", 10)
         self.create_subscription(TerrainFeatures, "/terrain_features", self.on_terrain_features, 10)
-        self.get_logger().info(
-            "gait_selector_node started (rule-based; ONNX inference not yet wired -- see README.md)"
-        )
+        self.create_service(Trigger, "~/reset", self.on_reset)
+        self.get_logger().info(f"gait_selector_node started: {self.model_version}"
+                               + (f", kappa {self.model.kappa:g}" if self.model else ""))
+
+    def on_parameters(self, params):
+        """model_path / kappa can be changed at run time (evaluation runs switch between the
+        model and the rule-based baseline without a restart). A model that fails to load
+        leaves the current one in place."""
+        from rcl_interfaces.msg import SetParametersResult
+        for param in params:
+            if param.name == "model_path":
+                path = str(param.value)
+                if not path:
+                    self.model, self.model_version = None, "rule_based_v0"
+                else:
+                    from .bandit import BanditModel
+                    try:
+                        model = BanditModel.load(path)
+                    except (OSError, ValueError, KeyError) as error:
+                        return SetParametersResult(successful=False, reason=str(error))
+                    self.model = model
+                    self.model_version = f"bandit:{path.rsplit('/', 1)[-1]}:{model.meta.get('trained', '?')}"
+                self.filter, self.held_action = None, None
+                self.get_logger().info(f"decision source -> {self.model_version}")
+            elif param.name == "kappa" and self.model is not None and float(param.value) >= 0.0:
+                self.model.kappa = float(param.value)
+        return SetParametersResult(successful=True)
+
+    def on_reset(self, _request, response):
+        self.filter, self.held_action, self.held_since, self.last_update_time = None, None, None, None
+        response.success, response.message = True, "selector state cleared"
+        return response
+
+    def _candidate(self, message: TerrainFeatures):
+        """(gait, confidence, probabilities, per-gait actions or None)."""
+        if self.model is None:
+            gait = select_gait(message.slope_pitch_rad, message.slope_roll_rad, message.roughness_m,
+                               message.tilt_variance)
+            probs = [0.0, 0.0, 0.0]
+            probs[GAITS.index(gait)] = 1.0
+            # no learned confidence: a valid, fresh feature vector counts as fully confident
+            return gait, 1.0 if message.valid else 0.0, probs, None
+        features = {k: getattr(message, k) for k in FEATURE_KEYS}
+        if not message.valid or not all(math.isfinite(v) for v in features.values()):
+            return self.filter.current_gait if self.filter else "tripod", 0.0, [0.0, 0.0, 0.0], None
+        choice = self.model.select(features)
+        return choice["gait"], choice["confidence"], choice["probabilities"], choice["per_gait"]
 
     def on_terrain_features(self, message: TerrainFeatures) -> None:
         now = self.get_clock().now()
-        dt = (now - self.last_update_time).nanoseconds * 1e-9
+        t0 = time.perf_counter()
+        candidate, confidence, probs, per_gait = self._candidate(message)
+        if self.filter is None:
+            # start from the first valid choice: the bandit's choice is already pessimistic
+            # (mean - kappa * std), and its softmax "confidence" over the gaits' scores is a
+            # margin, not a probability of being right - a model whose best gaits score close
+            # (P 0.51 / 0.42 / 0.07, SSM-weighted model 18 Dec 2026) never reached 0.7 and the
+            # node published nothing. The threshold still gates every later switch.
+            if self.model is not None and not message.valid:
+                return    # nothing measured yet to start from
+            self.filter = SafetyFilter(self.config, initial_gait=candidate)
+        dt = 0.0 if self.last_update_time is None else max(0.0, (now - self.last_update_time).nanoseconds * 1e-9)
         self.last_update_time = now
-        if dt < 0:
-            dt = 0.0
-
-        candidate = select_gait(
-            message.slope_pitch_rad,
-            message.slope_roll_rad,
-            message.roughness_m,
-            message.tilt_variance,
-        )
         stamp = message.header.stamp
         age_s = max(0.0, (now.nanoseconds - (stamp.sec * 10**9 + stamp.nanosec)) * 1e-9)
-
         result = self.filter.step(
-            dt=dt,
-            candidate_gait=candidate,
-            # The rule-based source has no learned confidence score; treat
-            # a valid, fresh feature vector as fully confident so the
-            # safety filter's dwell/hysteresis logic still applies. A
-            # learned model (P4) reports its own softmax confidence here.
-            candidate_confidence=1.0 if message.valid else 0.0,
-            feature_age_s=age_s,
-            tilt_variance=message.tilt_variance,
+            dt=dt, candidate_gait=candidate, candidate_confidence=confidence, feature_age_s=age_s,
+            tilt_variance=message.tilt_variance if math.isfinite(message.tilt_variance) else 0.0,
             rule_based_fallback=RuleBasedFallbackInputs(
-                message.slope_pitch_rad, message.slope_roll_rad, message.roughness_m
-            ),
+                message.slope_pitch_rad, message.slope_roll_rad, message.roughness_m),
         )
-
         output = GaitSelection()
         output.header.stamp = now.to_msg()
         output.gait = GAIT_CODES[result.gait]
-        output.probabilities = [0.0, 0.0, 0.0]
-        output.probabilities[output.gait] = 1.0
-        output.confidence = 1.0 if result.accepted_candidate else 0.5
-        output.model_version = "rule_based_v0"
-        output.inference_ms = 0.0
+        output.probabilities = [float(p) for p in probs]
+        output.confidence = float(confidence)
+        output.model_version = self.model_version
         output.safety_override = not result.accepted_candidate
-        output.source = "rule_based"
+        output.source = "model" if self.model is not None else "rule_based"
+        output.stance_height_m = output.step_height_m = output.speed_m_s = math.nan
+        action = self._continuous(result.gait, per_gait, now)
+        if action is not None:
+            output.stance_height_m = float(action["stance_m"])
+            output.step_height_m = float(action["step_m"])
+            output.speed_m_s = float(speed_m_s(result.gait, action["stance_m"], action["step_m"], action["speed_frac"]))
+        output.inference_ms = (time.perf_counter() - t0) * 1000.0
         self.publisher.publish(output)
+
+    def _continuous(self, gait: str, per_gait: dict | None, now):
+        """Model's action for the committed gait, held for action_hold_s unless the gait changes."""
+        held = self.held_action
+        if held is not None and held["gait"] == gait and self.held_since is not None \
+                and (now - self.held_since).nanoseconds * 1e-9 < self.action_hold:
+            return held
+        if per_gait is None:
+            return held if held is not None and held["gait"] == gait else None
+        self.held_action, self.held_since = dict(per_gait[gait], gait=gait), now
+        return self.held_action
 
 
 def main() -> None:
@@ -88,9 +174,11 @@ def main() -> None:
     node = GaitSelectorNode()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":

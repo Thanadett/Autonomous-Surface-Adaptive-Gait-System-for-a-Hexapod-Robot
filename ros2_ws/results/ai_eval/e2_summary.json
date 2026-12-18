@@ -1,0 +1,7094 @@
+{
+  "meta": {
+    "generated": "2026-12-18 18:49:25",
+    "seed": 2,
+    "n": 3,
+    "distance_m": 0.6,
+    "plan": {
+      "ai": true,
+      "stall_s": 15.0,
+      "mode": "eval",
+      "n": 3,
+      "posture_control": true,
+      "policies": [
+        "ai",
+        "rule",
+        "fixed_tripod",
+        "fixed_ripple",
+        "fixed_wave"
+      ],
+      "nominal": {
+        "stance_m": 0.1,
+        "step_m": 0.02,
+        "speed_frac": 1.0
+      },
+      "terrains": [
+        {
+          "type": "patch",
+          "mu": 0.6
+        },
+        {
+          "type": "ramp",
+          "angle_deg": 12,
+          "mu": 0.6
+        },
+        {
+          "type": "ramp",
+          "angle_deg": 22,
+          "mu": 0.9
+        },
+        {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 31
+        },
+        {
+          "type": "ramp",
+          "angle_deg": 32,
+          "mu": 0.9
+        }
+      ],
+      "distance_m": 0.6,
+      "time_factor": 2.0,
+      "warmup_cycles": 1.0,
+      "record_camera": false,
+      "world": "flat_world",
+      "model": "hexapod",
+      "start": {
+        "x": -5.45,
+        "y": -1.4,
+        "yaw_deg": 0.0
+      },
+      "park": {
+        "x": -8.0,
+        "y": 1.0
+      },
+      "jitter": {
+        "xy_m": 0.02,
+        "yaw_deg": 3.0
+      },
+      "fall": {
+        "tilt_deg": 30.0,
+        "min_z_m": 0.06
+      },
+      "settle_s": 3.0,
+      "name": "ai_eval"
+    },
+    "cycle_times_s": {
+      "tripod": 0.95,
+      "ripple": 1.3,
+      "wave": 2.4
+    },
+    "conditions": [
+      {
+        "group": "patch_mu0.6",
+        "terrain": "patch_mu0.6",
+        "scenario": {
+          "type": "patch",
+          "mu": 0.6
+        },
+        "posture_control": true,
+        "distance_m": 0.6,
+        "name": "e00_patch_mu0.6_ai",
+        "policy": "ai",
+        "label": "ai",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "group": "patch_mu0.6",
+        "terrain": "patch_mu0.6",
+        "scenario": {
+          "type": "patch",
+          "mu": 0.6
+        },
+        "posture_control": true,
+        "distance_m": 0.6,
+        "name": "e00_patch_mu0.6_rule",
+        "policy": "rule",
+        "label": "rule",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "name": "e00_patch_mu0.6_fixed_tripod",
+        "group": "patch_mu0.6",
+        "terrain": "patch_mu0.6",
+        "policy": "fixed",
+        "gait": "tripod",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.1,
+        "label": "fixed_tripod",
+        "posture_control": true,
+        "scenario": {
+          "type": "patch",
+          "mu": 0.6
+        },
+        "distance_m": 0.6
+      },
+      {
+        "name": "e00_patch_mu0.6_fixed_ripple",
+        "group": "patch_mu0.6",
+        "terrain": "patch_mu0.6",
+        "policy": "fixed",
+        "gait": "ripple",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.0577,
+        "label": "fixed_ripple",
+        "posture_control": true,
+        "scenario": {
+          "type": "patch",
+          "mu": 0.6
+        },
+        "distance_m": 0.6
+      },
+      {
+        "name": "e00_patch_mu0.6_fixed_wave",
+        "group": "patch_mu0.6",
+        "terrain": "patch_mu0.6",
+        "policy": "fixed",
+        "gait": "wave",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.025,
+        "label": "fixed_wave",
+        "posture_control": true,
+        "scenario": {
+          "type": "patch",
+          "mu": 0.6
+        },
+        "distance_m": 0.6
+      },
+      {
+        "group": "ramp12_mu0.6",
+        "terrain": "ramp12_mu0.6",
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 12,
+          "mu": 0.6
+        },
+        "posture_control": true,
+        "distance_m": 0.5,
+        "name": "e01_ramp12_mu0.6_ai",
+        "policy": "ai",
+        "label": "ai",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "group": "ramp12_mu0.6",
+        "terrain": "ramp12_mu0.6",
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 12,
+          "mu": 0.6
+        },
+        "posture_control": true,
+        "distance_m": 0.5,
+        "name": "e01_ramp12_mu0.6_rule",
+        "policy": "rule",
+        "label": "rule",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "name": "e01_ramp12_mu0.6_fixed_tripod",
+        "group": "ramp12_mu0.6",
+        "terrain": "ramp12_mu0.6",
+        "policy": "fixed",
+        "gait": "tripod",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.1,
+        "label": "fixed_tripod",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 12,
+          "mu": 0.6
+        },
+        "distance_m": 0.5
+      },
+      {
+        "name": "e01_ramp12_mu0.6_fixed_ripple",
+        "group": "ramp12_mu0.6",
+        "terrain": "ramp12_mu0.6",
+        "policy": "fixed",
+        "gait": "ripple",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.0577,
+        "label": "fixed_ripple",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 12,
+          "mu": 0.6
+        },
+        "distance_m": 0.5
+      },
+      {
+        "name": "e01_ramp12_mu0.6_fixed_wave",
+        "group": "ramp12_mu0.6",
+        "terrain": "ramp12_mu0.6",
+        "policy": "fixed",
+        "gait": "wave",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.025,
+        "label": "fixed_wave",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 12,
+          "mu": 0.6
+        },
+        "distance_m": 0.5
+      },
+      {
+        "group": "ramp22_mu0.9",
+        "terrain": "ramp22_mu0.9",
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 22,
+          "mu": 0.9
+        },
+        "posture_control": true,
+        "distance_m": 0.5,
+        "name": "e02_ramp22_mu0.9_ai",
+        "policy": "ai",
+        "label": "ai",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "group": "ramp22_mu0.9",
+        "terrain": "ramp22_mu0.9",
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 22,
+          "mu": 0.9
+        },
+        "posture_control": true,
+        "distance_m": 0.5,
+        "name": "e02_ramp22_mu0.9_rule",
+        "policy": "rule",
+        "label": "rule",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "name": "e02_ramp22_mu0.9_fixed_tripod",
+        "group": "ramp22_mu0.9",
+        "terrain": "ramp22_mu0.9",
+        "policy": "fixed",
+        "gait": "tripod",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.1,
+        "label": "fixed_tripod",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 22,
+          "mu": 0.9
+        },
+        "distance_m": 0.5
+      },
+      {
+        "name": "e02_ramp22_mu0.9_fixed_ripple",
+        "group": "ramp22_mu0.9",
+        "terrain": "ramp22_mu0.9",
+        "policy": "fixed",
+        "gait": "ripple",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.0577,
+        "label": "fixed_ripple",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 22,
+          "mu": 0.9
+        },
+        "distance_m": 0.5
+      },
+      {
+        "name": "e02_ramp22_mu0.9_fixed_wave",
+        "group": "ramp22_mu0.9",
+        "terrain": "ramp22_mu0.9",
+        "policy": "fixed",
+        "gait": "wave",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.025,
+        "label": "fixed_wave",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 22,
+          "mu": 0.9
+        },
+        "distance_m": 0.5
+      },
+      {
+        "group": "rough10-30_s31",
+        "terrain": "rough10-30_s31",
+        "scenario": {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 31
+        },
+        "posture_control": true,
+        "distance_m": 0.6,
+        "name": "e03_rough10-30_s31_ai",
+        "policy": "ai",
+        "label": "ai",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "group": "rough10-30_s31",
+        "terrain": "rough10-30_s31",
+        "scenario": {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 31
+        },
+        "posture_control": true,
+        "distance_m": 0.6,
+        "name": "e03_rough10-30_s31_rule",
+        "policy": "rule",
+        "label": "rule",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "name": "e03_rough10-30_s31_fixed_tripod",
+        "group": "rough10-30_s31",
+        "terrain": "rough10-30_s31",
+        "policy": "fixed",
+        "gait": "tripod",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.1,
+        "label": "fixed_tripod",
+        "posture_control": true,
+        "scenario": {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 31
+        },
+        "distance_m": 0.6
+      },
+      {
+        "name": "e03_rough10-30_s31_fixed_ripple",
+        "group": "rough10-30_s31",
+        "terrain": "rough10-30_s31",
+        "policy": "fixed",
+        "gait": "ripple",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.0577,
+        "label": "fixed_ripple",
+        "posture_control": true,
+        "scenario": {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 31
+        },
+        "distance_m": 0.6
+      },
+      {
+        "name": "e03_rough10-30_s31_fixed_wave",
+        "group": "rough10-30_s31",
+        "terrain": "rough10-30_s31",
+        "policy": "fixed",
+        "gait": "wave",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.025,
+        "label": "fixed_wave",
+        "posture_control": true,
+        "scenario": {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 31
+        },
+        "distance_m": 0.6
+      },
+      {
+        "group": "ramp32_mu0.9",
+        "terrain": "ramp32_mu0.9",
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 32,
+          "mu": 0.9
+        },
+        "posture_control": true,
+        "distance_m": 0.5,
+        "name": "e04_ramp32_mu0.9_ai",
+        "policy": "ai",
+        "label": "ai",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "group": "ramp32_mu0.9",
+        "terrain": "ramp32_mu0.9",
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 32,
+          "mu": 0.9
+        },
+        "posture_control": true,
+        "distance_m": 0.5,
+        "name": "e04_ramp32_mu0.9_rule",
+        "policy": "rule",
+        "label": "rule",
+        "gait": "auto",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed": null,
+        "speed_frac": null
+      },
+      {
+        "name": "e04_ramp32_mu0.9_fixed_tripod",
+        "group": "ramp32_mu0.9",
+        "terrain": "ramp32_mu0.9",
+        "policy": "fixed",
+        "gait": "tripod",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.1,
+        "label": "fixed_tripod",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 32,
+          "mu": 0.9
+        },
+        "distance_m": 0.5
+      },
+      {
+        "name": "e04_ramp32_mu0.9_fixed_ripple",
+        "group": "ramp32_mu0.9",
+        "terrain": "ramp32_mu0.9",
+        "policy": "fixed",
+        "gait": "ripple",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.0577,
+        "label": "fixed_ripple",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 32,
+          "mu": 0.9
+        },
+        "distance_m": 0.5
+      },
+      {
+        "name": "e04_ramp32_mu0.9_fixed_wave",
+        "group": "ramp32_mu0.9",
+        "terrain": "ramp32_mu0.9",
+        "policy": "fixed",
+        "gait": "wave",
+        "stance": 0.1,
+        "step": 0.02,
+        "speed_frac": 1.0,
+        "speed": 0.025,
+        "label": "fixed_wave",
+        "posture_control": true,
+        "scenario": {
+          "type": "ramp",
+          "angle_deg": 32,
+          "mu": 0.9
+        },
+        "distance_m": 0.5
+      }
+    ],
+    "mass_kg": 4.3999998300000005,
+    "foot_radius_m": 0.0163182,
+    "effort_limit_nm": 3.29,
+    "velocity_limit_rad_s": 3.65,
+    "gz_partition": "hexapod_62611_e2",
+    "mode": "full"
+  },
+  "summary": {
+    "e00_patch_mu0.6_ai": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "ai",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.10281408489911648,
+        "sd": 0.0001761164987794681,
+        "min": 0.10269626460494445,
+        "max": 0.10301654226788669
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 13.708544653215531,
+        "sd": 0.02348219983726257,
+        "min": 13.69283528065926,
+        "max": 13.735538969051559
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.08568790839148333,
+        "sd": 0.00025478855174791877,
+        "min": 0.08548757364726792,
+        "max": 0.08597466809675859
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.0872959264449953,
+        "sd": 5.4030043570748114e-05,
+        "min": 0.08723686071695454,
+        "max": 0.08734285687886086
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.11618417396944723,
+        "sd": 0.0013805592143305366,
+        "min": 0.11460732023492552,
+        "max": 0.11717531484514522
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.08209881674292827,
+        "sd": 0.00018771739527497373,
+        "min": 0.08193408148206008,
+        "max": 0.0823031865899768
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.620835364862669,
+        "sd": 0.038744717476331965,
+        "min": 3.57679180887372,
+        "max": 3.6496598639455784
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.150948433981101,
+        "sd": 0.01975952321207917,
+        "min": 3.136518771331058,
+        "max": 3.173469387755102
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0028165582775883636,
+        "sd": 7.231718953094887e-05,
+        "min": 0.002743772045632928,
+        "max": 0.002888397115874314
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0020535007883583315,
+        "sd": 0.0001958118387373236,
+        "min": 0.0018276475180210806,
+        "max": 0.00217564704381025
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8198254469435099,
+        "sd": 0.002652620700328221,
+        "min": 0.817786285984794,
+        "max": 0.8228243615326498
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.069759450168574,
+        "sd": 0.008782315706432365,
+        "min": 0.05970851084282063,
+        "max": 0.07595240994702639
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.1500426461197579,
+        "sd": 0.06394746365427172,
+        "min": 0.08222343610142234,
+        "max": 0.20924442723500783
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": -4.309273789577841e-05,
+        "sd": 0.0012785628932661395,
+        "min": -0.0009260562387428395,
+        "max": 0.0014230863650011583
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 54.29155087400076,
+        "sd": 0.5695565551944753,
+        "min": 53.6415173061833,
+        "max": 54.70309476405477
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 58.51632130917428,
+        "sd": 0.12815612007687743,
+        "min": 58.423559831040485,
+        "max": 58.66255430031385
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 67.54635935811945,
+        "sd": 1.8401943233529827,
+        "min": 66.14495285308764,
+        "max": 69.63030517918268
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 47.47032106899522,
+        "sd": 5.050906080602363,
+        "min": 41.64611969415886,
+        "max": 50.64824311387301
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 85.37202910247309,
+        "sd": 24.005006314833217,
+        "min": 57.67529828135157,
+        "max": 100.17362824194582
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 77.82400138454001,
+        "sd": 11.755909189186166,
+        "min": 64.84703679719713,
+        "max": 87.76214937774355
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 32.87513489995814,
+        "sd": 0.2431436418545245,
+        "min": 32.656072356512986,
+        "max": 33.136743560265565
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 52.93728599836538,
+        "sd": 0.25055503787424677,
+        "min": 52.666560045089405,
+        "max": 53.16101424347054
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 48.367208556390246,
+        "sd": 0.228707985261927,
+        "min": 48.11924452032108,
+        "max": 48.56988441239698
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0005668934240362812,
+        "sd": 0.0005668934240362812,
+        "min": 0.0,
+        "max": 0.0011337868480725624
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "foot_sink_max_m": {
+        "n": 3,
+        "mean": 0.00024198728002548567,
+        "sd": 3.783477433242605e-05,
+        "min": 0.00019902382577704353,
+        "max": 0.0002703302277457173
+      },
+      "foot_sink_mean_m": {
+        "n": 3,
+        "mean": -1.2333665668582544e-05,
+        "sd": 2.148018075628984e-06,
+        "min": -1.4576160758870277e-05,
+        "max": -1.0294598162468444e-05
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0044945857192639745,
+        "sd": 2.8602373511044822e-05,
+        "min": 0.00446994322717925,
+        "max": 0.0045259505064254675
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.0628423386550616,
+        "sd": 0.0683732820334937,
+        "min": -0.13879060663651227,
+        "max": -0.006191986123234628
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 0.303386047890742,
+        "sd": 0.14334151394985245,
+        "min": 0.1550828415150684,
+        "max": 0.44118832943675906
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 0.30944841875336665,
+        "sd": 0.13401432584379433,
+        "min": 0.17326995410294221,
+        "max": 0.44118832943675906
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": 0.059593411618147185,
+        "sd": 0.06988331311866885,
+        "min": 0.0050057807397139035,
+        "max": 0.1383539188954046
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.19703571722535465,
+        "sd": 0.057192069236225426,
+        "min": 0.1396222044000804,
+        "max": 0.25400374028189426
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.13367384053863993,
+        "sd": 0.006196299896876403,
+        "min": 0.13007063895264162,
+        "max": 0.1408286493567419
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 5.853333333333349,
+        "sd": 0.011547005383679455,
+        "min": 5.8400000000001455,
+        "max": 5.859999999999999
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e00_patch_mu0.6_rule": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "rule",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.10283951869906904,
+        "sd": 0.00010726937374350426,
+        "min": 0.10273448938137592,
+        "max": 0.102948895914682
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 13.711935826542542,
+        "sd": 0.014302583165801104,
+        "min": 13.697931917516788,
+        "max": 13.726519455290934
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.08546628801811834,
+        "sd": 0.00025220767999991316,
+        "min": 0.08517790161510709,
+        "max": 0.08564560494052041
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.0873432865560985,
+        "sd": 0.0001995263877721436,
+        "min": 0.08715524707333286,
+        "max": 0.08755259569035127
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.11575762594842509,
+        "sd": 0.0006274834431639232,
+        "min": 0.11503336147684039,
+        "max": 0.11613754027759686
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.0822289973799352,
+        "sd": 0.00032025674805176397,
+        "min": 0.0820039209116128,
+        "max": 0.08259564154127703
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.611354894631345,
+        "sd": 0.012215512296496346,
+        "min": 3.5972696245733786,
+        "max": 3.619047619047619
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.1545394039299453,
+        "sd": 0.004916822922924725,
+        "min": 3.150170648464164,
+        "max": 3.1598639455782314
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.002690879813873832,
+        "sd": 8.605662584308236e-05,
+        "min": 0.0025921439688169332,
+        "max": 0.0027499517318253725
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.00203532800074699,
+        "sd": 0.00029771604186630606,
+        "min": 0.0017436255131561772,
+        "max": 0.0023387136396265775
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.804338380271321,
+        "sd": 0.005550220724793074,
+        "min": 0.800950423435079,
+        "max": 0.8107436495370487
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.09028183717412712,
+        "sd": 0.003640599325420837,
+        "min": 0.08608519216390807,
+        "max": 0.09259250713485459
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.12253444537547775,
+        "sd": 0.055731477213392305,
+        "min": 0.06192388648483962,
+        "max": 0.17156851724343397
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0016207623480166938,
+        "sd": 0.0016432799124198145,
+        "min": -0.00027073929655089396,
+        "max": 0.002697031433432728
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 54.1021570999412,
+        "sd": 1.382240742039713,
+        "min": 53.27973020239877,
+        "max": 55.697980175384245
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 56.54536460542507,
+        "sd": 0.40284796355502805,
+        "min": 56.20699323071169,
+        "max": 56.99098308989774
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 66.38174478533024,
+        "sd": 0.23109442667033098,
+        "min": 66.24636304197529,
+        "max": 66.64858000594265
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 47.92897302281494,
+        "sd": 5.342126212169002,
+        "min": 41.89982017961698,
+        "max": 52.0728410195891
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 87.30222350659727,
+        "sd": 19.392843519616587,
+        "min": 64.99769552094989,
+        "max": 100.17594132669589
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.83932010181643,
+        "sd": 14.980160533439337,
+        "min": 55.45256335136492,
+        "max": 84.82966230938057
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 33.19460453371133,
+        "sd": 0.3536902813212788,
+        "min": 32.78977285904004,
+        "max": 33.443714069639576
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 54.084838395673074,
+        "sd": 0.1563252475892865,
+        "min": 53.90472487775704,
+        "max": 54.185235538172556
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 48.35396483060822,
+        "sd": 0.7011055965685874,
+        "min": 47.72849009932063,
+        "max": 49.11182586213638
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0003792188092529389,
+        "sd": 0.0006568262448118609,
+        "min": 0.0,
+        "max": 0.0011376564277588168
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "foot_sink_max_m": {
+        "n": 3,
+        "mean": 0.00027386999886708463,
+        "sd": 1.3622973073016574e-05,
+        "min": 0.00025846275277286584,
+        "max": 0.00028432097904283055
+      },
+      "foot_sink_mean_m": {
+        "n": 3,
+        "mean": -1.2290039597076067e-05,
+        "sd": 2.8841017563737055e-06,
+        "min": -1.437760455040571e-05,
+        "max": -8.999126201808538e-06
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.004546864392589871,
+        "sd": 7.105093667304629e-05,
+        "min": 0.004475635353583645,
+        "max": 0.004617735877416228
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.046086232379057616,
+        "sd": 0.09027427552988335,
+        "min": -0.13665358686627224,
+        "max": 0.043892081548784
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 0.334265073529783,
+        "sd": 0.1736872398508814,
+        "min": 0.1537325694797766,
+        "max": 0.5001836125201742
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 0.3430328021940176,
+        "sd": 0.1601539773251063,
+        "min": 0.18003575547248032,
+        "max": 0.5001836125201742
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": 0.04361840450266528,
+        "sd": 0.09030138917358653,
+        "min": -0.0446787835496644,
+        "max": 0.13579871537528668
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.1470410700521676,
+        "sd": 0.0614240898047257,
+        "min": 0.1035854137942118,
+        "max": 0.21731396242800582
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.14989257255935373,
+        "sd": 0.014964520452742004,
+        "min": 0.13363593347036026,
+        "max": 0.16309318315703256
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 5.846666666666645,
+        "sd": 0.011547005383823037,
+        "min": 5.839999999999918,
+        "max": 5.860000000000014
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e00_patch_mu0.6_fixed_tripod": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.1,
+      "speed_label": "fixed_tripod",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.1028109819361223,
+        "sd": 5.892060328581299e-05,
+        "min": 0.10275050729317993,
+        "max": 0.10286821463983395
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0281098193612228,
+        "sd": 0.0005892060328581187,
+        "min": 1.0275050729317992,
+        "max": 1.0286821463983393
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.08554594830500928,
+        "sd": 0.00032600478468926416,
+        "min": 0.0852978371374128,
+        "max": 0.08591517679927221
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.08728208917403817,
+        "sd": 0.0003334136829383276,
+        "min": 0.08691646791771883,
+        "max": 0.08756932923610468
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.11508699867991685,
+        "sd": 0.001768376325543474,
+        "min": 0.11375171786284606,
+        "max": 0.11709251938332721
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.08233459049735216,
+        "sd": 0.0001963460019461817,
+        "min": 0.08220160307332589,
+        "max": 0.08256010468373383
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.5881683731513085,
+        "sd": 0.04633768340026474,
+        "min": 3.5597269624573378,
+        "max": 3.641638225255973
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.149032992036405,
+        "sd": 0.003940957468870967,
+        "min": 3.1467576791808876,
+        "max": 3.15358361774744
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0028732371298168928,
+        "sd": 0.00010785568002342389,
+        "min": 0.0027520726700587038,
+        "max": 0.0029587638577255088
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.002281181169939543,
+        "sd": 0.00018497562257950792,
+        "min": 0.0021561351235206486,
+        "max": 0.002493666173847197
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8030683540374559,
+        "sd": 0.00455895435131659,
+        "min": 0.8001073721802989,
+        "max": 0.8083182619777988
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.06589905522818701,
+        "sd": 0.010083329041637858,
+        "min": 0.055363109693209345,
+        "max": 0.07545875414315142
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.11030242370240732,
+        "sd": 0.004261302335184897,
+        "min": 0.10749927634036988,
+        "max": 0.11520620686343708
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0007630267643922375,
+        "sd": 0.001744911674506582,
+        "min": -0.00038022137189498706,
+        "max": 0.002771471811637354
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 55.12300600362314,
+        "sd": 1.2848525152818693,
+        "min": 54.350317877558794,
+        "max": 56.60619134090858
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 56.71763603583435,
+        "sd": 0.3191777521481323,
+        "min": 56.34918389501386,
+        "max": 56.90939220650484
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 66.48877806242373,
+        "sd": 0.7030223872409979,
+        "min": 65.84408946553673,
+        "max": 67.23834939271907
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 48.74077641578847,
+        "sd": 2.2396245024803085,
+        "min": 46.36717174972333,
+        "max": 50.81663362847444
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 95.94021149071409,
+        "sd": 3.698268548736959,
+        "min": 93.20647248626666,
+        "max": 100.14824159210306
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 77.46436547115775,
+        "sd": 7.967926745358995,
+        "min": 69.80280221453826,
+        "max": 85.70685798845612
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 32.85973683680903,
+        "sd": 0.18275557247226826,
+        "min": 32.72080386929477,
+        "max": 33.06676356981327
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 53.98978974325081,
+        "sd": 0.13685790011271357,
+        "min": 53.832022645283196,
+        "max": 54.07656264724117
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 47.87869086875523,
+        "sd": 0.253816848348018,
+        "min": 47.60214449550924,
+        "max": 48.10101505233061
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.00018960940462646946,
+        "sd": 0.00032841312240593045,
+        "min": 0.0,
+        "max": 0.0005688282138794084
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "foot_sink_max_m": {
+        "n": 3,
+        "mean": 0.0002687646902546752,
+        "sd": 7.320717504165067e-06,
+        "min": 0.0002606271196287993,
+        "max": 0.00027481535926941053
+      },
+      "foot_sink_mean_m": {
+        "n": 3,
+        "mean": -1.4038030739698762e-05,
+        "sd": 4.152340979390957e-06,
+        "min": -1.7395582894534634e-05,
+        "max": -9.3949557139969e-06
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.004542425770712424,
+        "sd": 5.1649982777050956e-05,
+        "min": 0.004510441361768206,
+        "max": 0.004602012343045948
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.033640176775777214,
+        "sd": 0.027692454153399056,
+        "min": -0.06550408905324973,
+        "max": -0.015386510530619143
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 0.21883075208270972,
+        "sd": 0.027583658387668426,
+        "min": 0.19313942622255204,
+        "max": 0.24798055687024262
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 0.21883075208270972,
+        "sd": 0.027583658387668426,
+        "min": 0.19313942622255204,
+        "max": 0.24798055687024262
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": 0.03332743302242122,
+        "sd": 0.02738625433071657,
+        "min": 0.01656411055888932,
+        "max": 0.06493085541165383
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.16792761643895104,
+        "sd": 0.015752060249016382,
+        "min": 0.14984367219548564,
+        "max": 0.17865944729385277
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.12841144418263847,
+        "sd": 0.002093124692184603,
+        "min": 0.12628470070326261,
+        "max": 0.1304692467176722
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 5.839999999999985,
+        "sd": 5.916561726981507e-14,
+        "min": 5.839999999999918,
+        "max": 5.840000000000032
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e00_patch_mu0.6_fixed_ripple": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0577,
+      "speed_label": "fixed_ripple",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.06060236377788863,
+        "sd": 1.8410318318684716e-05,
+        "min": 0.06058222990821436,
+        "max": 0.060618339205727366
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0503009320257994,
+        "sd": 0.0003190696415716446,
+        "min": 1.049951991476852,
+        "max": 1.0505778025256043
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.10117908980172119,
+        "sd": 0.000243104636968846,
+        "min": 0.10090778626647634,
+        "max": 0.10137715677853569
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.10309391204796405,
+        "sd": 6.382977367421943e-05,
+        "min": 0.10303561279147873,
+        "max": 0.1031621146854025
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.11573062848171851,
+        "sd": 0.0005781113505994171,
+        "min": 0.11507224606907858,
+        "max": 0.1161552774417136
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.004748106041714847,
+        "sd": 0.00021153185995937147,
+        "min": -0.00499235521123534,
+        "max": -0.004624405014985158
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.351919311568334,
+        "sd": 0.00687685117521261,
+        "min": 4.344064386317908,
+        "max": 4.356854838709677
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.543978927327405,
+        "sd": 0.015568569274378607,
+        "min": 3.528225806451613,
+        "max": 3.5593561368209254
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.001134756354098788,
+        "sd": 4.43601777578203e-05,
+        "min": 0.0010846173969007464,
+        "max": 0.001168902676809345
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.00165562039264193,
+        "sd": 3.04137271364247e-05,
+        "min": 0.001631334317841047,
+        "max": 0.0016897323791843612
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.9147068567297848,
+        "sd": 0.030373539620915817,
+        "min": 0.8960855944602543,
+        "max": 0.9497563369592622
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.2148719105763476,
+        "sd": 0.06543854012573845,
+        "min": 0.14640055782677525,
+        "max": 0.2767835317998757
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.27623580503118894,
+        "sd": 0.09607589345245174,
+        "min": 0.1938784398158986,
+        "max": 0.38178471055893376
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.00044838040984590544,
+        "sd": 0.0007639725028730787,
+        "min": -0.00011716019028566727,
+        "max": 0.0013174755834658262
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 52.213851687293264,
+        "sd": 0.37527135664075195,
+        "min": 51.78152179292273,
+        "max": 52.45544767732318
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 62.335474007210905,
+        "sd": 0.553018195728265,
+        "min": 61.95794292017249,
+        "max": 62.970257300989275
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 69.10540451689903,
+        "sd": 1.4191355280347089,
+        "min": 67.47715738100875,
+        "max": 70.07938456822593
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 61.543928516378095,
+        "sd": 15.784328795288646,
+        "min": 50.65421433981009,
+        "max": 79.64602185047298
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 100.18449276222752,
+        "sd": 0.020998265079566758,
+        "min": 100.16083125594385,
+        "max": 100.20090903351264
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 89.75591391037487,
+        "sd": 6.863569349335032,
+        "min": 83.80449060685159,
+        "max": 97.26417503344307
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 31.219069450008657,
+        "sd": 0.24972170931305873,
+        "min": 30.968670561242043,
+        "max": 31.468108425562626
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 99.19912155527976,
+        "sd": 0.5534581260925312,
+        "min": 98.8203879639621,
+        "max": 99.83428712554836
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 80.05742127202271,
+        "sd": 0.4928145805069535,
+        "min": 79.55253013300273,
+        "max": 80.5371990083384
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.06693949539531092,
+        "sd": 0.010416960793124189,
+        "min": 0.06069751844399732,
+        "max": 0.07896505376344086
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "foot_sink_max_m": {
+        "n": 3,
+        "mean": 0.00017180960928634553,
+        "sd": 2.2470268970461948e-05,
+        "min": 0.00014629549262843572,
+        "max": 0.00018865144129077277
+      },
+      "foot_sink_mean_m": {
+        "n": 3,
+        "mean": -3.234146111781346e-06,
+        "sd": 1.2547171399160943e-06,
+        "min": -4.36635122039869e-06,
+        "max": -1.8851650258888686e-06
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0020364117333617412,
+        "sd": 0.0001231594608296046,
+        "min": 0.0019610034680576046,
+        "max": 0.0021785354424097357
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.21963047900188368,
+        "sd": 0.12554995041089095,
+        "min": -0.3609027433423915,
+        "max": -0.12080923472866947
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 0.5300621452325713,
+        "sd": 0.09094844374690177,
+        "min": 0.4752357843972971,
+        "max": 0.6350457584075007
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 0.5300621452325713,
+        "sd": 0.09094844374690177,
+        "min": 0.4752357843972971,
+        "max": 0.6350457584075007
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": 0.2211862548458855,
+        "sd": 0.12591391061707966,
+        "min": 0.12162537614742788,
+        "max": 0.3627274508478315
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.35973863336701645,
+        "sd": 0.0934889199226651,
+        "min": 0.2677901451565873,
+        "max": 0.4546953721531771
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.3513556836837657,
+        "sd": 0.0701160161857136,
+        "min": 0.27046633888099836,
+        "max": 0.39479053146286813
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 9.90666666666661,
+        "sd": 0.011547005383831242,
+        "min": 9.899999999999864,
+        "max": 9.919999999999987
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e00_patch_mu0.6_fixed_wave": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.025,
+      "speed_label": "fixed_wave",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.026224401614118903,
+        "sd": 2.390184452511608e-06,
+        "min": 0.02622182489313826,
+        "max": 0.026226546341036612
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0489760645647561,
+        "sd": 9.560737810047927e-05,
+        "min": 1.0488729957255303,
+        "max": 1.0490618536414644
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.10913385116650333,
+        "sd": 0.00013010165109690565,
+        "min": 0.10901301723191117,
+        "max": 0.10927157149599262
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.11075924847231271,
+        "sd": 0.0002658651472298857,
+        "min": 0.11056442258073813,
+        "max": 0.11106212779123852
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.1466373408713371,
+        "sd": 0.0017457872471183787,
+        "min": 0.1455477089096477,
+        "max": 0.1486509317679704
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.0018120655755951831,
+        "sd": 0.0017300235225091054,
+        "min": -0.0030855232394548064,
+        "max": 0.0001575963274986339
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 5.278233257377728,
+        "sd": 0.021697814094831347,
+        "min": 5.262882096069869,
+        "max": 5.303056768558952
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 4.046859781888018,
+        "sd": 0.009356045979269673,
+        "min": 4.036649214659686,
+        "max": 4.055021834061136
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0006942080495127533,
+        "sd": 1.9466939708873734e-05,
+        "min": 0.0006755961226616819,
+        "max": 0.0007144300046841956
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0008242817689872861,
+        "sd": 2.7077195553483463e-05,
+        "min": 0.0007936901550292283,
+        "max": 0.0008451712675579614
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.7519016602778456,
+        "sd": 0.010628494084717216,
+        "min": 0.7419614292395348,
+        "max": 0.7631054538194546
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.15799373379844675,
+        "sd": 0.03660007276399375,
+        "min": 0.11786141547393268,
+        "max": 0.18953216805130987
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.11731274414897973,
+        "sd": 0.059557181664413525,
+        "min": 0.06133050035904078,
+        "max": 0.17989503793781306
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0018683397741319403,
+        "sd": 0.0019955856231495045,
+        "min": -0.00035869109308259844,
+        "max": 0.0034943121490291496
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 50.15235796306475,
+        "sd": 0.33163109043049693,
+        "min": 49.802173849009456,
+        "max": 50.46164202744605
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 36.15158986275422,
+        "sd": 0.2330256452845769,
+        "min": 35.90642273384232,
+        "max": 36.370198218468026
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 55.30297371080109,
+        "sd": 0.9526956614639454,
+        "min": 54.261753836249895,
+        "max": 56.13103267312299
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 57.58570540724562,
+        "sd": 11.338190440317026,
+        "min": 44.761981997846505,
+        "max": 66.28200378218105
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 100.08787539504794,
+        "sd": 0.007788318657222011,
+        "min": 100.07964639160072,
+        "max": 100.09513163740465
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 90.75594057624005,
+        "sd": 7.83816994215167,
+        "min": 85.58716317013717,
+        "max": 99.77459016432485
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 20.319796682245208,
+        "sd": 1.0971963076067477,
+        "min": 19.43525478390205,
+        "max": 21.54757954092707
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 93.69805489425558,
+        "sd": 1.6086719220456784,
+        "min": 91.85055846046511,
+        "max": 94.78881523085104
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 75.6611353208368,
+        "sd": 1.6542356657229955,
+        "min": 73.77414833750558,
+        "max": 76.86144729179055
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.015666965577800302,
+        "sd": 0.0018363706291566959,
+        "min": 0.013682678311499273,
+        "max": 0.017306573589296104
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 4.8477797168896646e-05,
+        "sd": 8.396600773554766e-05,
+        "min": 0.0,
+        "max": 0.00014543339150668993
+      },
+      "foot_sink_max_m": {
+        "n": 3,
+        "mean": 9.944170869849213e-05,
+        "sd": 2.7772536477275894e-05,
+        "min": 7.06854653332381e-05,
+        "max": 0.00012611302496268878
+      },
+      "foot_sink_mean_m": {
+        "n": 3,
+        "mean": 1.3247193326251794e-06,
+        "sd": 1.6679396729352134e-07,
+        "min": 1.2092394703795695e-06,
+        "max": 1.515945325145096e-06
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.002421457365164179,
+        "sd": 0.00010684096172711811,
+        "min": 0.002298089882894819,
+        "max": 0.00248372363669713
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.04478936374429684,
+        "sd": 0.03088095481282813,
+        "min": -0.06982381311250103,
+        "max": -0.01028144491983054
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 0.37155357671097344,
+        "sd": 0.2265815494771084,
+        "min": 0.1722210431807892,
+        "max": 0.6179819106827379
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 0.4729505390175747,
+        "sd": 0.17036571551884228,
+        "min": 0.2994892503191819,
+        "max": 0.6400420134804945
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": 0.04507506442421271,
+        "sd": 0.031110808626585586,
+        "min": 0.010363442120214105,
+        "max": 0.0704439817884397
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.16342942762552506,
+        "sd": 0.05874324384742571,
+        "min": 0.10196196453091344,
+        "max": 0.21900429306910335
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.23410874497862744,
+        "sd": 0.049925874930478224,
+        "min": 0.1772844734826984,
+        "max": 0.2709378050039907
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 22.886666666666624,
+        "sd": 0.011547005383823037,
+        "min": 22.87999999999988,
+        "max": 22.89999999999999
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e01_ramp12_mu0.6_ai": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "ai",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.10248613075555606,
+        "sd": 3.2874156955113366e-05,
+        "min": 0.10245872719781356,
+        "max": 0.10252258102806533
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 13.66481743407414,
+        "sd": 0.00438322092734808,
+        "min": 13.661163626375142,
+        "max": 13.669677470408711
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.07284120490956092,
+        "sd": 6.252924039310273e-05,
+        "min": 0.07279257544645722,
+        "max": 0.0729117396302173
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.07463097878075499,
+        "sd": 0.0006645254734806055,
+        "min": 0.07386517966190682,
+        "max": 0.07505580550420382
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.1073102335185554,
+        "sd": 0.0010170820656037955,
+        "min": 0.10648461415221856,
+        "max": 0.1084463829729379
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.07097140495622678,
+        "sd": 3.756543632273523e-05,
+        "min": 0.07094186810941104,
+        "max": 0.07101368415963549
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.5869752779160446,
+        "sd": 0.032863865562564154,
+        "min": 3.563265306122449,
+        "max": 3.6244897959183673
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.152154195011338,
+        "sd": 0.01618895169941185,
+        "min": 3.1346938775510202,
+        "max": 3.1666666666666665
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0030814862822475327,
+        "sd": 2.0658637270032552e-05,
+        "min": 0.0030667323230104964,
+        "max": 0.0031050965550925864
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.001850246119711711,
+        "sd": 0.0001330253474239368,
+        "min": 0.0016974549929864326,
+        "max": 0.0019403127017918415
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8008280035971249,
+        "sd": 0.0052232906524948206,
+        "min": 0.7962963168905869,
+        "max": 0.806540675483376
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.2188743349499714,
+        "sd": 0.04893107449059169,
+        "min": 0.17720099404968492,
+        "max": 0.27275263890180784
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 9.480733012970658,
+        "sd": 0.01018930749375746,
+        "min": 9.473806204830264,
+        "max": 9.49243270770729
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.001347315778180561,
+        "sd": 0.0008342011077260814,
+        "min": 0.0004478860851490959,
+        "max": 0.002095629282766645
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 53.57197043064559,
+        "sd": 0.5365056275963389,
+        "min": 53.26186787836896,
+        "max": 54.19147363513191
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 61.57031420372368,
+        "sd": 1.378105027325906,
+        "min": 60.087395870399206,
+        "max": 62.81166173678241
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 67.89724608634262,
+        "sd": 0.32648324030335013,
+        "min": 67.54874557858781,
+        "max": 68.1960027788887
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 32.707707411014546,
+        "sd": 15.756533758674795,
+        "min": 22.94981827540519,
+        "max": 50.885375819892325
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 64.1283034369149,
+        "sd": 17.65081587286447,
+        "min": 53.86528879570653,
+        "max": 84.50953858569757
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 74.77487475797992,
+        "sd": 16.875322319106758,
+        "min": 55.98212906839491,
+        "max": 88.63230526421111
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 22.120074793307634,
+        "sd": 0.014956694966353672,
+        "min": 22.102983596978657,
+        "max": 22.130770038036054
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 51.26629211639723,
+        "sd": 0.03305081169569342,
+        "min": 51.23249771310024,
+        "max": 51.29854542051655
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 52.16549613015601,
+        "sd": 0.1834454521908955,
+        "min": 51.95524799699523,
+        "max": 52.292959082257575
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0,
+        "sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.004841172865810006,
+        "sd": 1.0548808730061565e-05,
+        "min": 0.004831289553233347,
+        "max": 0.004852280352537738
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -9.480719942607045,
+        "sd": 0.010189589152847145,
+        "min": -9.492420077741794,
+        "max": -9.47379383810942
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 9.522013552160297,
+        "sd": 0.008090994201659775,
+        "min": 9.513610272697418,
+        "max": 9.529751129938827
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 2.5461662799238085,
+        "sd": 0.0013894048993053775,
+        "min": 2.5446649895000037,
+        "max": 2.5474068652052684
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -2.516115159544604,
+        "sd": 0.008902180243132001,
+        "min": -2.521539957819938,
+        "max": -2.5058411808209535
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.17493010114085447,
+        "sd": 0.07005704044286884,
+        "min": 0.12037914620980249,
+        "max": 0.2539369414600354
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.1687058792190036,
+        "sd": 0.021977539662546293,
+        "min": 0.14537705610722473,
+        "max": 0.18902111494275672
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 4.886666666666628,
+        "sd": 0.011547005383831242,
+        "min": 4.879999999999882,
+        "max": 4.900000000000006
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e01_ramp12_mu0.6_rule": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "rule",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.06057281370924992,
+        "sd": 4.2177534008690524e-05,
+        "min": 0.06052488948943532,
+        "max": 0.06060428556225703
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 8.076375161233324,
+        "sd": 0.00562367120115939,
+        "min": 8.069985265258042,
+        "max": 8.080571408300939
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.08915677762963341,
+        "sd": 0.0002090044983792597,
+        "min": 0.08891705030290543,
+        "max": 0.08930074496403856
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.09045929172518563,
+        "sd": 0.0003090677686468086,
+        "min": 0.09016541597339466,
+        "max": 0.090781588283496
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.11213307139091816,
+        "sd": 0.0001160495818723573,
+        "min": 0.11203671142431137,
+        "max": 0.11226189610795788
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.00048023958400469105,
+        "sd": 0.00013929348683393555,
+        "min": 0.0003970999434682733,
+        "max": 0.0006410508635182572
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.357208544322217,
+        "sd": 0.02125440339469979,
+        "min": 4.342995169082125,
+        "max": 4.381642512077295
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.4633703897716472,
+        "sd": 0.028647348153048695,
+        "min": 3.4371980676328504,
+        "max": 3.4939759036144578
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0014435880121944514,
+        "sd": 1.6334165155423954e-05,
+        "min": 0.001426775113110717,
+        "max": 0.0014593971483854201
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0018934819446117036,
+        "sd": 0.00014232922054790816,
+        "min": 0.0017349376798705019,
+        "max": 0.0020102426633790854
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.6927519315870195,
+        "sd": 0.017423741090413464,
+        "min": 0.679882742848885,
+        "max": 0.7125796114669938
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.1555996290782368,
+        "sd": 0.0730976399808358,
+        "min": 0.10478827844613607,
+        "max": 0.239374131313921
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 8.276899864486026,
+        "sd": 0.023218655053536676,
+        "min": 8.251083787316889,
+        "max": 8.296073169401165
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0006147225337757335,
+        "sd": 0.0006167654856193295,
+        "min": -6.705624174593427e-05,
+        "max": 0.0011338896267814435
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 52.503766405433446,
+        "sd": 0.772728628471749,
+        "min": 51.65033725220703,
+        "max": 53.155988284760475
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 65.45074399675799,
+        "sd": 0.15349619863755926,
+        "min": 65.2810879176448,
+        "max": 65.57999831357404
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.18719492149881,
+        "sd": 0.5947785618584839,
+        "min": 70.5191186382741,
+        "max": 71.65913555580414
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 71.8615618792109,
+        "sd": 26.789835339083268,
+        "min": 41.854315113147,
+        "max": 93.37434293705803
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 100.06270929470612,
+        "sd": 0.0682939682383096,
+        "min": 100.00029313321754,
+        "max": 100.13565744237069
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 89.97189349057045,
+        "sd": 10.758410301728599,
+        "min": 78.26118134634795,
+        "max": 99.41720889764773
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 21.368507066698427,
+        "sd": 0.19295196937955966,
+        "min": 21.221289851211896,
+        "max": 21.58694585460365
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 50.080538661888106,
+        "sd": 1.3734241774825156,
+        "min": 48.950845738831234,
+        "max": 51.609303893847915
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 50.46521000367043,
+        "sd": 0.4142983828939141,
+        "min": 50.12923651083823,
+        "max": 50.92812811354948
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0006706374612782854,
+        "sd": 0.0004651355753990784,
+        "min": 0.00040160642570281126,
+        "max": 0.0012077294685990338
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.00013386880856760375,
+        "sd": 0.00023186757798780155,
+        "min": 0.0,
+        "max": 0.00040160642570281126
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.002540598610596832,
+        "sd": 6.393617274227726e-05,
+        "min": 0.002471687543634823,
+        "max": 0.0025979949989561636
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -8.276777958956483,
+        "sd": 0.023235604236908253,
+        "min": -8.295981141308385,
+        "max": -8.250949179332624
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 8.401492246470083,
+        "sd": 0.014182950105398561,
+        "min": 8.391350016255107,
+        "max": 8.417699224740884
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.8156319953314726,
+        "sd": 0.002162139701781907,
+        "min": 3.8134422965689847,
+        "max": 3.8177654796761136
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.7233766649640336,
+        "sd": 0.02513490911295967,
+        "min": -3.751074979089741,
+        "max": -3.702019765093786
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.20698672099712986,
+        "sd": 0.04848683291915569,
+        "min": 0.15475012584853526,
+        "max": 0.2505542753461866
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.2710029342217533,
+        "sd": 0.026798338117371593,
+        "min": 0.24458341363584715,
+        "max": 0.2981646701762796
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 8.266666666666652,
+        "sd": 0.011547005383782014,
+        "min": 8.259999999999991,
+        "max": 8.279999999999973
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e01_ramp12_mu0.6_fixed_tripod": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.1,
+      "speed_label": "fixed_tripod",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.10266029319278085,
+        "sd": 4.607291474821749e-05,
+        "min": 0.10262867994013629,
+        "max": 0.10271315606238708
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0266029319278083,
+        "sd": 0.0004607291474821113,
+        "min": 1.026286799401363,
+        "max": 1.0271315606238707
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.07389987130013005,
+        "sd": 0.0003970815239870822,
+        "min": 0.07344150780396899,
+        "max": 0.07413909873047488
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.07585253637782872,
+        "sd": 0.00030797389652927726,
+        "min": 0.07552485135974776,
+        "max": 0.0761360234339133
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.10885318435596437,
+        "sd": 0.0004934402271077102,
+        "min": 0.10829720024947995,
+        "max": 0.10923908615265286
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.072316189198339,
+        "sd": 7.655474196155555e-05,
+        "min": 0.07226625099858423,
+        "max": 0.07240432680833606
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.6108843537414965,
+        "sd": 0.020134215764556096,
+        "min": 3.5877551020408163,
+        "max": 3.6244897959183673
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.157823129251701,
+        "sd": 0.01699319183237662,
+        "min": 3.1387755102040815,
+        "max": 3.1714285714285713
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0032230159789687404,
+        "sd": 0.0001898866821543867,
+        "min": 0.0030038236922708397,
+        "max": 0.0033374088033275213
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.002219742218386068,
+        "sd": 0.0004221553943112393,
+        "min": 0.001874269673678871,
+        "max": 0.002690306826507485
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8067895305234337,
+        "sd": 0.0016429826841106471,
+        "min": 0.805029551846287,
+        "max": 0.8082829107588088
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.24657321069811466,
+        "sd": 0.08884630606047195,
+        "min": 0.1446379046670447,
+        "max": 0.30756888140685
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 8.263517726185036,
+        "sd": 0.04482742754183154,
+        "min": 8.219889019030603,
+        "max": 8.309454687292176
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.00144525741840524,
+        "sd": 0.001117756877887422,
+        "min": 0.0002396447075833693,
+        "max": 0.002447130098746246
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 53.98455603453207,
+        "sd": 0.48282295612874554,
+        "min": 53.46811740446759,
+        "max": 54.42467192181828
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 61.527192199166485,
+        "sd": 0.8937450606495188,
+        "min": 60.885238236360195,
+        "max": 62.54795598071907
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 70.0696837229553,
+        "sd": 0.85302279478466,
+        "min": 69.29918890419268,
+        "max": 70.98634546138429
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 56.12224444658877,
+        "sd": 4.676457899959839,
+        "min": 53.20916622928207,
+        "max": 61.51638942238864
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 94.66784835461247,
+        "sd": 9.16858792770039,
+        "min": 84.08090800665661,
+        "max": 99.98423445300112
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 91.79419690786365,
+        "sd": 9.257056394347227,
+        "min": 81.39852707016277,
+        "max": 99.14624387692223
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 23.48122683670002,
+        "sd": 0.07030692723364665,
+        "min": 23.420311699412085,
+        "max": 23.55816099680605
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 52.568117331409645,
+        "sd": 0.5169095000644786,
+        "min": 52.189886173921465,
+        "max": 53.157109547237944
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 52.165349843801266,
+        "sd": 0.4113145855408177,
+        "min": 51.781498762390584,
+        "max": 52.59950141273954
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0004535147392290249,
+        "sd": 0.00039275528516301067,
+        "min": 0.0,
+        "max": 0.0006802721088435374
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.00022675736961451246,
+        "sd": 0.00039275528516301067,
+        "min": 0.0,
+        "max": 0.0006802721088435374
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0048275804546622685,
+        "sd": 4.941778795160668e-05,
+        "min": 0.0047709091474813885,
+        "max": 0.004861694513987661
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -8.263471737542119,
+        "sd": 0.04480053381836767,
+        "min": -8.309378917332822,
+        "max": -8.21986661106571
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 8.322625395942058,
+        "sd": 0.058241150140803874,
+        "min": 8.260578116142252,
+        "max": 8.376113070915988
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.7859671887599204,
+        "sd": 0.031119224093626472,
+        "min": 3.7528767238531606,
+        "max": 3.8146438661964925
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.7303297069322805,
+        "sd": 0.04814629819615461,
+        "min": -3.777903873741882,
+        "max": -3.6816309792768047
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.1803311589184974,
+        "sd": 0.022868552196841405,
+        "min": 0.15844543090644722,
+        "max": 0.20406979807167874
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.15586801589071872,
+        "sd": 0.027512440509217976,
+        "min": 0.1377088274393562,
+        "max": 0.1875223147404739
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 4.879999999999957,
+        "sd": 6.563812789731709e-14,
+        "min": 4.879999999999882,
+        "max": 4.8799999999999955
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e01_ramp12_mu0.6_fixed_ripple": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0577,
+      "speed_label": "fixed_ripple",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.06061338405543251,
+        "sd": 2.173372541868761e-05,
+        "min": 0.060588289392217,
+        "max": 0.06062615099840144
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.050491924704203,
+        "sd": 0.0003766676848993254,
+        "min": 1.0500570085306238,
+        "max": 1.0507131888804409
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.08910184287008482,
+        "sd": 0.00015269002882788724,
+        "min": 0.08893052644387632,
+        "max": 0.08922358787421876
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.09090752199369546,
+        "sd": 0.0006953691424530516,
+        "min": 0.09013041123934347,
+        "max": 0.09147104136967904
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.11201582747371396,
+        "sd": 0.0010443078922853322,
+        "min": 0.1108105004927954,
+        "max": 0.11264962174784045
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.0005035833966573617,
+        "sd": 0.0004254146435503119,
+        "min": 0.0002543364197622669,
+        "max": 0.000994791905705221
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.351851851851852,
+        "sd": 0.010056357485343682,
+        "min": 4.340579710144928,
+        "max": 4.359903381642512
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.4323671497584543,
+        "sd": 0.012781407299828997,
+        "min": 3.422705314009662,
+        "max": 3.4468599033816427
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0014298289415852013,
+        "sd": 8.844383098272446e-05,
+        "min": 0.0013363359275511688,
+        "max": 0.0015121648217917651
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.001972009154661883,
+        "sd": 0.00012421295377233632,
+        "min": 0.001843361189953599,
+        "max": 0.002091252475751671
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.6964528999251413,
+        "sd": 0.004724993068495481,
+        "min": 0.6909980151037467,
+        "max": 0.6992737938543944
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.13658476974013756,
+        "sd": 0.08273851906871557,
+        "min": 0.06931071447748667,
+        "max": 0.22896967949560904
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 8.266002853038998,
+        "sd": 0.016281122073081022,
+        "min": 8.247416577198882,
+        "max": 8.277742968432367
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0008322802942848767,
+        "sd": 0.0005798967936616136,
+        "min": 0.00022655586159216895,
+        "max": 0.00138233418732837
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 52.986233299223166,
+        "sd": 0.3481832876485966,
+        "min": 52.584232521243266,
+        "max": 53.192537712670905
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 65.32644361114352,
+        "sd": 0.43020409548843014,
+        "min": 64.96947472867123,
+        "max": 65.80410271120772
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.30471353157776,
+        "sd": 0.6682432758836474,
+        "min": 70.63901204852053,
+        "max": 71.9754699217056
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 59.71051965736505,
+        "sd": 14.32597388003316,
+        "min": 50.0930932235269,
+        "max": 76.17523386963737
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 92.15294071018245,
+        "sd": 6.844919275492865,
+        "min": 87.96676512810951,
+        "max": 100.05204868591136
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 86.57734625250788,
+        "sd": 11.472570492992132,
+        "min": 77.1911691511719,
+        "max": 99.3663988151661
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 21.318606614206526,
+        "sd": 0.20796596232648082,
+        "min": 21.124121325082655,
+        "max": 21.537838789967587
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 49.429480352487474,
+        "sd": 0.7570260290854925,
+        "min": 48.928571280239645,
+        "max": 50.300342806611965
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 49.86059646564207,
+        "sd": 1.247346018055042,
+        "min": 49.00096532209136,
+        "max": 51.29123560405444
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.00013419216317767042,
+        "sd": 0.0002324276446012986,
+        "min": 0.0,
+        "max": 0.00040257648953301127
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0005367686527106817,
+        "sd": 0.0009297105784051944,
+        "min": 0.0,
+        "max": 0.001610305958132045
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0024518126002012904,
+        "sd": 4.2653233644531294e-05,
+        "min": 0.002402740147054806,
+        "max": 0.002479984634384205
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -8.26587514393511,
+        "sd": 0.016298054767448486,
+        "min": -8.277589857963523,
+        "max": -8.247262368635832
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 8.387401731229124,
+        "sd": 0.017198558404652745,
+        "min": 8.368147967578807,
+        "max": 8.401242856779024
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.809167959589932,
+        "sd": 0.005375574895136861,
+        "min": 3.803445777779858,
+        "max": 3.8141121448165416
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.7349689847572773,
+        "sd": 0.017407740074759193,
+        "min": -3.755035453415667,
+        "max": -3.7239198561438283
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.20956201643039832,
+        "sd": 0.06839381604466381,
+        "min": 0.1606157531960354,
+        "max": 0.2877092717916676
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.3027037130117567,
+        "sd": 0.04674827671720545,
+        "min": 0.2507958349117457,
+        "max": 0.3414865459889178
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 8.259999999999991,
+        "sd": 0.0,
+        "min": 8.259999999999991,
+        "max": 8.259999999999991
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e01_ramp12_mu0.6_fixed_wave": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.025,
+      "speed_label": "fixed_wave",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.02622278157023551,
+        "sd": 2.1182050990400495e-05,
+        "min": 0.026205340423808895,
+        "max": 0.026246352533768735
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0489112628094202,
+        "sd": 0.0008472820396160736,
+        "min": 1.0482136169523557,
+        "max": 1.0498541013507494
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.0971998553660741,
+        "sd": 0.00013913811227389168,
+        "min": 0.0971090597179801,
+        "max": 0.09736004224448838
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.09868478139618668,
+        "sd": 6.713324038429614e-05,
+        "min": 0.09860856731604567,
+        "max": 0.09873515352719407
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.14348456869950046,
+        "sd": 0.0003000106110318205,
+        "min": 0.14313836064333713,
+        "max": 0.1436682251262378
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.001063547943625502,
+        "sd": 0.002199135366771712,
+        "min": -0.003602395519819722,
+        "max": 0.0002493050975817328
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 5.298080862481207,
+        "sd": 0.0008883322221515447,
+        "min": 5.297071129707113,
+        "max": 5.29874213836478
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 4.026527418011825,
+        "sd": 0.04141506108994117,
+        "min": 4.002092050209205,
+        "max": 4.0743455497382195
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0007224009847124367,
+        "sd": 1.147486438265367e-05,
+        "min": 0.000712435005328392,
+        "max": 0.0007349458494224616
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0008460419852582372,
+        "sd": 2.6293933501252657e-05,
+        "min": 0.000822917974362022,
+        "max": 0.0008746430936469954
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.6276637553118021,
+        "sd": 0.004389750405748977,
+        "min": 0.6230589080084493,
+        "max": 0.6318009663106599
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.4078879304436554,
+        "sd": 0.0772460178099291,
+        "min": 0.34398184436692186,
+        "max": 0.49372934318511047
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 8.317010209780891,
+        "sd": 0.03528602245397944,
+        "min": 8.280488193627606,
+        "max": 8.35091443148828
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.00277514113904795,
+        "sd": 0.0007880185037355452,
+        "min": 0.0018809253371104145,
+        "max": 0.003368045942945125
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 50.59089235227828,
+        "sd": 1.0805266539522402,
+        "min": 49.540382800875676,
+        "max": 51.699122351904364
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 37.38982625414437,
+        "sd": 0.7906398154448968,
+        "min": 36.65648336847322,
+        "max": 38.22741964039878
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 57.740023757534196,
+        "sd": 0.5678491092314416,
+        "min": 57.09465844535877,
+        "max": 58.16310721658423
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 43.14288659209328,
+        "sd": 5.733386137108593,
+        "min": 36.631744821975055,
+        "max": 47.43551641195565
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 91.34848647306022,
+        "sd": 7.471408164572609,
+        "min": 86.7668132685212,
+        "max": 99.97005312381143
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 88.69680267010226,
+        "sd": 9.815373632081862,
+        "min": 81.37249071040758,
+        "max": 99.84944596888774
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 13.977909473980423,
+        "sd": 0.5589087409085486,
+        "min": 13.332885468462948,
+        "max": 14.3187791697757
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 76.00335133065927,
+        "sd": 1.6364859252775332,
+        "min": 74.70414143578235,
+        "max": 77.84128553399523
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 61.58602570961915,
+        "sd": 1.9104021496371575,
+        "min": 59.69881369285041,
+        "max": 63.5188028236071
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 5.817335660267598e-05,
+        "sd": 0.0001007592092826572,
+        "min": 0.0,
+        "max": 0.00017452006980802793
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 5.817335660267598e-05,
+        "sd": 0.0001007592092826572,
+        "min": 0.0,
+        "max": 0.00017452006980802793
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.002271885560298277,
+        "sd": 0.00014173652355025352,
+        "min": 0.00210871261677092,
+        "max": 0.002364434923267064
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -8.316896818931854,
+        "sd": 0.035290149014138024,
+        "min": -8.35077580732724,
+        "max": -8.280347245019406
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 8.423615823262358,
+        "sd": 0.04779239570946876,
+        "min": 8.38609794844518,
+        "max": 8.477423582185406
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.805470993582913,
+        "sd": 0.030741525385176462,
+        "min": 3.7699813212505027,
+        "max": 3.8238512440321473
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.66791105942584,
+        "sd": 0.041013911590631016,
+        "min": -3.707626655741546,
+        "max": -3.6257117192234007
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.09026052154395743,
+        "sd": 0.0005149979923787717,
+        "min": 0.08972530596288791,
+        "max": 0.09075258677698292
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.22726945769500184,
+        "sd": 0.06203913416503399,
+        "min": 0.15602773435109138,
+        "max": 0.2693954565053561
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 19.08000000000003,
+        "sd": 0.020000000000024443,
+        "min": 19.059999999999945,
+        "max": 19.099999999999994
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e02_ramp22_mu0.9_ai": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "ai",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.05924529626109762,
+        "sd": 0.0012355190305274905,
+        "min": 0.05808589950172849,
+        "max": 0.06054496452943647
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 7.899372834813017,
+        "sd": 0.1647358707369989,
+        "min": 7.744786600230466,
+        "max": 8.072661937258196
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.06850520909066614,
+        "sd": 0.0014819074693310686,
+        "min": 0.067596630007232,
+        "max": 0.07021525051254054
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.07072956893534287,
+        "sd": 0.0009589368513583061,
+        "min": 0.06980968423321939,
+        "max": 0.07172328931704317
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.10388271383611443,
+        "sd": 0.0007150801141456484,
+        "min": 0.10343872866684853,
+        "max": 0.10470761391510329
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.011279098197069575,
+        "sd": 0.0006386509331955825,
+        "min": 0.010695572224193699,
+        "max": 0.011961371226535903
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.359019738907626,
+        "sd": 0.007203586229417586,
+        "min": 4.351415094339623,
+        "max": 4.3657407407407405
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.3859936296701405,
+        "sd": 0.018995762152192893,
+        "min": 3.3679245283018866,
+        "max": 3.4057971014492754
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0015476620372175127,
+        "sd": 1.746589705303101e-05,
+        "min": 0.0015300943559532528,
+        "max": 0.0015650243387322898
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.001962212292420856,
+        "sd": 8.835793989033827e-05,
+        "min": 0.0019002412568381293,
+        "max": 0.0020633891102662
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.9325049103037015,
+        "sd": 0.031050474643752053,
+        "min": 0.8980618499566552,
+        "max": 0.9583513272039929
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.45224407338766753,
+        "sd": 0.17065719387604772,
+        "min": 0.28155892302301233,
+        "max": 0.6228732970291369
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 17.06681242548417,
+        "sd": 0.10170229875475743,
+        "min": 16.951339660541688,
+        "max": 17.143066042884143
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 7.71824777148934e-05,
+        "sd": 0.0002795969609871644,
+        "min": -0.00011424767792527803,
+        "max": 0.0003980426914516645
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 52.16467767534852,
+        "sd": 0.22559813657691852,
+        "min": 52.02648489140899,
+        "max": 52.425011054005644
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 65.56023405972059,
+        "sd": 2.0902358704437956,
+        "min": 63.519143521719165,
+        "max": 67.69637246954403
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 80.12609600212345,
+        "sd": 4.242693133192541,
+        "min": 76.73328832649663,
+        "max": 84.88306957114622
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 53.71000743900867,
+        "sd": 2.2524116851738714,
+        "min": 51.254640422775935,
+        "max": 55.68048163850793
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 96.53815986726192,
+        "sd": 4.3099257686922705,
+        "min": 91.71251231335914,
+        "max": 100.00469346943645
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 99.56654547827236,
+        "sd": 0.09519515345338585,
+        "min": 99.45665120844221,
+        "max": 99.62362670196009
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 25.139083827670614,
+        "sd": 0.9241169821089817,
+        "min": 24.07210383625241,
+        "max": 25.685122530768293
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 73.81373868459549,
+        "sd": 11.922726567554127,
+        "min": 60.396941899413584,
+        "max": 83.19488506820811
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 73.35817432328439,
+        "sd": 1.2597225728903854,
+        "min": 71.91347576976437,
+        "max": 74.22727348162005
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0010288065843621398,
+        "sd": 0.0017819452752766227,
+        "min": 0.0,
+        "max": 0.0030864197530864196
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.002222399457154721,
+        "sd": 0.0009717637028144777,
+        "min": 0.0012077294685990338,
+        "max": 0.0031446540880503146
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0030740348787412996,
+        "sd": 0.0003547337009627588,
+        "min": 0.0028431492972930306,
+        "max": 0.003482487711628168
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -17.066167178348397,
+        "sd": 0.10197977797271246,
+        "min": -17.142992666260408,
+        "max": -16.95046757638487
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 17.222926020302513,
+        "sd": 0.09066117259300058,
+        "min": 17.118462480723416,
+        "max": 17.28107174730299
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 5.726179196027254,
+        "sd": 0.64700446005228,
+        "min": 4.982348280661151,
+        "max": 6.15852186890976
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -4.923839985242616,
+        "sd": 0.10753848401452346,
+        "min": -5.046754541128717,
+        "max": -4.847100871427072
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.3109135289243237,
+        "sd": 0.1422894848597431,
+        "min": 0.19335126329120333,
+        "max": 0.4690960338443755
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.4769011270206384,
+        "sd": 0.1375538879105534,
+        "min": 0.32407629718118,
+        "max": 0.590790209584577
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 8.446666666666639,
+        "sd": 0.1803699901128694,
+        "min": 8.259999999999991,
+        "max": 8.61999999999989
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e02_ramp22_mu0.9_rule": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "rule",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.02613931472491689,
+        "sd": 1.852653176726855e-05,
+        "min": 0.02611836764487285,
+        "max": 0.026153549548967675
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 3.4852419633222524,
+        "sd": 0.0024702042356358565,
+        "min": 3.48244901931638,
+        "max": 3.487139939862357
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.07591523091865454,
+        "sd": 0.0003837686925002403,
+        "min": 0.0754926984060157,
+        "max": 0.0762421609816106
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.07770229122828665,
+        "sd": 4.700232360984425e-05,
+        "min": 0.07765705672585488,
+        "max": 0.0777508815091109
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.12730921264447354,
+        "sd": 0.0005282343958289892,
+        "min": 0.12677904458479644,
+        "max": 0.1278354919045719
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.009001899567794555,
+        "sd": 0.0017327714516761762,
+        "min": 0.007608354553816035,
+        "max": 0.010942063052817542
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 5.17780073199089,
+        "sd": 0.019589820818116676,
+        "min": 5.16614420062696,
+        "max": 5.200417536534447
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 4.1235369323114,
+        "sd": 0.022573928448942817,
+        "min": 4.101147028154328,
+        "max": 4.146290491118077
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0007044770992146095,
+        "sd": 4.0887729246284246e-05,
+        "min": 0.000657791274347212,
+        "max": 0.0007339135918976738
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0007957158937108326,
+        "sd": 5.0883061114113086e-05,
+        "min": 0.0007379843441097573,
+        "max": 0.0008340361406720204
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.9713794022556138,
+        "sd": 0.005128021470516126,
+        "min": 0.9658221898285358,
+        "max": 0.9759285018276046
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.8389743916638884,
+        "sd": 0.33223731826426656,
+        "min": 0.48028343707703136,
+        "max": 1.1361639819651734
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 18.29584385509394,
+        "sd": 0.03167312445720838,
+        "min": 18.273954655211387,
+        "max": 18.33216233942957
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 9.605181857366811e-05,
+        "sd": 0.0005476676193010373,
+        "min": -0.0004489876998114428,
+        "max": 0.0006463102387044527
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 50.13578241488553,
+        "sd": 0.1952411621565412,
+        "min": 49.91068969539744,
+        "max": 50.259240333882325
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 70.85880876337207,
+        "sd": 1.49819855953021,
+        "min": 69.35676055063813,
+        "max": 72.3531277632675
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.96146696504299,
+        "sd": 0.5935280540386174,
+        "min": 71.2761207908147,
+        "max": 72.30514853312215
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 45.83943593602239,
+        "sd": 10.119693113922358,
+        "min": 39.2647765952035,
+        "max": 57.49268334653093
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 100.02720112274113,
+        "sd": 0.005731792359811648,
+        "min": 100.02066274495485,
+        "max": 100.03135949980268
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 99.93660116013655,
+        "sd": 0.09972288913474123,
+        "min": 99.82148829743609,
+        "max": 99.99669259603479
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 24.624671513094412,
+        "sd": 0.35980399905632426,
+        "min": 24.299368321483023,
+        "max": 25.011136184663133
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 76.1808379182114,
+        "sd": 2.8569758991137455,
+        "min": 72.90872682739091,
+        "max": 78.1805939518176
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 81.4803815606117,
+        "sd": 1.9067038363454396,
+        "min": 79.27918269632376,
+        "max": 82.62050553484696
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.006320680044069709,
+        "sd": 0.00140435449856351,
+        "min": 0.005050505050505051,
+        "max": 0.007828810020876827
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0008119378234828716,
+        "sd": 0.000266127680638718,
+        "min": 0.0005219206680584551,
+        "max": 0.0010449320794148381
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.002293141740456549,
+        "sd": 9.110986900810241e-05,
+        "min": 0.002225890506505411,
+        "max": 0.002396831341615938
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -18.295808061573457,
+        "sd": 0.03169134017121113,
+        "min": -18.332147917195975,
+        "max": -18.27390956676558
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 18.38478207520768,
+        "sd": 0.03980324784647582,
+        "min": 18.349069844505173,
+        "max": 18.427693648503585
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.78908961137285,
+        "sd": 0.046907710753708386,
+        "min": 3.734943416697802,
+        "max": 3.8173774225912562
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.6800959340906005,
+        "sd": 0.04665106528756798,
+        "min": -3.7191367959198454,
+        "max": -3.6284323822449407
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.09219466063970279,
+        "sd": 0.023992570916870855,
+        "min": 0.06902712238801272,
+        "max": 0.11693488588862425
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.29999406353795527,
+        "sd": 0.08217185377212108,
+        "min": 0.20515753115322058,
+        "max": 0.3500080273776274
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 19.140000000000025,
+        "sd": 0.019999999999924967,
+        "min": 19.12000000000012,
+        "max": 19.159999999999968
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e02_ramp22_mu0.9_fixed_tripod": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.1,
+      "speed_label": "fixed_tripod",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.10134901801875422,
+        "sd": 0.00021670032516049264,
+        "min": 0.10109940702507414,
+        "max": 0.10148898249973569
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.013490180187542,
+        "sd": 0.0021670032516048787,
+        "min": 1.0109940702507414,
+        "max": 1.0148898249973568
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.05500635643271273,
+        "sd": 0.00023694294361179742,
+        "min": 0.05475756823198012,
+        "max": 0.05522934202312557
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.05687690290738981,
+        "sd": 0.0002303561845399836,
+        "min": 0.056636409979688926,
+        "max": 0.05709556855407679
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.08763369350494436,
+        "sd": 0.0008738991391671427,
+        "min": 0.08684903506554228,
+        "max": 0.08857550707887525
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.05311281196472809,
+        "sd": 0.0003876437408449524,
+        "min": 0.05279690497876362,
+        "max": 0.05354539202594509
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.5838461372371206,
+        "sd": 0.033143404675313924,
+        "min": 3.5524193548387095,
+        "max": 3.6184738955823295
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.1422625987822257,
+        "sd": 0.01383200491296283,
+        "min": 3.129032258064516,
+        "max": 3.1566265060240966
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0030215474863919175,
+        "sd": 0.0001825073910741905,
+        "min": 0.002816252093967623,
+        "max": 0.003165417739338501
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0016548608841899558,
+        "sd": 0.0003850580776967966,
+        "min": 0.0012990022795604389,
+        "max": 0.0020636434154899337
+      },
+      "cot": {
+        "n": 3,
+        "mean": 1.053412979195297,
+        "sd": 0.0026179613755920946,
+        "min": 1.0503926469970464,
+        "max": 1.055032309497572
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.5827871183997901,
+        "sd": 0.25857611649694545,
+        "min": 0.28663393367094087,
+        "max": 0.7637510396898352
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 18.239744901912943,
+        "sd": 0.028374617440556638,
+        "min": 18.20731496444517,
+        "max": 18.260002553144282
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.002356459442735707,
+        "sd": 0.0016297252039236658,
+        "min": 0.0006110757659825248,
+        "max": 0.0038384386566558022
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 53.74387116846591,
+        "sd": 0.7097826168796735,
+        "min": 53.33357872878813,
+        "max": 54.563457335477835
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 60.94425125837851,
+        "sd": 0.2537825612173389,
+        "min": 60.74671084234546,
+        "max": 61.23047526444445
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 69.76618348482327,
+        "sd": 0.5944189785328481,
+        "min": 69.25605281634857,
+        "max": 70.41894084544687
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 72.4725311448412,
+        "sd": 16.85045736891798,
+        "min": 58.84692384941656,
+        "max": 91.31425963706374
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 97.08385042870866,
+        "sd": 4.832216667664811,
+        "min": 91.51532124289172,
+        "max": 100.17459496106889
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 99.43569635564866,
+        "sd": 0.3947604121004926,
+        "min": 99.15772166914564,
+        "max": 99.88754682905362
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 26.678531880713,
+        "sd": 0.07160681711374953,
+        "min": 26.599448774251016,
+        "max": 26.73897637539738
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 63.305419312040954,
+        "sd": 0.16074018074906757,
+        "min": 63.1227182112024,
+        "max": 63.42510070292654
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 77.15288478140378,
+        "sd": 0.3051878482490241,
+        "min": 76.86721960375269,
+        "max": 77.47442432987849
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0006720430107526881,
+        "sd": 0.0006720430107526882,
+        "min": 0.0,
+        "max": 0.0013440860215053765
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0033593153977918844,
+        "sd": 0.002329583528842495,
+        "min": 0.0006693440428380187,
+        "max": 0.004704301075268817
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.005124947114955537,
+        "sd": 0.0006286237933453488,
+        "min": 0.004409376532644045,
+        "max": 0.005588264059456099
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -18.239737420522534,
+        "sd": 0.028374594162122953,
+        "min": -18.25999473679728,
+        "max": -18.20730745195564
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 18.274237497127512,
+        "sd": 0.02521036894290049,
+        "min": 18.245842920685195,
+        "max": 18.29399119819629
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.79236923392371,
+        "sd": 0.021029599104825044,
+        "min": 3.7798182971143297,
+        "max": 3.816647466766532
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.7463166161267747,
+        "sd": 0.03672474296345845,
+        "min": -3.7882043828347776,
+        "max": -3.719648399109015
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.36125998992261565,
+        "sd": 0.04465193289258033,
+        "min": 0.33442807016356474,
+        "max": 0.41280508790643594
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.1651768251573862,
+        "sd": 0.021141962015267787,
+        "min": 0.1427252240272757,
+        "max": 0.18470484005813778
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 4.946666666666715,
+        "sd": 0.011547005383782014,
+        "min": 4.940000000000055,
+        "max": 4.960000000000036
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e02_ramp22_mu0.9_fixed_ripple": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0577,
+      "speed_label": "fixed_ripple",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.06060633933272247,
+        "sd": 3.9893847153688486e-05,
+        "min": 0.06056028241273122,
+        "max": 0.060630135341681705
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0503698324561952,
+        "sd": 0.0006914011638420087,
+        "min": 1.0495716189381494,
+        "max": 1.0507822416235997
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.0691071842069992,
+        "sd": 0.00021615338985347756,
+        "min": 0.06893099347773246,
+        "max": 0.06934838054529208
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.07079385522124611,
+        "sd": 0.0002847507481548337,
+        "min": 0.0705839326816361,
+        "max": 0.07111797940784477
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.10409757170432792,
+        "sd": 0.00034045855229103433,
+        "min": 0.10371150131802552,
+        "max": 0.10435482736495912
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.01167888239741917,
+        "sd": 0.0011388895311999227,
+        "min": 0.01066194370678796,
+        "max": 0.012909464018561561
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.369565217391305,
+        "sd": 0.0024154589371980784,
+        "min": 4.367149758454106,
+        "max": 4.371980676328502
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.3945249597423506,
+        "sd": 0.008482813005517542,
+        "min": 3.3864734299516908,
+        "max": 3.4033816425120773
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0014034819325706392,
+        "sd": 0.00014174019623250703,
+        "min": 0.0012399480662381572,
+        "max": 0.0014909750468195908
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0020600719575354365,
+        "sd": 8.194073983007526e-05,
+        "min": 0.0019706855314845497,
+        "max": 0.0021316321572227123
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.905832876034634,
+        "sd": 0.012861750657033188,
+        "min": 0.8909832967121614,
+        "max": 0.9134629104835964
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.4444539776175544,
+        "sd": 0.254567832682607,
+        "min": 0.18255998005277504,
+        "max": 0.6910012876727702
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 18.270307631091892,
+        "sd": 0.030306058162048885,
+        "min": 18.235333880435554,
+        "max": 18.288836012585534
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0006188017210484951,
+        "sd": 0.0005988371748446533,
+        "min": 8.534348687862063e-05,
+        "max": 0.0012665461872641403
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 51.93427110074369,
+        "sd": 0.4345381867028527,
+        "min": 51.64836563505925,
+        "max": 52.434319036888645
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 65.37540594907631,
+        "sd": 0.5972850901670188,
+        "min": 64.73380896245587,
+        "max": 65.91532646091845
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.91280540817161,
+        "sd": 2.323965581387595,
+        "min": 70.47506376341543,
+        "max": 74.59394283977346
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 47.91405676633824,
+        "sd": 2.651860278387244,
+        "min": 46.32008433173315,
+        "max": 50.975287194051276
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 100.03183828681104,
+        "sd": 0.12737934776785187,
+        "min": 99.89215043306966,
+        "max": 100.14156925262434
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 98.37686987227387,
+        "sd": 1.972681313856563,
+        "min": 96.10106368660809,
+        "max": 99.59844625835407
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 24.289762151566766,
+        "sd": 0.10986225967579374,
+        "min": 24.1982151832437,
+        "max": 24.41158877862334
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 64.65878344770971,
+        "sd": 5.065690869388525,
+        "min": 60.01995585641168,
+        "max": 70.06400069106328
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 72.28231624769397,
+        "sd": 1.0329690691243327,
+        "min": 71.2174162549027,
+        "max": 73.28007915147823
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.00040257648953301127,
+        "sd": 0.0,
+        "min": 0.00040257648953301127,
+        "max": 0.00040257648953301127
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.00026838432635534085,
+        "sd": 0.0002324276446012986,
+        "min": 0.0,
+        "max": 0.00040257648953301127
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0029666009968331345,
+        "sd": 2.3782745453302782e-05,
+        "min": 0.0029448938925891524,
+        "max": 0.0029920223284805804
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -18.270274177592544,
+        "sd": 0.03029740171769981,
+        "min": -18.288809026882216,
+        "max": -18.235310895845824
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 18.36947902992377,
+        "sd": 0.03544097318031629,
+        "min": 18.32931849541693,
+        "max": 18.39637187239231
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.8057181212551634,
+        "sd": 0.027613236929168557,
+        "min": 3.7752064401854417,
+        "max": 3.8289907468333615
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.7227298317195703,
+        "sd": 0.036614225692274856,
+        "min": -3.7648344868497583,
+        "max": -3.698360874039317
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.21527263635759686,
+        "sd": 0.09312906920904891,
+        "min": 0.12134485874429175,
+        "max": 0.3075818995282675
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.3913391394080364,
+        "sd": 0.09844388425297186,
+        "min": 0.28324397388985656,
+        "max": 0.4758461171136859
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 8.259999999999991,
+        "sd": 0.0,
+        "min": 8.259999999999991,
+        "max": 8.259999999999991
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e02_ramp22_mu0.9_fixed_wave": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.025,
+      "speed_label": "fixed_wave",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.026166168618917015,
+        "sd": 1.0065672009760107e-05,
+        "min": 0.02615549864402646,
+        "max": 0.026175495032158203
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0466467447566805,
+        "sd": 0.000402626880390408,
+        "min": 1.0462199457610584,
+        "max": 1.047019801286328
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.07702225538953993,
+        "sd": 8.905653444860631e-05,
+        "min": 0.07694247842470599,
+        "max": 0.07711833811756451
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.07815748169053967,
+        "sd": 0.00014561017274740707,
+        "min": 0.07803739196588796,
+        "max": 0.0783194390934694
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.13112064355986291,
+        "sd": 0.0013596204213206975,
+        "min": 0.12989649461863345,
+        "max": 0.13258398897285578
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.008571293159135839,
+        "sd": 0.0003050902784072594,
+        "min": 0.00826115702857138,
+        "max": 0.00887107391690735
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 5.280738418669453,
+        "sd": 0.028699194782465492,
+        "min": 5.248693834900731,
+        "max": 5.304075235109718
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 4.040055729710902,
+        "sd": 0.08801239868282124,
+        "min": 3.941483803552769,
+        "max": 4.110762800417973
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0007011598998616474,
+        "sd": 2.2010206209341423e-05,
+        "min": 0.0006873969104850122,
+        "max": 0.000726545023111458
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0007989668463936744,
+        "sd": 8.0291977438447e-05,
+        "min": 0.0007075705448123864,
+        "max": 0.0008581497546505382
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8669020143190184,
+        "sd": 0.011596709119574621,
+        "min": 0.8539498754590662,
+        "max": 0.8763217611461313
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.17535611718841537,
+        "sd": 0.12836970434993075,
+        "min": 0.08472153134995053,
+        "max": 0.3222500308542846
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 18.219684631339955,
+        "sd": 0.008030852792779021,
+        "min": 18.210498936868582,
+        "max": 18.22537832342767
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.001709210684090818,
+        "sd": 0.001140083060633495,
+        "min": 0.0009762026427457128,
+        "max": 0.003022717235718804
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 50.12826437414455,
+        "sd": 0.15901446353461823,
+        "min": 49.95167493382625,
+        "max": 50.2601220004195
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 37.72534009869412,
+        "sd": 0.697667055563632,
+        "min": 37.16322314551535,
+        "max": 38.50615623518537
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 57.264040858619886,
+        "sd": 0.3525616731393435,
+        "min": 56.973911959541155,
+        "max": 57.65642827475624
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 42.03034076288666,
+        "sd": 1.8573730495492906,
+        "min": 40.061651573013926,
+        "max": 43.75159227219601
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 99.99782955905432,
+        "sd": 0.002123455993064796,
+        "min": 99.99627769067627,
+        "max": 100.00024952601595
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 97.38581131307915,
+        "sd": 4.185727807848309,
+        "min": 92.55263277413158,
+        "max": 99.82702149616779
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 24.270185707060268,
+        "sd": 0.09857088901415409,
+        "min": 24.16904739167991,
+        "max": 24.365971023726615
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 73.34980434994972,
+        "sd": 6.021919249999971,
+        "min": 67.87643511902863,
+        "max": 79.8006757404695
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 79.018152063453,
+        "sd": 3.059297815863267,
+        "min": 76.14068630276141,
+        "max": 82.2315528629266
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.007895042377800999,
+        "sd": 0.0031218691883777437,
+        "min": 0.0059212817833507484,
+        "max": 0.011494252873563218
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.00034831069313827936,
+        "sd": 0.00034831069313827936,
+        "min": 0.0,
+        "max": 0.0006966213862765587
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0023619204357625415,
+        "sd": 0.00023952345124706852,
+        "min": 0.0021334478954509535,
+        "max": 0.002611144510700783
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -18.21967365823477,
+        "sd": 0.008026991917512005,
+        "min": -18.225369357541783,
+        "max": -18.210493205933307
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 18.296698430345973,
+        "sd": 0.03257778439623716,
+        "min": 18.26904242659731,
+        "max": 18.332609709347086
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.814241050258296,
+        "sd": 0.002129867859320383,
+        "min": 3.8122135222411107,
+        "max": 3.8164602953753315
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.778063640284468,
+        "sd": 0.009083901311304045,
+        "min": -3.7885374874634055,
+        "max": -3.772335639320538
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.09115297226604861,
+        "sd": 0.033001309147164155,
+        "min": 0.06751886320258331,
+        "max": 0.1288574382560339
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.1813260926249861,
+        "sd": 0.040427682492427966,
+        "min": 0.1432737193485333,
+        "max": 0.2237704384080021
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 19.119999999999948,
+        "sd": 5.684341886080802e-14,
+        "min": 19.11999999999989,
+        "max": 19.120000000000005
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e03_rough10-30_s31_ai": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "ai",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.06621332903966183,
+        "sd": 0.004008879298161353,
+        "min": 0.0628004063131485,
+        "max": 0.07062812606792815
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 8.828443871954912,
+        "sd": 0.5345172397548471,
+        "min": 8.3733875084198,
+        "max": 9.417083475723754
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": -0.030761304881813212,
+        "sd": 0.04510447812748616,
+        "min": -0.08284330335797581,
+        "max": -0.004606186409486345
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": -0.0011057691636127062,
+        "sd": 0.0008378466387485613,
+        "min": -0.001947259884168544,
+        "max": -0.0002716147861664691
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.08787316684320863,
+        "sd": 0.006776597684418614,
+        "min": 0.08030431602146768,
+        "max": 0.09337708319768456
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.1251433075381159,
+        "sd": 0.031063704216396152,
+        "min": -0.15544774467875028,
+        "max": -0.09337228826390456
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.315262915879113,
+        "sd": 0.05997470673519946,
+        "min": 3.264069264069264,
+        "max": 3.38125
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 2.9415743196553055,
+        "sd": 0.06417973906358544,
+        "min": 2.8744588744588744,
+        "max": 3.0023474178403755
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.002840326906113123,
+        "sd": 0.0005145257336778064,
+        "min": 0.002498411927053596,
+        "max": 0.003432066216706639
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.002259376663891376,
+        "sd": 0.00043475160567154144,
+        "min": 0.0019786821366924627,
+        "max": 0.0027601637913161558
+      },
+      "cot": {
+        "n": 3,
+        "mean": 1.663683347027071,
+        "sd": 0.0838577230546466,
+        "min": 1.5669594821425468,
+        "max": 1.7159807829009186
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.9517030087692048,
+        "sd": 0.040138362332771814,
+        "min": 0.9109148911322504,
+        "max": 0.9911584218281958
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.98589368415533,
+        "sd": 0.0740051186405577,
+        "min": 0.917112447916957,
+        "max": 1.0642002873043876
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": -0.026768503369341525,
+        "sd": 0.016558984086794973,
+        "min": -0.04171914554142396,
+        "max": -0.008970455997648254
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 43.15839044173089,
+        "sd": 3.246638024432922,
+        "min": 40.53278518642802,
+        "max": 46.788585190752414
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 86.2209382937129,
+        "sd": 0.459481313487779,
+        "min": 85.93906191758627,
+        "max": 86.75114805649076
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 74.86741580681299,
+        "sd": 6.431460158873088,
+        "min": 67.48412112809623,
+        "max": 79.25108882531664
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 100.35964933779799,
+        "sd": 0.40706680958298647,
+        "min": 99.95163228779965,
+        "max": 100.76575920531388
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 102.19329260577707,
+        "sd": 0.20134795718454435,
+        "min": 101.96203356757889,
+        "max": 102.32966924036545
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 102.51510884138104,
+        "sd": 0.6701862068166476,
+        "min": 101.98867975042135,
+        "max": 103.26955028041496
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 44.18326491723381,
+        "sd": 0.6209134306929895,
+        "min": 43.58863588402951,
+        "max": 44.82748824471834
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 98.05485055188171,
+        "sd": 0.9440940447345219,
+        "min": 97.36007814224936,
+        "max": 99.12975448116475
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 78.12829721564805,
+        "sd": 2.83436897842277,
+        "min": 76.32067354013677,
+        "max": 81.39495056134358
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.050769092670501115,
+        "sd": 0.009990465910648899,
+        "min": 0.04303599374021909,
+        "max": 0.06204906204906205
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.015294629731249449,
+        "sd": 0.008262948362035406,
+        "min": 0.00782472613458529,
+        "max": 0.024170274170274172
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0182645642109451,
+        "sd": 0.013089393810843114,
+        "min": 0.009126161021253897,
+        "max": 0.033259667238871644
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.2048056664965756,
+        "sd": 0.12778451520389042,
+        "min": -0.35235251747601715,
+        "max": -0.12988011235468228
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 3.1461519873577175,
+        "sd": 0.46274437151433906,
+        "min": 2.7061812320409664,
+        "max": 3.6287238349982807
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.1461519873577175,
+        "sd": 0.46274437151433906,
+        "min": 2.7061812320409664,
+        "max": 3.6287238349982807
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -1.3997824734775186,
+        "sd": 0.23135856655684853,
+        "min": -1.6522406288972478,
+        "max": -1.1978867178916524
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.46365007264346514,
+        "sd": 0.05892295295250895,
+        "min": 0.40424973395962494,
+        "max": 0.5220837452146713
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.40841695853486476,
+        "sd": 0.036001855001812084,
+        "min": 0.38712415663371924,
+        "max": 0.4499841616090959
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 9.1000000000001,
+        "sd": 0.5499090833947092,
+        "min": 8.500000000000114,
+        "max": 9.580000000000155
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.1480094,
+        "sd": 0.06354513361792573,
+        "min": 1.1113216,
+        "max": 1.2213850000000004
+      }
+    },
+    "e03_rough10-30_s31_rule": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "rule",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.08007421239914321,
+        "sd": 0.002624297144444419,
+        "min": 0.077081967763693,
+        "max": 0.08198480972643307
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 10.676561653219096,
+        "sd": 0.3499062859259231,
+        "min": 10.277595701825733,
+        "max": 10.93130796352441
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": -0.006754015745930086,
+        "sd": 3.13741042256114e-05,
+        "min": -0.006776631492719323,
+        "max": -0.006718198070132483
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": -0.0018556433038492907,
+        "sd": 0.000981631440131157,
+        "min": -0.002987862094900021,
+        "max": -0.0012430501353737245
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.07730849421343963,
+        "sd": 0.0018989868159283209,
+        "min": 0.07536042147073234,
+        "max": 0.07915425896503006
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.12210370812007555,
+        "sd": 0.003689912393998279,
+        "min": -0.1258555663505852,
+        "max": -0.11847902992647934
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.3075496400364908,
+        "sd": 0.02517760692306714,
+        "min": 3.2813299232736575,
+        "max": 3.3315363881401616
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 2.909700631688278,
+        "sd": 0.03975329446719982,
+        "min": 2.867007672634271,
+        "max": 2.9456521739130435
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0032905208276762534,
+        "sd": 0.0003717788956855239,
+        "min": 0.0029780870855864628,
+        "max": 0.00370170517680409
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.002700792436991346,
+        "sd": 0.000517872079428788,
+        "min": 0.002379515670407336,
+        "max": 0.003298211566301178
+      },
+      "cot": {
+        "n": 3,
+        "mean": 1.5646226213138228,
+        "sd": 0.10075314295641513,
+        "min": 1.5026180307133876,
+        "max": 1.6808761270098473
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 1.0535148851873837,
+        "sd": 0.05970567449865328,
+        "min": 0.995943766817309,
+        "max": 1.1151477017092715
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.9133532327407817,
+        "sd": 0.1319547077703396,
+        "min": 0.8168130258111161,
+        "max": 1.0637117108485616
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": -0.10749846814542964,
+        "sd": 0.026824587346161007,
+        "min": -0.13499189999059844,
+        "max": -0.0813969195520595
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 73.01806464547586,
+        "sd": 23.499444975345707,
+        "min": 57.03605550565684,
+        "max": 99.99999999932423
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 65.54702031245552,
+        "sd": 5.126283188986935,
+        "min": 61.24031166228763,
+        "max": 71.21718779516056
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 69.74742927457538,
+        "sd": 0.7552342769646606,
+        "min": 68.89569404332279,
+        "max": 70.33543613586617
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 102.02457426603748,
+        "sd": 1.2523837677635108,
+        "min": 101.16381344792812,
+        "max": 103.46132598443246
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 103.0768806619015,
+        "sd": 1.2613927477107902,
+        "min": 101.81609530850558,
+        "max": 104.33887992776246
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 102.56126329566473,
+        "sd": 1.1237869948234953,
+        "min": 101.49014775177221,
+        "max": 103.73119542747928
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 46.93432410888636,
+        "sd": 0.4606670920217134,
+        "min": 46.45196132077783,
+        "max": 47.36969297719648
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 98.68698189656321,
+        "sd": 0.37185033381199806,
+        "min": 98.32138920300206,
+        "max": 99.06478890348092
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 83.21026160545989,
+        "sd": 0.863860497236968,
+        "min": 82.39181558821143,
+        "max": 84.11331104748365
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.06003518443198991,
+        "sd": 0.007212576345760706,
+        "min": 0.05253623188405797,
+        "max": 0.06692242114236999
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.013599283711296933,
+        "sd": 0.005870629527543448,
+        "min": 0.008535489667565139,
+        "max": 0.020034100596760442
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.015480508357478861,
+        "sd": 0.0015833558347867287,
+        "min": 0.013654607212627831,
+        "max": 0.016474572778764827
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.06203227554537513,
+        "sd": 0.15764219885698433,
+        "min": -0.17847029213366014,
+        "max": 0.11735894111440165
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 3.3382148099514226,
+        "sd": 0.818120153041907,
+        "min": 2.5261168415986406,
+        "max": 4.16222701279816
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.3382148099514226,
+        "sd": 0.818120153041907,
+        "min": 2.5261168415986406,
+        "max": 4.16222701279816
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -1.224205743504424,
+        "sd": 0.13566705493190975,
+        "min": -1.3551343161123723,
+        "max": -1.084250978278431
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.7114482831267895,
+        "sd": 0.15512016261479608,
+        "min": 0.5709494885905585,
+        "max": 0.8779127072880065
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.3835928643240269,
+        "sd": 0.03335487499761198,
+        "min": 0.36205001231088263,
+        "max": 0.4220134644857369
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 7.513333333333264,
+        "sd": 0.25006665778016085,
+        "min": 7.339999999999975,
+        "max": 7.7999999999999545
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e03_rough10-30_s31_fixed_tripod": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.1,
+      "speed_label": "fixed_tripod",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.08495685922234168,
+        "sd": 0.0037591271476908284,
+        "min": 0.0815155570581142,
+        "max": 0.08896860534250352
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 0.8495685922234167,
+        "sd": 0.03759127147690827,
+        "min": 0.815155570581142,
+        "max": 0.8896860534250352
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": -0.0060407805098005585,
+        "sd": 0.001091098889203082,
+        "min": -0.007298616919389765,
+        "max": -0.005349552907207549
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": -0.0010944982316516557,
+        "sd": 0.0007460391277160495,
+        "min": -0.0015429053751575092,
+        "max": -0.00023329179073484934
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.08245249455595677,
+        "sd": 0.0018331099881851104,
+        "min": 0.08087511974396176,
+        "max": 0.08446356028131649
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.12488127481438938,
+        "sd": 0.002425843224608114,
+        "min": -0.12760709444145563,
+        "max": -0.12295966483896047
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.3656105127213927,
+        "sd": 0.045926054897802424,
+        "min": 3.312684365781711,
+        "max": 3.3949579831932772
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 2.9391422358626937,
+        "sd": 0.041198725260359996,
+        "min": 2.891891891891892,
+        "max": 2.967551622418879
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0031790482561531047,
+        "sd": 0.0002995837615466933,
+        "min": 0.002968208841677331,
+        "max": 0.0035219768814553467
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0027185961477846667,
+        "sd": 0.00021239047535524263,
+        "min": 0.0025325284596274316,
+        "max": 0.002949991206043749
+      },
+      "cot": {
+        "n": 3,
+        "mean": 1.464553251617392,
+        "sd": 0.11767663551329538,
+        "min": 1.3299156002395034,
+        "max": 1.5477565876643409
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 1.0690445971170344,
+        "sd": 0.03258689094474224,
+        "min": 1.0389315268324615,
+        "max": 1.1036410327189394
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.9313617785663905,
+        "sd": 0.07438703260900442,
+        "min": 0.8795853411051664,
+        "max": 1.0166034387578062
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": -0.08477047190821707,
+        "sd": 0.025514155501377908,
+        "min": -0.10882658599331457,
+        "max": -0.058013203675245636
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 56.987824100349506,
+        "sd": 2.201284052281642,
+        "min": 55.52649397886502,
+        "max": 59.519610252484846
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 64.95090258470556,
+        "sd": 5.234397642496564,
+        "min": 61.592054409516834,
+        "max": 70.98205309773122
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 70.31077974886529,
+        "sd": 0.4454952725665642,
+        "min": 69.86123729964729,
+        "max": 70.75211442293534
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 101.1809914616598,
+        "sd": 0.5396746477648376,
+        "min": 100.68548990504136,
+        "max": 101.75601488010508
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 103.12663300133386,
+        "sd": 1.7318874878866373,
+        "min": 101.84134777135506,
+        "max": 105.09610103019541
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 102.44798090991783,
+        "sd": 1.5885784966388603,
+        "min": 101.52851467056963,
+        "max": 104.2823114310181
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 46.1961056832969,
+        "sd": 0.5882811350943593,
+        "min": 45.69758273766692,
+        "max": 46.84496801749511
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 98.56099407365339,
+        "sd": 0.8006713666841996,
+        "min": 97.69581519553714,
+        "max": 99.27584893580487
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 82.83388774751609,
+        "sd": 1.9574747253262044,
+        "min": 80.57882242582389,
+        "max": 84.09452787046276
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.05876381326667637,
+        "sd": 0.0115364309927039,
+        "min": 0.0471976401179941,
+        "max": 0.07027027027027027
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.013073123692592718,
+        "sd": 0.003044073493248719,
+        "min": 0.00983284169124877,
+        "max": 0.015873015873015872
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.015443355280107637,
+        "sd": 0.004425853711486474,
+        "min": 0.011065427354439349,
+        "max": 0.019915626358447472
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": 0.06770035297801437,
+        "sd": 0.07816858125890207,
+        "min": 0.01986411284384068,
+        "max": 0.15790646361201183
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 2.876622405078042,
+        "sd": 0.10924757422795786,
+        "min": 2.7517854339901584,
+        "max": 2.9547517296159818
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 2.876622405078042,
+        "sd": 0.10924757422795786,
+        "min": 2.7517854339901584,
+        "max": 2.9547517296159818
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -1.4959085664541927,
+        "sd": 0.17243863598394196,
+        "min": -1.6950115565171031,
+        "max": -1.3944642716422726
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.556277600214739,
+        "sd": 0.11673527823419363,
+        "min": 0.48160690803279177,
+        "max": 0.6908000904206432
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.46652267173252654,
+        "sd": 0.025628224377063687,
+        "min": 0.4475001051703387,
+        "max": 0.49566587686965563
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 7.086666666666626,
+        "sd": 0.31134118476894657,
+        "min": 6.759999999999991,
+        "max": 7.3799999999999955
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e03_rough10-30_s31_fixed_ripple": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0577,
+      "speed_label": "fixed_ripple",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.04643383629192351,
+        "sd": 0.004171403137550836,
+        "min": 0.043128990927378937,
+        "max": 0.051120909196759365
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 0.804745862944948,
+        "sd": 0.07229468175997988,
+        "min": 0.7474695134727718,
+        "max": 0.8859776290599544
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": -0.010875961487804939,
+        "sd": 0.000755171084513301,
+        "min": -0.011675176173869302,
+        "max": -0.010174318913269417
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": -0.00686434199442134,
+        "sd": 0.00029084906739920837,
+        "min": -0.00707490535319341,
+        "max": -0.006532475929068492
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.05221577145394721,
+        "sd": 0.0018891756477706517,
+        "min": 0.05009274383251963,
+        "max": 0.053711508614011694
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.10866168722566892,
+        "sd": 0.0017516200711503297,
+        "min": -0.11068293460395344,
+        "max": -0.10758709361789197
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.3933539563758863,
+        "sd": 0.05576839011904766,
+        "min": 3.3316326530612246,
+        "max": 3.440119760479042
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 2.686941575982978,
+        "sd": 0.05248668333176838,
+        "min": 2.630952380952381,
+        "max": 2.7350299401197606
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0029685805860417466,
+        "sd": 0.001299897025403002,
+        "min": 0.0015052673890608732,
+        "max": 0.003989664450538315
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0031570313791733622,
+        "sd": 0.0012809643276718416,
+        "min": 0.0017295301980498577,
+        "max": 0.004206266532995517
+      },
+      "cot": {
+        "n": 3,
+        "mean": 1.7568919337398599,
+        "sd": 0.323832691148191,
+        "min": 1.394731875492055,
+        "max": 2.01858015732152
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.8888523904852218,
+        "sd": 0.03573941120595956,
+        "min": 0.8557323952734625,
+        "max": 0.926733855001904
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 1.2166409635704527,
+        "sd": 0.08077184648565115,
+        "min": 1.129628332707713,
+        "max": 1.2892280757147747
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": -0.014195813406658236,
+        "sd": 0.035567016151640776,
+        "min": -0.043058921419099866,
+        "max": 0.025537981307208846
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 83.88613936198648,
+        "sd": 27.910025327327514,
+        "min": 51.65841809034285,
+        "max": 99.99999999785396
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 72.96731682369199,
+        "sd": 1.3800075590110052,
+        "min": 72.02420039652277,
+        "max": 74.551223641146
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 90.05073698036256,
+        "sd": 17.23262903426593,
+        "min": 70.15221095680576,
+        "max": 99.99999999313376
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 101.1247389183449,
+        "sd": 0.9954070944620615,
+        "min": 99.97618543224306,
+        "max": 101.73714636920329
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 102.57841347699234,
+        "sd": 0.2262150249317743,
+        "min": 102.38453955368325,
+        "max": 102.8269516058602
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 101.95113004715016,
+        "sd": 0.04147755193157983,
+        "min": 101.9103011361296,
+        "max": 101.99322715316478
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 40.44121372094957,
+        "sd": 2.415900626968052,
+        "min": 37.88637493530816,
+        "max": 42.688774816781425
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 99.92644180445366,
+        "sd": 0.03586301237190827,
+        "min": 99.8966522153805,
+        "max": 99.96624826179156
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 90.01678517611462,
+        "sd": 8.095750561635521,
+        "min": 84.56630327189787,
+        "max": 99.31928713985056
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.09589972541127129,
+        "sd": 0.02271347222111488,
+        "min": 0.07473734479465138,
+        "max": 0.11989795918367346
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.037134417790931205,
+        "sd": 0.021172790138817385,
+        "min": 0.017006802721088437,
+        "max": 0.05921680993314231
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.022475074816045174,
+        "sd": 0.015036522746402521,
+        "min": 0.0051196166817697765,
+        "max": 0.03158647543532903
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.0860037797164918,
+        "sd": 0.04389735665698065,
+        "min": -0.127689071550516,
+        "max": -0.04018654161053015
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 4.258879350267832,
+        "sd": 0.7631950181269647,
+        "min": 3.3825378206180456,
+        "max": 4.7775844447423985
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 4.258879350267832,
+        "sd": 0.7631950181269647,
+        "min": 3.3825378206180456,
+        "max": 4.7775844447423985
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -1.8306946920664753,
+        "sd": 0.05117489895837803,
+        "min": -1.8640216382893704,
+        "max": -1.771771826212202
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.5357644370733013,
+        "sd": 0.06742803392037929,
+        "min": 0.46790203077812326,
+        "max": 0.6027495373774883
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.44423150537288864,
+        "sd": 0.10035431921475671,
+        "min": 0.37596670634159696,
+        "max": 0.5594559963338185
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 13.00666666666668,
+        "sd": 1.137248140615479,
+        "min": 11.740000000000009,
+        "max": 13.940000000000055
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e03_rough10-30_s31_fixed_wave": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.025,
+      "speed_label": "fixed_wave",
+      "n": 3,
+      "success": 0,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.011958543318249753,
+        "sd": 0.0006236025529509503,
+        "min": 0.011254767023849286,
+        "max": 0.012442356973320539
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 0.47834173272999014,
+        "sd": 0.024944102118038023,
+        "min": 0.4501906809539714,
+        "max": 0.49769427893282153
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": -0.013074054889488292,
+        "sd": 0.0021541800542553267,
+        "min": -0.014504917663988143,
+        "max": -0.010596532274019911
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": -0.0018882355807455032,
+        "sd": 0.0018306354887263423,
+        "min": -0.0038300160437860936,
+        "max": -0.00019392101482682946
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.07967098805901128,
+        "sd": 0.008178653894779423,
+        "min": 0.07027704111838359,
+        "max": 0.08520802116297885
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": -0.09971859795817395,
+        "sd": 0.0019447109318602841,
+        "min": -0.10128742489845444,
+        "max": -0.0975427869416493
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.107393117213732,
+        "sd": 0.12274805942887547,
+        "min": 3.98,
+        "max": 4.224897959183673
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.127122192432713,
+        "sd": 0.12874636764407596,
+        "min": 2.9820408163265304,
+        "max": 3.2277551020408164
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.005653877920138696,
+        "sd": 0.0001761787190881275,
+        "min": 0.0054964524824183195,
+        "max": 0.005844178562756091
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.005510386862878734,
+        "sd": 0.00021443573592382564,
+        "min": 0.005299019941358068,
+        "max": 0.005727765011097111
+      },
+      "cot": {
+        "n": 3,
+        "mean": 4.100970343537239,
+        "sd": 0.987886447735787,
+        "min": 2.9602657509993144,
+        "max": 4.675118432503055
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.6033144127298823,
+        "sd": 0.1323056606466083,
+        "min": 0.5168870824668264,
+        "max": 0.7556267729811778
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.8186278094578078,
+        "sd": 0.02814926526846354,
+        "min": 0.7937419210681883,
+        "max": 0.849178778239769
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": -0.2907493644174511,
+        "sd": 0.07917251538391057,
+        "min": -0.35421222145341535,
+        "max": -0.20202989746296784
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 99.99999999423744,
+        "sd": 3.6756028091171786e-09,
+        "min": 99.99999999099646,
+        "max": 99.99999999823113
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 70.93910819143635,
+        "sd": 22.249034467824064,
+        "min": 45.3770131247467,
+        "max": 85.9459155055221
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 99.99999999352922,
+        "sd": 7.276926611295393e-10,
+        "min": 99.99999999274354,
+        "max": 99.99999999418007
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 102.37386907744724,
+        "sd": 1.3401995155773796,
+        "min": 101.15016635289166,
+        "max": 103.80611575479593
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 102.65880387165875,
+        "sd": 0.786374645114614,
+        "min": 102.15831552743538,
+        "max": 103.56518724047457
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 102.50096878507195,
+        "sd": 0.2030022074575576,
+        "min": 102.34737755347706,
+        "max": 102.73111757630281
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 64.5687620739327,
+        "sd": 18.438889857304936,
+        "min": 45.06804782781499,
+        "max": 81.72075868350191
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 100.01665559758085,
+        "sd": 0.02059837785758127,
+        "min": 100.00416278054557,
+        "max": 100.0404302778974
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 96.92095598002747,
+        "sd": 5.176213799228316,
+        "min": 90.94443802732619,
+        "max": 99.97335672203153
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.1362655138032558,
+        "sd": 0.01813926742882412,
+        "min": 0.12301422848459732,
+        "max": 0.15693877551020408
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.07230620608514161,
+        "sd": 0.029873731358809386,
+        "min": 0.03782312925170068,
+        "max": 0.09034013605442177
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.05329601030185949,
+        "sd": 0.011709201807387297,
+        "min": 0.04240303251761557,
+        "max": 0.06567882986733449
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.13498106557050626,
+        "sd": 0.08592398161264894,
+        "min": -0.18604931851316114,
+        "max": -0.035779064335414945
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 3.303761643574856,
+        "sd": 0.48345450000118123,
+        "min": 2.751978733727562,
+        "max": 3.653001369587412
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.7199645221362516,
+        "sd": 1.0031450196132126,
+        "min": 2.751978733727562,
+        "max": 4.754913463093782
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -0.8905533264236917,
+        "sd": 0.11884617402489664,
+        "min": -1.027459632833928,
+        "max": -0.8139202875723144
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.5409026027424436,
+        "sd": 0.05301013099500403,
+        "min": 0.48496604798276444,
+        "max": 0.5903976162734174
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.40216420087237076,
+        "sd": 0.06327623227093095,
+        "min": 0.34809476840629444,
+        "max": 0.471757746095433
+      },
+      "time_to_goal_s": {
+        "n": 1,
+        "mean": 48.24000000000001,
+        "sd": 0.0,
+        "min": 48.24000000000001,
+        "max": 48.24000000000001
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e04_ramp32_mu0.9_ai": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "ai",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.05948656350401671,
+        "sd": 4.710285731270531e-06,
+        "min": 0.05948130153308001,
+        "max": 0.05949038635276002
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 7.9315418005355625,
+        "sd": 0.0006280380975024087,
+        "min": 7.930840204410669,
+        "max": 7.932051513701336
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.044111738701670726,
+        "sd": 0.0008350060117228908,
+        "min": 0.04321842183565193,
+        "max": 0.04487260052784789
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.046197079895016945,
+        "sd": 0.00010149081189444725,
+        "min": 0.046105856217884635,
+        "max": 0.04630640252895436
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.08341250096078023,
+        "sd": 0.00044187122645852986,
+        "min": 0.0829426084566404,
+        "max": 0.08381964174437441
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.024258072309156983,
+        "sd": 0.001153148551382468,
+        "min": 0.02293178448719742,
+        "max": 0.0250235492135788
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.368088467614534,
+        "sd": 0.010685425954556982,
+        "min": 4.35781990521327,
+        "max": 4.37914691943128
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.3443917851500795,
+        "sd": 0.04972540516757398,
+        "min": 3.3056872037914693,
+        "max": 3.4004739336492893
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.0019975684251346223,
+        "sd": 6.765670266830908e-05,
+        "min": 0.0019570635236927556,
+        "max": 0.0020756736556966013
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0018169316982252829,
+        "sd": 3.7987432570756884e-05,
+        "min": 0.0017778075694036806,
+        "max": 0.0018536699653969042
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8853478322138807,
+        "sd": 0.009316503878101278,
+        "min": 0.8762249363198099,
+        "max": 0.8948465691326227
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.7739557066119357,
+        "sd": 0.37209616323737454,
+        "min": 0.34615913370572504,
+        "max": 1.0224679187778347
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 27.019823290230473,
+        "sd": 0.045197125219706306,
+        "min": 26.977491667193362,
+        "max": 27.067424029333736
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 4.294660457851082e-05,
+        "sd": 0.0016190632727583166,
+        "min": -0.0018144900764816632,
+        "max": 0.0011555470080837418
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 52.82837816459852,
+        "sd": 0.9746498143203708,
+        "min": 52.02881265661314,
+        "max": 53.914064344289606
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 64.4429909935234,
+        "sd": 0.8355537691238232,
+        "min": 63.53074474727336,
+        "max": 65.17115306744235
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 75.91764944158625,
+        "sd": 0.943473527496179,
+        "min": 74.92420884005145,
+        "max": 76.80160239271092
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 80.94198089626616,
+        "sd": 32.44742686095657,
+        "min": 43.475054918755,
+        "max": 99.76264046695336
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 99.72986657891856,
+        "sd": 0.5482758632332269,
+        "min": 99.1019531504112,
+        "max": 100.11382305695213
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 98.60777391545064,
+        "sd": 1.4753531876672938,
+        "min": 96.90978770813288,
+        "max": 99.57634610665845
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 28.216699010140317,
+        "sd": 0.47745289452062256,
+        "min": 27.93509331286133,
+        "max": 28.767971029280023
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 55.53031140173936,
+        "sd": 9.150020268654195,
+        "min": 45.14093103961138,
+        "max": 62.38886836985535
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 64.71013168661521,
+        "sd": 5.797717421364151,
+        "min": 58.017554851955644,
+        "max": 68.19990802024135
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0018430753027909427,
+        "sd": 0.0012695696104519426,
+        "min": 0.00039494470774091627,
+        "max": 0.002764612954186414
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0017114270668773038,
+        "sd": 0.0015961500333046526,
+        "min": 0.0,
+        "max": 0.00315955766192733
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.003710358042603558,
+        "sd": 7.795757132740605e-05,
+        "min": 0.003665307985361972,
+        "max": 0.00380037567959123
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -27.01980128687517,
+        "sd": 0.045195534002585205,
+        "min": -27.067402719390806,
+        "max": -26.97747453459711
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 27.117268019333988,
+        "sd": 0.03799777765357229,
+        "min": 27.073793230947963,
+        "max": 27.144132614293802
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 5.053139043878423,
+        "sd": 0.04431106929289407,
+        "min": 5.001974943270038,
+        "max": 5.079104458997028
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -4.964507277267352,
+        "sd": 0.0538676226312109,
+        "min": -5.018006482827073,
+        "max": -4.910278645732865
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.30844545332939943,
+        "sd": 0.07635023423659382,
+        "min": 0.22234569123833525,
+        "max": 0.367911225879183
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.3739804701418746,
+        "sd": 0.020398657170603376,
+        "min": 0.3565529456548131,
+        "max": 0.3964170694482529
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 8.419999999999996,
+        "sd": 1.3127625579463418e-13,
+        "min": 8.419999999999845,
+        "max": 8.420000000000073
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e04_ramp32_mu0.9_rule": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.0075,
+      "speed_label": "rule",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.025862794650748002,
+        "sd": 6.0591449211204316e-05,
+        "min": 0.02582031096099496,
+        "max": 0.025932178741066955
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 3.4483726200997338,
+        "sd": 0.008078859894827237,
+        "min": 3.4427081281326615,
+        "max": 3.4576238321422608
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.05250002552482206,
+        "sd": 0.0008698625843710792,
+        "min": 0.0515511923672784,
+        "max": 0.053259832441636415
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.05423206584974846,
+        "sd": 0.0006600102677833089,
+        "min": 0.05348084767916747,
+        "max": 0.05471888194345617
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.10452723162708599,
+        "sd": 0.0007855014889209628,
+        "min": 0.10382740652841366,
+        "max": 0.10537684029662747
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.019936948318888776,
+        "sd": 0.0019326468265756546,
+        "min": 0.018287100790416767,
+        "max": 0.022063265991927587
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 5.175200954901293,
+        "sd": 0.022866554771548572,
+        "min": 5.158385093167702,
+        "max": 5.201238390092879
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 4.058549384508811,
+        "sd": 0.020928210943941452,
+        "min": 4.039175257731959,
+        "max": 4.080745341614906
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.000754015562792938,
+        "sd": 2.1306838364263925e-05,
+        "min": 0.000729412711696707,
+        "max": 0.0007663954073016579
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0006647317217004432,
+        "sd": 3.566813016797739e-05,
+        "min": 0.0006236720088232606,
+        "max": 0.0006880527236945859
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.9652292990625021,
+        "sd": 0.015986766942605313,
+        "min": 0.9497057538880881,
+        "max": 0.9816421626901862
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 1.4438236006080813,
+        "sd": 0.6559519344314351,
+        "min": 0.9481942642473948,
+        "max": 2.1876590455592577
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 28.29378557793221,
+        "sd": 0.03903440724808268,
+        "min": 28.253999695591702,
+        "max": 28.33202239066764
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0020011093107223147,
+        "sd": 0.0009545725926094153,
+        "min": 0.0013922378137364473,
+        "max": 0.003101262006175474
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 50.24519239108057,
+        "sd": 0.3887502824741408,
+        "min": 49.809951269274535,
+        "max": 50.55794789057341
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 68.44372560830237,
+        "sd": 0.629836923746571,
+        "min": 67.88016288294554,
+        "max": 69.12361793723998
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.73543925305232,
+        "sd": 0.5314086085994663,
+        "min": 71.24636309927381,
+        "max": 72.30091111773515
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 84.03571435662745,
+        "sd": 27.72306823717305,
+        "min": 52.02387273107873,
+        "max": 100.0446828805555
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 97.35699426690864,
+        "sd": 3.0082804053754466,
+        "min": 94.07496331792983,
+        "max": 99.98338055222248
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 99.88184907757751,
+        "sd": 0.06868259860153328,
+        "min": 99.83447095634112,
+        "max": 99.96061794004486
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 32.09907516627049,
+        "sd": 1.3034582006713857,
+        "min": 30.598713402361458,
+        "max": 32.95264470305391
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 59.60833122455002,
+        "sd": 2.7561966044524615,
+        "min": 56.46741661337438,
+        "max": 61.623323429074745
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 67.85033724358964,
+        "sd": 1.3268430419193065,
+        "min": 66.53367587303373,
+        "max": 69.18713280220597
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.00022927239262498272,
+        "sd": 0.0002627516042162179,
+        "min": 0.0,
+        "max": 0.0005159958720330237
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.001318894010116622,
+        "sd": 0.0016879528106645283,
+        "min": 0.0003436426116838488,
+        "max": 0.0032679738562091504
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0027653964835328807,
+        "sd": 2.3691771260708596e-05,
+        "min": 0.002745076705262523,
+        "max": 0.0027914192218368677
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -28.293781268419433,
+        "sd": 0.03903402503405617,
+        "min": -28.332018098636865,
+        "max": -28.253996123488324
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 28.363451447701863,
+        "sd": 0.03270234745655139,
+        "min": 28.336982610632802,
+        "max": 28.400009545777316
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.743062027143567,
+        "sd": 0.030224459546923165,
+        "min": 3.711442408195925,
+        "max": 3.7716651054767545
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.6620222301186183,
+        "sd": 0.07526094597688332,
+        "min": -3.728189239908426,
+        "max": -3.58014676788501
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.08984789872388067,
+        "sd": 0.006708642503000414,
+        "min": 0.08399092115181642,
+        "max": 0.09716703034705133
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.1886145932458616,
+        "sd": 0.027373717303446468,
+        "min": 0.15980371852490477,
+        "max": 0.21427927224905302
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 19.346666666666653,
+        "sd": 0.04163331998937581,
+        "min": 19.299999999999955,
+        "max": 19.38000000000011
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e04_ramp32_mu0.9_fixed_tripod": {
+      "gait": "tripod",
+      "speed_cmd_m_s": 0.1,
+      "speed_label": "fixed_tripod",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.0945501162740411,
+        "sd": 7.402637490430848e-05,
+        "min": 0.09449541730907607,
+        "max": 0.09463435091807994
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 0.945501162740411,
+        "sd": 0.0007402637490430801,
+        "min": 0.9449541730907607,
+        "max": 0.9463435091807993
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.03334795139928504,
+        "sd": 0.0006542131688760893,
+        "min": 0.032594396061779704,
+        "max": 0.03377067071927932
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.0353906017464179,
+        "sd": 7.999511283489075e-05,
+        "min": 0.035306326116065274,
+        "max": 0.035465487564189296
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.06289254960856512,
+        "sd": 0.000514269957523691,
+        "min": 0.06234028440215654,
+        "max": 0.06335769529479354
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.0318567089915019,
+        "sd": 0.0006553157995501626,
+        "min": 0.031110292225042996,
+        "max": 0.03233755243036773
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 3.556390977443609,
+        "sd": 0.02838283622282218,
+        "min": 3.530075187969925,
+        "max": 3.5864661654135337
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.151629072681704,
+        "sd": 0.005742576058841971,
+        "min": 3.1466165413533833,
+        "max": 3.1578947368421053
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.004500749386185852,
+        "sd": 0.00024150293491556716,
+        "min": 0.004265379986800185,
+        "max": 0.004747950887674651
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0025537494202220556,
+        "sd": 0.00020566872824640033,
+        "min": 0.002332948905326549,
+        "max": 0.0027398792970066382
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.9003027668263494,
+        "sd": 0.0019534851913750673,
+        "min": 0.8982985222443145,
+        "max": 0.9022011910388529
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.6075503146887794,
+        "sd": 0.5294616943922461,
+        "min": 0.11321321373459689,
+        "max": 1.166251863087229
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 28.242398945575285,
+        "sd": 0.052732004307918544,
+        "min": 28.210279423120696,
+        "max": 28.303257328280225
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0012823386224210278,
+        "sd": 0.001179637103562008,
+        "min": 0.0004988483389052195,
+        "max": 0.0026390453840516616
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 53.74011476133932,
+        "sd": 0.3712504874373327,
+        "min": 53.43476659305106,
+        "max": 54.1533628206128
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 61.65068668176861,
+        "sd": 1.1027320393336357,
+        "min": 60.980099636621695,
+        "max": 62.92339831369017
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 69.63825943510452,
+        "sd": 0.13731003937202008,
+        "min": 69.53506782216982,
+        "max": 69.79410333592998
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 31.83284665439798,
+        "sd": 4.958000548758826,
+        "min": 27.128987815072616,
+        "max": 37.01091362490073
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 88.66959816588566,
+        "sd": 10.652551045829549,
+        "min": 78.7471734181451,
+        "max": 99.92652012073833
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 88.26396072977421,
+        "sd": 10.296135442256247,
+        "min": 78.69582024019367,
+        "max": 99.15936640342308
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 19.233823503077783,
+        "sd": 1.6897454520316282,
+        "min": 17.28580693507989,
+        "max": 20.30355681392896
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 63.552754105242684,
+        "sd": 0.24657682198885497,
+        "min": 63.29500713185883,
+        "max": 63.78638923771073
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 62.865072550789954,
+        "sd": 0.7226693604243029,
+        "min": 62.03418422774232,
+        "max": 63.34737066106319
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0006265664160401002,
+        "sd": 0.0010852448668977929,
+        "min": 0.0,
+        "max": 0.0018796992481203006
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0004177109440267335,
+        "sd": 0.0007234965779318618,
+        "min": 0.0,
+        "max": 0.0012531328320802004
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.007463377612011446,
+        "sd": 0.0010761567864729503,
+        "min": 0.006221375724688667,
+        "max": 0.008118830159217218
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -28.242395934481806,
+        "sd": 0.05273166463158118,
+        "min": -28.303253923705455,
+        "max": -28.210276580275664
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 28.269832881894263,
+        "sd": 0.05872056716560657,
+        "min": 28.2349594432982,
+        "max": 28.337628190018982
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.786427227427558,
+        "sd": 0.052462469461850035,
+        "min": 3.725972463642374,
+        "max": 3.820005259077102
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.7448839413746104,
+        "sd": 0.06530405214269025,
+        "min": -3.783466320277495,
+        "max": -3.6694842030656107
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.28328961729632246,
+        "sd": 0.07726452422884787,
+        "min": 0.21236943839704567,
+        "max": 0.36562777062429475
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.1316364712582494,
+        "sd": 0.01587825959740901,
+        "min": 0.11978659414564598,
+        "max": 0.14967769790764546
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 5.299999999999993,
+        "sd": 6.563812789731709e-14,
+        "min": 5.2999999999999545,
+        "max": 5.300000000000068
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e04_ramp32_mu0.9_fixed_ripple": {
+      "gait": "ripple",
+      "speed_cmd_m_s": 0.0577,
+      "speed_label": "fixed_ripple",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.059261825021321,
+        "sd": 0.00010953344422855487,
+        "min": 0.05913927227148932,
+        "max": 0.05935017893371884
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0270680246329462,
+        "sd": 0.0018983265897496676,
+        "min": 1.0249440601644595,
+        "max": 1.028599288279356
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.04634572696932634,
+        "sd": 0.00016562852501431142,
+        "min": 0.046222947653129114,
+        "max": 0.04653410772134111
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.048325273895584615,
+        "sd": 8.957073395041527e-05,
+        "min": 0.048260329731439684,
+        "max": 0.04842745686660604
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.08509997776814604,
+        "sd": 0.000575581530890934,
+        "min": 0.08462519025538534,
+        "max": 0.0857401452972545
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.021569372904536966,
+        "sd": 0.0007008878598070676,
+        "min": 0.02114566590048773,
+        "max": 0.022378384738216305
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 4.363781836834828,
+        "sd": 0.0028014464397839722,
+        "min": 4.360849056603773,
+        "max": 4.366430260047282
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.3582545311268714,
+        "sd": 0.016143336908953136,
+        "min": 3.342789598108747,
+        "max": 3.375
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.001974818938318603,
+        "sd": 7.069719508679552e-05,
+        "min": 0.001907827198707139,
+        "max": 0.0020487149753394937
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.001803015633749525,
+        "sd": 7.511014340790972e-05,
+        "min": 0.0017351527407525832,
+        "max": 0.001883717845244102
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8862896255878868,
+        "sd": 0.01007775149339338,
+        "min": 0.877913070203415,
+        "max": 0.8974733350095265
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 0.6828496217707954,
+        "sd": 0.8485930667151648,
+        "min": 0.0788956328335503,
+        "max": 1.6530630095256118
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 28.24336157767568,
+        "sd": 0.03842872447813568,
+        "min": 28.218855417077098,
+        "max": 28.287651401482293
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0009023003513692028,
+        "sd": 0.0009180673696219025,
+        "min": -6.982405943052432e-05,
+        "max": 0.001754529585063452
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 52.953682683815536,
+        "sd": 1.123706520775693,
+        "min": 52.04541291141726,
+        "max": 54.21031421190453
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 66.2486699391831,
+        "sd": 0.5824967238280229,
+        "min": 65.57885243527156,
+        "max": 66.63659582856315
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 71.55259908131613,
+        "sd": 0.7256818062636543,
+        "min": 70.78067117464597,
+        "max": 72.22089185733843
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 47.58896975270196,
+        "sd": 5.89901766764825,
+        "min": 40.90135951776425,
+        "max": 52.05318169467408
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 94.7637948155279,
+        "sd": 8.889344905312944,
+        "min": 84.49927836429225,
+        "max": 99.91119775466659
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 99.69350857077389,
+        "sd": 0.1287673198515636,
+        "min": 99.59842241359294,
+        "max": 99.84004654668828
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 28.82624783574879,
+        "sd": 0.09815794325140353,
+        "min": 28.727827675514057,
+        "max": 28.924141443551328
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 52.56140980175227,
+        "sd": 2.9740723095410884,
+        "min": 49.12940276594517,
+        "max": 54.38277878841561
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 64.31862991377686,
+        "sd": 3.2387749689966068,
+        "min": 60.58846360360331,
+        "max": 66.41621634547217
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.000262364264438398,
+        "sd": 0.00022721459312072077,
+        "min": 0.0,
+        "max": 0.0003940110323089047
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0018359303368670424,
+        "sd": 0.0014869154899940897,
+        "min": 0.0007880220646178094,
+        "max": 0.003537735849056604
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.0035334559295232427,
+        "sd": 1.7194047800410198e-05,
+        "min": 0.0035154004623217227,
+        "max": 0.003549634562218796
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -28.243351029224055,
+        "sd": 0.03842736414310296,
+        "min": -28.287639503121643,
+        "max": -28.21884869455603
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 28.312157805052617,
+        "sd": 0.0476768755311158,
+        "min": 28.27702409652526,
+        "max": 28.366430263169736
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.796349066134102,
+        "sd": 0.02639369240234413,
+        "min": 3.7658886396250684,
+        "max": 3.8124446182213205
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.739383777014694,
+        "sd": 0.06692900403762739,
+        "min": -3.7806320025481557,
+        "max": -3.6621608170934117
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.25340558071803765,
+        "sd": 0.05433006553743218,
+        "min": 0.2082985158858279,
+        "max": 0.3137184900883349
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.48252701746842347,
+        "sd": 0.1626063777141834,
+        "min": 0.316693223235544,
+        "max": 0.6417013639984971
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 8.446666666666564,
+        "sd": 0.011547005383913287,
+        "min": 8.439999999999827,
+        "max": 8.460000000000036
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "e04_ramp32_mu0.9_fixed_wave": {
+      "gait": "wave",
+      "speed_cmd_m_s": 0.025,
+      "speed_label": "fixed_wave",
+      "n": 3,
+      "success": 3,
+      "falls": 0,
+      "fall_reasons": [],
+      "speed_m_s": {
+        "n": 3,
+        "mean": 0.026020347800419476,
+        "sd": 7.415260109418002e-06,
+        "min": 0.02601418536371056,
+        "max": 0.02602857725758413
+      },
+      "speed_ratio": {
+        "n": 3,
+        "mean": 1.0408139120167792,
+        "sd": 0.0002966104043768009,
+        "min": 1.0405674145484223,
+        "max": 1.0411430903033652
+      },
+      "ssm_min_m": {
+        "n": 3,
+        "mean": 0.053179523366671456,
+        "sd": 0.0007590774845191938,
+        "min": 0.05270612518013317,
+        "max": 0.054055064572861064
+      },
+      "ssm_p5_m": {
+        "n": 3,
+        "mean": 0.05488834015786964,
+        "sd": 0.00011253338649236445,
+        "min": 0.05478988557060252,
+        "max": 0.05501100983545134
+      },
+      "ssm_mean_m": {
+        "n": 3,
+        "mean": 0.10689162662951542,
+        "sd": 0.00019767673044468928,
+        "min": 0.10674756487132082,
+        "max": 0.10711698965504234
+      },
+      "ssm_contact_min_m": {
+        "n": 3,
+        "mean": 0.021125491121759602,
+        "sd": 0.0008070401972384935,
+        "min": 0.020232991602730958,
+        "max": 0.021803898879970876
+      },
+      "support_feet_mean": {
+        "n": 3,
+        "mean": 5.25770846331594,
+        "sd": 0.004290369638264053,
+        "min": 5.2533748701973,
+        "max": 5.261954261954262
+      },
+      "contact_feet_mean": {
+        "n": 3,
+        "mean": 3.94283176058877,
+        "sd": 0.03888811980585252,
+        "min": 3.916839916839917,
+        "max": 3.987538940809969
+      },
+      "slip_mean_m": {
+        "n": 3,
+        "mean": 0.000741469069530117,
+        "sd": 5.936406659013579e-05,
+        "min": 0.000683134685992927,
+        "max": 0.0008018118475020232
+      },
+      "centre_slip_mean_m": {
+        "n": 3,
+        "mean": 0.0007282095169404991,
+        "sd": 6.647599740497212e-05,
+        "min": 0.0006636959540917569,
+        "max": 0.0007964879361317306
+      },
+      "cot": {
+        "n": 3,
+        "mean": 0.8645203713719307,
+        "sd": 0.0028744346594274587,
+        "min": 0.8625884557242606,
+        "max": 0.8678236676520089
+      },
+      "roll_rms_deg": {
+        "n": 3,
+        "mean": 1.3401108974919584,
+        "sd": 0.8339384557255984,
+        "min": 0.3773598279194287,
+        "max": 1.8384018532220925
+      },
+      "pitch_rms_deg": {
+        "n": 3,
+        "mean": 28.263025562046124,
+        "sd": 0.04749372520879752,
+        "min": 28.20822448679969,
+        "max": 28.29223870775849
+      },
+      "lateral_drift_m": {
+        "n": 3,
+        "mean": 0.0030728466990553125,
+        "sd": 0.00032604331894139346,
+        "min": 0.002776668529227002,
+        "max": 0.0034222144828279996
+      },
+      "qd_peak_coxa_pct": {
+        "n": 3,
+        "mean": 51.55151807372778,
+        "sd": 2.3114002178591595,
+        "min": 50.04892525753574,
+        "max": 54.213110817125056
+      },
+      "qd_peak_femur_pct": {
+        "n": 3,
+        "mean": 37.422463267457,
+        "sd": 0.36023118653172775,
+        "min": 37.122791828871016,
+        "max": 37.822127486769325
+      },
+      "qd_peak_tibia_pct": {
+        "n": 3,
+        "mean": 58.08186928280537,
+        "sd": 0.6882140531077847,
+        "min": 57.52730429984987,
+        "max": 58.85208365867965
+      },
+      "tau_peak_coxa_pct": {
+        "n": 3,
+        "mean": 49.13134193242371,
+        "sd": 4.109302632684543,
+        "min": 44.96149663806657,
+        "max": 53.17730022253023
+      },
+      "tau_peak_femur_pct": {
+        "n": 3,
+        "mean": 99.99043702245534,
+        "sd": 0.0392491828136349,
+        "min": 99.94901162748774,
+        "max": 100.02706985939744
+      },
+      "tau_peak_tibia_pct": {
+        "n": 3,
+        "mean": 98.26566556248243,
+        "sd": 2.6972197436873544,
+        "min": 95.1513966916986,
+        "max": 99.85428644078164
+      },
+      "tau_p95_coxa_pct": {
+        "n": 3,
+        "mean": 32.31260266216626,
+        "sd": 0.402631078426606,
+        "min": 31.850916733385347,
+        "max": 32.590841435329715
+      },
+      "tau_p95_femur_pct": {
+        "n": 3,
+        "mean": 59.82005796881333,
+        "sd": 2.166612155558936,
+        "min": 57.69446922314336,
+        "max": 62.02548640197848
+      },
+      "tau_p95_tibia_pct": {
+        "n": 3,
+        "mean": 68.02726107866953,
+        "sd": 0.4158782718062474,
+        "min": 67.549907512969,
+        "max": 68.31126905326788
+      },
+      "tau_sat_femur_frac": {
+        "n": 3,
+        "mean": 0.0002309402620929101,
+        "sd": 0.0001000780091868215,
+        "min": 0.00017307026652821047,
+        "max": 0.0003465003465003465
+      },
+      "tau_sat_tibia_frac": {
+        "n": 3,
+        "mean": 0.0002309402620929101,
+        "sd": 0.00026466366011454543,
+        "min": 0.0,
+        "max": 0.0005197505197505198
+      },
+      "foot_sink_max_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "foot_sink_mean_m": {
+        "n": 0,
+        "mean": NaN,
+        "sd": NaN,
+        "min": NaN,
+        "max": NaN
+      },
+      "slip_max_m": {
+        "n": 3,
+        "mean": 0.002583118841320085,
+        "sd": 0.00032643824565883395,
+        "min": 0.0023364908559196937,
+        "max": 0.0029532990039217587
+      },
+      "pitch_mean_deg": {
+        "n": 3,
+        "mean": -28.26302101025828,
+        "sd": 0.04749382558654322,
+        "min": -28.29223358718619,
+        "max": -28.20821979076107
+      },
+      "pitch_abs_max_deg": {
+        "n": 3,
+        "mean": 28.310717927117754,
+        "sd": 0.043830694735094565,
+        "min": 28.26056918631528,
+        "max": 28.341704796813342
+      },
+      "tilt_rel_max_deg": {
+        "n": 3,
+        "mean": 3.7797536357153536,
+        "sd": 0.031596931352509565,
+        "min": 3.7573052760353827,
+        "max": 3.815886035717651
+      },
+      "posture_pitch_mean_deg": {
+        "n": 3,
+        "mean": -3.6935168032492185,
+        "sd": 0.08120278121297378,
+        "min": -3.7872153858506685,
+        "max": -3.643614089183555
+      },
+      "att_err_pitch_rms_deg": {
+        "n": 3,
+        "mean": 0.08581437425859278,
+        "sd": 0.0088156884763282,
+        "min": 0.0771854995407918,
+        "max": 0.09480569670695582
+      },
+      "att_err_roll_rms_deg": {
+        "n": 3,
+        "mean": 0.20585407078724646,
+        "sd": 0.032661884847531616,
+        "min": 0.1763993619249093,
+        "max": 0.24098029323038161
+      },
+      "time_to_goal_s": {
+        "n": 3,
+        "mean": 19.22666666666665,
+        "sd": 0.011547005383814831,
+        "min": 19.219999999999914,
+        "max": 19.24000000000001
+      },
+      "cadence_scale": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    }
+  }
+}

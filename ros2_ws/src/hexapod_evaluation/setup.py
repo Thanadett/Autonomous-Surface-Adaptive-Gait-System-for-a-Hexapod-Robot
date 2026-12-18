@@ -26,6 +26,8 @@ setup(
             "e1_ik_offline = hexapod_evaluation.e1_ik_offline:main",
             "e1_sim = hexapod_evaluation.e1_sim_node:main",
             "e2_runner = hexapod_evaluation.e2_runner:main",
+            "ai_train = hexapod_evaluation.ai_train:main",
+            "ai_rescore = hexapod_evaluation.ai_rescore:main",
             "e2_report = hexapod_evaluation.e2_report:main",
             "e2_reevaluate = hexapod_evaluation.e2_reevaluate:main",
         ],
