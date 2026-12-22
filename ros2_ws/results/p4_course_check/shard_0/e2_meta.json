@@ -1,0 +1,233 @@
+{
+  "generated": "2026-12-22 14:49:13",
+  "seed": 2,
+  "n": 1,
+  "distance_m": 2.12,
+  "plan": {
+    "ai": true,
+    "stall_s": 15.0,
+    "distance_m": 2.12,
+    "mode": "eval",
+    "n": 1,
+    "posture_control": true,
+    "policies": [
+      "fixed_tripod",
+      "fixed_ripple"
+    ],
+    "nominal": {
+      "stance_m": 0.1,
+      "step_m": 0.03,
+      "speed_frac": 1.0
+    },
+    "terrains": [
+      {
+        "type": "course",
+        "name": "A",
+        "mu": 0.8,
+        "end_margin_m": 0.25,
+        "layout": [
+          {
+            "flat": 0.5
+          },
+          {
+            "rough": 0.6,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 201
+          },
+          {
+            "flat": 0.5
+          },
+          {
+            "ramp": 0.25,
+            "deg": 12,
+            "mu": 0.9
+          },
+          {
+            "ramp": 0.7,
+            "deg": 28,
+            "mu": 0.9
+          }
+        ]
+      },
+      {
+        "type": "course",
+        "name": "B",
+        "ramp_deg": 20,
+        "ramp_mu": 0.9,
+        "ramp_run_m": 0.6,
+        "fillet_deg": 10,
+        "fillet_run_m": 0.25,
+        "plateau_mu": 0.8,
+        "flat1_m": 1.0,
+        "rough": {
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 202,
+          "length_m": 0.6
+        },
+        "flat2_m": 0.5
+      },
+      {
+        "type": "course",
+        "name": "C",
+        "mu": 0.8,
+        "layout": [
+          {
+            "ramp": 0.9,
+            "deg": -20
+          },
+          {
+            "flat": 0.5
+          },
+          {
+            "rough": 0.6,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 203
+          },
+          {
+            "flat": 0.4
+          }
+        ]
+      }
+    ],
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "record_camera": false,
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "p4_course_check"
+  },
+  "cycle_times_s": {
+    "tripod": 1.25,
+    "ripple": 1.68,
+    "wave": 3.15
+  },
+  "conditions": [
+    {
+      "name": "e00_course_A_fixed_tripod",
+      "group": "course_A",
+      "terrain": "course_A",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 1.0,
+      "speed": 0.1273,
+      "label": "fixed_tripod",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "A",
+        "mu": 0.8,
+        "end_margin_m": 0.25,
+        "layout": [
+          {
+            "flat": 0.5
+          },
+          {
+            "rough": 0.6,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 201
+          },
+          {
+            "flat": 0.5
+          },
+          {
+            "ramp": 0.25,
+            "deg": 12,
+            "mu": 0.9
+          },
+          {
+            "ramp": 0.7,
+            "deg": 28,
+            "mu": 0.9
+          }
+        ]
+      },
+      "distance_m": 2.2126002151847004
+    },
+    {
+      "name": "e01_course_B_fixed_ripple",
+      "group": "course_B",
+      "terrain": "course_B",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 1.0,
+      "speed": 0.0676,
+      "label": "fixed_ripple",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "B",
+        "ramp_deg": 20,
+        "ramp_mu": 0.9,
+        "ramp_run_m": 0.6,
+        "fillet_deg": 10,
+        "fillet_run_m": 0.25,
+        "plateau_mu": 0.8,
+        "flat1_m": 1.0,
+        "rough": {
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 202,
+          "length_m": 0.6
+        },
+        "flat2_m": 0.5
+      },
+      "distance_m": 2.910017510724597
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_36684_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "b08ddde+",
+  "hw_hash": "f89c35488983"
+}

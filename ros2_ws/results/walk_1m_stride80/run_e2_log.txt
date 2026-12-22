@@ -1,0 +1,70 @@
+=== run_e2 2026-12-19T16:07:34+07:00  plan=walk_1m build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args= ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=52 slot=none
+GZ_PARTITION=hexapod_22473_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/walk_1m.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_stride80.yaml --expect-hw hw_v1  ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash 4db9d3b3cb3c, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 6 conditions x 3 trials, 1.0 m; camera snapshots off
+tripod_common_01: OK   [flat] v   30.8 mm/s  SSMmin   74.8 mm  slip   4.2 mm  CoT   0.95  pitch   0.0 deg  
+tripod_max_01: OK   [flat] v  102.9 mm/s  SSMmin   73.9 mm  slip   4.6 mm  CoT   0.98  pitch   0.0 deg  
+ripple_common_01: OK   [flat] v   31.5 mm/s  SSMmin  101.0 mm  slip   1.6 mm  CoT   0.85  pitch   0.0 deg  
+ripple_max_01: OK   [flat] v   60.0 mm/s  SSMmin   99.5 mm  slip   1.9 mm  CoT   0.95  pitch   0.0 deg  
+wave_common_01: OK   [flat] v   26.1 mm/s  SSMmin  112.7 mm  slip   0.9 mm  CoT   0.87  pitch   0.0 deg  
+wave_max_01: OK   [flat] v   26.1 mm/s  SSMmin  113.1 mm  slip   0.9 mm  CoT   0.88  pitch   0.0 deg  
+tripod_common_02: OK   [flat] v   31.0 mm/s  SSMmin   74.7 mm  slip   4.2 mm  CoT   0.95  pitch   0.0 deg  
+tripod_max_02: OK   [flat] v  102.9 mm/s  SSMmin   73.7 mm  slip   4.4 mm  CoT   0.99  pitch  -0.0 deg  
+ripple_common_02: OK   [flat] v   31.5 mm/s  SSMmin  101.0 mm  slip   1.7 mm  CoT   0.90  pitch   0.0 deg  
+ripple_max_02: OK   [flat] v   59.9 mm/s  SSMmin   99.5 mm  slip   1.9 mm  CoT   0.95  pitch   0.0 deg  
+wave_common_02: OK   [flat] v   26.1 mm/s  SSMmin  112.9 mm  slip   0.9 mm  CoT   0.88  pitch   0.0 deg  
+wave_max_02: OK   [flat] v   26.1 mm/s  SSMmin  112.9 mm  slip   0.9 mm  CoT   0.88  pitch   0.0 deg  
+tripod_common_03: OK   [flat] v   30.8 mm/s  SSMmin   74.8 mm  slip   3.9 mm  CoT   0.95  pitch   0.0 deg  
+tripod_max_03: OK   [flat] v  102.9 mm/s  SSMmin   73.9 mm  slip   4.3 mm  CoT   0.97  pitch   0.0 deg  
+ripple_common_03: OK   [flat] v   31.5 mm/s  SSMmin  101.3 mm  slip   1.7 mm  CoT   0.89  pitch   0.0 deg  
+ripple_max_03: OK   [flat] v   60.0 mm/s  SSMmin   99.9 mm  slip   1.9 mm  CoT   0.96  pitch   0.0 deg  
+wave_common_03: OK   [flat] v   26.1 mm/s  SSMmin  112.9 mm  slip   1.0 mm  CoT   0.90  pitch   0.0 deg  
+wave_max_03: OK   [flat] v   26.1 mm/s  SSMmin  112.9 mm  slip   0.9 mm  CoT   0.88  pitch   0.0 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-19 16:07:37; seed 2; course 1.0 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.52, 'ripple': 2.08, 'wave': 3.84}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_common | 30 | 3/3 (100%) | 0 | 30.9 ± 0.1 | 103 ± 0 | 74.8 ± 0.1 | 77.7 ± 0.2 | 116.3 ± 0.8 | 68.0 ± 0.1 | 3.79 ± 0.02 | 3.02 ± 0.00 | 4.07 ± 0.16 | 2.71 ± 0.14 | 0.95 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.7 ± 2.9 |
+| tripod_max | 100 | 3/3 (100%) | 0 | 102.9 ± 0.0 | 103 ± 0 | 73.8 ± 0.1 | 75.8 ± 0.8 | 109.9 ± 0.9 | 68.1 ± 0.5 | 3.62 ± 0.02 | 3.09 ± 0.02 | 4.46 ± 0.16 | 3.05 ± 0.39 | 0.98 ± 0.01 | 0.00 ± 0.00 | 0.00 ± 0.00 | -1.0 ± 2.2 |
+| ripple_common | 30 | 3/3 (100%) | 0 | 31.5 ± 0.0 | 105 ± 0 | 101.1 ± 0.1 | 103.8 ± 0.1 | 120.7 ± 0.3 | 1.3 ± 0.2 | 4.53 ± 0.00 | 3.78 ± 0.01 | 1.66 ± 0.06 | 2.19 ± 0.10 | 0.88 ± 0.02 | 0.00 ± 0.00 | 0.00 ± 0.00 | 1.3 ± 0.7 |
+| ripple_max | 57 | 3/3 (100%) | 0 | 60.0 ± 0.0 | 105 ± 0 | 99.6 ± 0.2 | 102.4 ± 0.1 | 118.6 ± 0.1 | -4.7 ± 1.4 | 4.39 ± 0.01 | 3.73 ± 0.01 | 1.87 ± 0.04 | 2.81 ± 0.08 | 0.95 ± 0.01 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.7 ± 0.4 |
+| wave_common | 30 | 3/3 (100%) | 0 | 26.1 ± 0.0 | 87 ± 0 | 112.8 ± 0.1 | 114.8 ± 0.1 | 146.2 ± 0.2 | 1.2 ± 0.1 | 5.25 ± 0.00 | 4.27 ± 0.01 | 0.95 ± 0.00 | 0.95 ± 0.04 | 0.89 ± 0.01 | 0.00 ± 0.00 | 0.00 ± 0.00 | 0.3 ± 0.9 |
+| wave_max | 25 | 3/3 (100%) | 0 | 26.1 ± 0.0 | 105 ± 0 | 113.0 ± 0.1 | 115.0 ± 0.1 | 147.9 ± 0.2 | 1.8 ± 0.7 | 5.28 ± 0.00 | 4.29 ± 0.02 | 0.93 ± 0.02 | 0.94 ± 0.04 | 0.88 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 4.1 ± 0.2 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_common | 17% | 11% | 19% | 69% | 100% | 100% |
+| tripod_max | 59% | 43% | 64% | 101% | 100% | 100% |
+| ripple_common | 28% | 18% | 31% | 82% | 100% | 100% |
+| ripple_max | 53% | 45% | 65% | 81% | 100% | 100% |
+| wave_common | 52% | 33% | 58% | 87% | 100% | 100% |
+| wave_max | 52% | 30% | 54% | 86% | 100% | 100% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_common | 43% | 66% | 61% | 0.1% | 0.0% |
+| tripod_max | 43% | 66% | 60% | 0.2% | 0.0% |
+| ripple_common | 39% | 99% | 87% | 5.7% | 1.6% |
+| ripple_max | 36% | 100% | 86% | 9.7% | 1.2% |
+| wave_common | 29% | 99% | 91% | 5.6% | 2.3% |
+| wave_max | 29% | 97% | 93% | 4.8% | 2.5% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] [INFO] [1797672089.229187213] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1797672089.231177355] [controller_manager.pal_statistics]: publish_async_failures_ 18
+
+results: /home/t/49x_Hexapod/ros2_ws/results/walk_1m_stride80 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations

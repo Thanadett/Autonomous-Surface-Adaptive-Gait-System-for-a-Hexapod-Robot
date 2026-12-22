@@ -1,0 +1,159 @@
+=== run_e2 2026-12-19T18:07:28+07:00  plan=gait_ramp build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args= ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=51 slot=none
+GZ_PARTITION=hexapod_32102_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/gait_ramp.yaml --expect-hw hw_v1  ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash 038097930aad, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 3 ladder groups x 3 trials, 0.5 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+tripod_mu080_a10p0_01: OK   [ramp 10 deg] v  102.8 mm/s  SSMmin   77.6 mm  slip   3.1 mm  CoT   1.03  pitch  -6.3 deg  
+tripod_mu080_a10p0_02: OK   [ramp 10 deg] v  102.8 mm/s  SSMmin   77.6 mm  slip   2.6 mm  CoT   1.03  pitch  -6.2 deg  
+tripod_mu080_a10p0_03: OK   [ramp 10 deg] v  102.9 mm/s  SSMmin   77.6 mm  slip   3.2 mm  CoT   1.03  pitch  -6.3 deg  
+tripod_mu080_a20p0_01: OK   [ramp 20 deg] v  100.0 mm/s  SSMmin   58.2 mm  slip   3.0 mm  CoT   0.98  pitch -16.3 deg  
+tripod_mu080_a20p0_02: OK   [ramp 20 deg] v  100.0 mm/s  SSMmin   58.9 mm  slip   3.1 mm  CoT   0.97  pitch -16.2 deg  
+tripod_mu080_a20p0_03: OK   [ramp 20 deg] v   99.9 mm/s  SSMmin   59.5 mm  slip   3.3 mm  CoT   0.98  pitch -16.2 deg  
+tripod_mu080_a30p0_01: OK   [ramp 30 deg] v   94.5 mm/s  SSMmin   37.9 mm  slip   4.8 mm  CoT   0.86  pitch -26.2 deg  
+tripod_mu080_a30p0_02: OK   [ramp 30 deg] v   94.5 mm/s  SSMmin   37.9 mm  slip   4.7 mm  CoT   0.86  pitch -26.2 deg  
+tripod_mu080_a30p0_03: OK   [ramp 30 deg] v   94.5 mm/s  SSMmin   38.2 mm  slip   4.8 mm  CoT   0.86  pitch -26.2 deg  
+tripod_mu080_a35p0_01: OK   [ramp 35 deg] v   93.8 mm/s  SSMmin   25.7 mm  slip   4.8 mm  CoT   0.90  pitch -31.3 deg  
+tripod_mu080_a35p0_02: OK   [ramp 35 deg] v   93.7 mm/s  SSMmin   27.3 mm  slip   5.0 mm  CoT   0.92  pitch -31.2 deg  
+tripod_mu080_a35p0_03: OK   [ramp 35 deg] v   93.7 mm/s  SSMmin   26.8 mm  slip   4.8 mm  CoT   0.90  pitch -31.2 deg  
+tripod_mu080_a40p0_01: SKIP - start check: base 270 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+tripod_mu080_a40p0_01: retry 1/2 after a skip
+tripod_mu080_a40p0_01: SKIP - start check: base 274 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+tripod_mu080_a40p0_01: retry 2/2 after a skip
+tripod_mu080_a40p0_01: SKIP - start check: base 269 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+tripod_mu080_a40p0_02: FAIL [ramp 40 deg] v    0.8 mm/s  SSMmin  -44.8 mm  slip  17.6 mm  CoT  77.88  pitch -52.7 deg  
+tripod_mu080: ladder stops at a40p0 (0/2)
+ripple_mu080_a10p0_01: OK   [ramp 10 deg] v   59.3 mm/s  SSMmin   93.3 mm  slip   1.2 mm  CoT   0.90  pitch  -6.2 deg  
+ripple_mu080_a10p0_02: OK   [ramp 10 deg] v   59.3 mm/s  SSMmin   92.8 mm  slip   1.1 mm  CoT   0.89  pitch  -6.3 deg  
+ripple_mu080_a10p0_03: OK   [ramp 10 deg] v   59.3 mm/s  SSMmin   93.3 mm  slip   1.3 mm  CoT   0.90  pitch  -6.3 deg  
+ripple_mu080_a20p0_01: OK   [ramp 20 deg] v   59.3 mm/s  SSMmin   73.7 mm  slip   1.4 mm  CoT   0.82  pitch -16.3 deg  
+ripple_mu080_a20p0_02: OK   [ramp 20 deg] v   59.3 mm/s  SSMmin   73.7 mm  slip   1.4 mm  CoT   0.83  pitch -16.2 deg  
+ripple_mu080_a20p0_02: remove reply: Service call timed out - checking the world
+ripple_mu080_a20p0_03: OK   [ramp 20 deg] v   59.2 mm/s  SSMmin   72.8 mm  slip   1.4 mm  CoT   0.84  pitch -16.3 deg  
+ripple_mu080_a30p0_01: OK   [ramp 30 deg] v   57.8 mm/s  SSMmin   51.8 mm  slip   1.9 mm  CoT   0.87  pitch -26.2 deg  
+ripple_mu080_a30p0_02: OK   [ramp 30 deg] v   58.0 mm/s  SSMmin   51.9 mm  slip   2.1 mm  CoT   0.87  pitch -26.2 deg  
+ripple_mu080_a30p0_03: OK   [ramp 30 deg] v   58.0 mm/s  SSMmin   51.5 mm  slip   1.9 mm  CoT   0.87  pitch -26.2 deg  
+ripple_mu080_a35p0_01: OK   [ramp 35 deg] v   57.0 mm/s  SSMmin   39.0 mm  slip   2.2 mm  CoT   0.95  pitch -31.3 deg  
+ripple_mu080_a35p0_02: OK   [ramp 35 deg] v   57.1 mm/s  SSMmin   40.1 mm  slip   2.4 mm  CoT   0.95  pitch -31.2 deg  
+ripple_mu080_a35p0_03: OK   [ramp 35 deg] v   57.2 mm/s  SSMmin   38.9 mm  slip   2.2 mm  CoT   0.95  pitch -31.3 deg  
+ripple_mu080_a40p0_01: FAIL [ramp 40 deg] v   -7.5 mm/s  SSMmin  -62.5 mm  slip  18.3 mm  CoT  12.93  pitch -49.7 deg  fall:pitch
+ripple_mu080_a40p0_02: SKIP - start check: base 274 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+ripple_mu080_a40p0_02: retry 1/2 after a skip
+ripple_mu080_a40p0_02: SKIP - start check: base 274 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+ripple_mu080_a40p0_02: retry 2/2 after a skip
+ripple_mu080_a40p0_02: SKIP - start check: base 272 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+ripple_mu080: ladder stops at a40p0 (0/2)
+wave_mu080_a10p0_01: OK   [ramp 10 deg] v   25.7 mm/s  SSMmin  100.9 mm  slip   0.7 mm  CoT   0.80  pitch  -6.3 deg  
+wave_mu080_a10p0_02: OK   [ramp 10 deg] v   25.7 mm/s  SSMmin  101.1 mm  slip   0.7 mm  CoT   0.80  pitch  -6.3 deg  
+wave_mu080_a10p0_03: OK   [ramp 10 deg] v   25.7 mm/s  SSMmin  100.6 mm  slip   0.7 mm  CoT   0.80  pitch  -6.4 deg  
+wave_mu080_a20p0_01: OK   [ramp 20 deg] v   25.7 mm/s  SSMmin   81.1 mm  slip   0.7 mm  CoT   0.79  pitch -16.2 deg  
+wave_mu080_a20p0_02: OK   [ramp 20 deg] v   25.6 mm/s  SSMmin   81.1 mm  slip   0.7 mm  CoT   0.78  pitch -16.2 deg  
+wave_mu080_a20p0_03: OK   [ramp 20 deg] v   25.6 mm/s  SSMmin   80.9 mm  slip   0.7 mm  CoT   0.78  pitch -16.3 deg  
+wave_mu080_a30p0_01: OK   [ramp 30 deg] v   25.4 mm/s  SSMmin   58.2 mm  slip   0.8 mm  CoT   0.82  pitch -26.3 deg  
+wave_mu080_a30p0_02: OK   [ramp 30 deg] v   25.4 mm/s  SSMmin   57.9 mm  slip   0.7 mm  CoT   0.82  pitch -26.3 deg  
+wave_mu080_a30p0_03: OK   [ramp 30 deg] v   25.4 mm/s  SSMmin   57.6 mm  slip   0.7 mm  CoT   0.82  pitch -26.3 deg  
+wave_mu080_a35p0_01: OK   [ramp 35 deg] v   25.2 mm/s  SSMmin   46.6 mm  slip   0.8 mm  CoT   0.92  pitch -31.2 deg  
+wave_mu080_a35p0_02: OK   [ramp 35 deg] v   25.2 mm/s  SSMmin   46.2 mm  slip   0.8 mm  CoT   0.92  pitch -31.2 deg  
+wave_mu080_a35p0_03: OK   [ramp 35 deg] v   25.3 mm/s  SSMmin   46.9 mm  slip   0.8 mm  CoT   0.91  pitch -31.2 deg  
+wave_mu080_a40p0_01: FAIL [ramp 40 deg] v -128.6 mm/s  SSMmin  -42.2 mm  slip  12.3 mm  CoT   0.41  pitch -60.6 deg  fall:pitch
+wave_mu080_a40p0_02: SKIP - start check: base 268 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+wave_mu080_a40p0_02: retry 1/2 after a skip
+wave_mu080_a40p0_02: create reply lost (Service call timed out) but the piece is in the world - continuing
+wave_mu080_a40p0_02: SKIP - start check: base 271 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+wave_mu080_a40p0_02: retry 2/2 after a skip
+wave_mu080_a40p0_02: SKIP - start check: base 270 mm above the ramp 40 deg surface, expected 116 mm (terrain not as planned / bad teleport)
+wave_mu080: ladder stops at a40p0 (0/2)
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-19 18:07:31; seed 2; course 0.5 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 0.95, 'ripple': 1.3, 'wave': 2.4}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_mu080_a10p0 | 103 | 3/3 (100%) | 0 | 102.8 ± 0.0 | 100 ± 0 | 77.6 ± 0.0 | 79.0 ± 0.3 | 109.9 ± 0.9 | 75.8 ± 0.1 | 3.57 ± 0.03 | 3.17 ± 0.01 | 2.99 ± 0.31 | 1.89 ± 0.21 | 1.03 ± 0.00 | 0.16 ± 0.04 | 6.26 ± 0.02 | 0.4 ± 1.6 |
+| tripod_mu080_a20p0 | 103 | 3/3 (100%) | 0 | 100.0 ± 0.1 | 97 ± 0 | 58.9 ± 0.6 | 60.7 ± 0.3 | 91.2 ± 0.8 | 57.0 ± 0.4 | 3.54 ± 0.03 | 3.15 ± 0.01 | 3.13 ± 0.17 | 1.20 ± 0.27 | 0.98 ± 0.01 | 0.41 ± 0.30 | 16.24 ± 0.05 | 0.2 ± 2.0 |
+| tripod_mu080_a30p0 | 103 | 3/3 (100%) | 0 | 94.5 ± 0.0 | 92 ± 0 | 38.0 ± 0.2 | 39.8 ± 0.2 | 67.8 ± 0.2 | 36.4 ± 0.2 | 3.54 ± 0.01 | 3.16 ± 0.00 | 4.76 ± 0.02 | 2.76 ± 0.05 | 0.86 ± 0.00 | 0.45 ± 0.32 | 26.23 ± 0.02 | 0.6 ± 1.5 |
+| tripod_mu080_a35p0 | 103 | 3/3 (100%) | 0 | 93.7 ± 0.1 | 91 ± 0 | 26.6 ± 0.8 | 28.4 ± 0.4 | 55.2 ± 1.1 | 25.1 ± 0.8 | 3.55 ± 0.04 | 3.16 ± 0.01 | 4.88 ± 0.08 | 2.84 ± 0.07 | 0.90 ± 0.01 | 0.89 ± 0.71 | 31.26 ± 0.05 | 0.3 ± 3.1 |
+| tripod_mu080_a40p0 | 103 | 0/1 (0%) | 0 | 0.8 ± 0.0 | 1 ± 0 | -44.8 ± 0.0 | -20.6 ± 0.0 | 7.2 ± 0.0 | -253.9 ± 0.0 | 2.97 ± 0.00 | 1.33 ± 0.00 | 17.59 ± 0.00 | 17.85 ± 0.00 | 77.88 ± 0.00 | 9.55 ± 0.00 | 52.86 ± 0.00 | -12.3 ± 0.0 |
+| ripple_mu080_a10p0 | 56 | 3/3 (100%) | 0 | 59.3 ± 0.0 | 105 ± 0 | 93.1 ± 0.3 | 94.9 ± 0.1 | 113.5 ± 0.5 | -8.2 ± 0.2 | 4.36 ± 0.01 | 3.46 ± 0.01 | 1.21 ± 0.09 | 1.64 ± 0.07 | 0.90 ± 0.01 | 0.23 ± 0.06 | 6.25 ± 0.02 | 0.4 ± 1.1 |
+| ripple_mu080_a20p0 | 56 | 3/3 (100%) | 0 | 59.3 ± 0.0 | 105 ± 0 | 73.4 ± 0.5 | 75.1 ± 0.1 | 106.7 ± 0.6 | 9.0 ± 0.8 | 4.37 ± 0.01 | 3.40 ± 0.01 | 1.41 ± 0.05 | 1.90 ± 0.04 | 0.83 ± 0.01 | 0.43 ± 0.17 | 16.28 ± 0.05 | 1.2 ± 1.6 |
+| ripple_mu080_a30p0 | 56 | 3/3 (100%) | 0 | 57.9 ± 0.1 | 103 ± 0 | 51.7 ± 0.2 | 53.2 ± 0.3 | 91.3 ± 1.0 | 20.8 ± 0.9 | 4.36 ± 0.01 | 3.36 ± 0.00 | 1.98 ± 0.09 | 1.67 ± 0.08 | 0.87 ± 0.00 | 0.38 ± 0.29 | 26.21 ± 0.01 | 1.9 ± 1.4 |
+| ripple_mu080_a35p0 | 56 | 3/3 (100%) | 0 | 57.1 ± 0.1 | 101 ± 0 | 39.4 ± 0.7 | 41.1 ± 0.1 | 76.9 ± 1.1 | 26.4 ± 1.1 | 4.36 ± 0.01 | 3.32 ± 0.02 | 2.29 ± 0.10 | 1.61 ± 0.03 | 0.95 ± 0.00 | 1.05 ± 0.62 | 31.27 ± 0.05 | 2.0 ± 1.6 |
+| ripple_mu080_a40p0 | 56 | 0/1 (0%) | 1 (pitch) | -7.5 ± 0.0 | -13 ± 0 | -62.5 ± 0.0 | -44.5 ± 0.0 | 9.2 ± 0.0 | -249.0 ± 0.0 | 3.12 ± 0.00 | 1.89 ± 0.00 | 18.33 ± 0.00 | 19.46 ± 0.00 | 12.93 ± 0.00 | 8.93 ± 0.00 | 50.21 ± 0.00 | -52.0 ± 0.0 |
+| wave_mu080_a10p0 | 24 | 3/3 (100%) | 0 | 25.7 ± 0.0 | 105 ± 0 | 100.9 ± 0.2 | 102.3 ± 0.1 | 144.9 ± 0.6 | -1.5 ± 1.0 | 5.30 ± 0.00 | 4.07 ± 0.00 | 0.71 ± 0.03 | 0.87 ± 0.04 | 0.80 ± 0.00 | 0.34 ± 0.13 | 6.33 ± 0.04 | 0.8 ± 1.0 |
+| wave_mu080_a20p0 | 24 | 3/3 (100%) | 0 | 25.6 ± 0.0 | 105 ± 0 | 81.0 ± 0.1 | 82.5 ± 0.1 | 134.8 ± 0.4 | 6.8 ± 1.6 | 5.30 ± 0.00 | 4.02 ± 0.02 | 0.69 ± 0.03 | 0.79 ± 0.06 | 0.78 ± 0.00 | 0.31 ± 0.06 | 16.26 ± 0.02 | 2.0 ± 0.2 |
+| wave_mu080_a30p0 | 24 | 3/3 (100%) | 0 | 25.4 ± 0.0 | 104 ± 0 | 57.9 ± 0.3 | 59.6 ± 0.2 | 113.6 ± 1.3 | 18.0 ± 1.0 | 5.30 ± 0.00 | 3.99 ± 0.03 | 0.75 ± 0.00 | 0.71 ± 0.03 | 0.82 ± 0.00 | 1.04 ± 0.18 | 26.29 ± 0.03 | 2.1 ± 0.5 |
+| wave_mu080_a35p0 | 24 | 3/3 (100%) | 0 | 25.2 ± 0.0 | 103 ± 0 | 46.6 ± 0.3 | 47.8 ± 0.0 | 98.1 ± 0.5 | 25.3 ± 0.5 | 5.30 ± 0.00 | 3.99 ± 0.02 | 0.79 ± 0.00 | 0.59 ± 0.04 | 0.92 ± 0.01 | 0.69 ± 0.39 | 31.22 ± 0.02 | 4.3 ± 1.6 |
+| wave_mu080_a40p0 | 24 | 0/1 (0%) | 1 (pitch) | -128.6 ± 0.0 | -525 ± 0 | -42.2 ± 0.0 | -37.7 ± 0.0 | -9.7 ± 0.0 | -177.5 ± 0.0 | 2.40 ± 0.00 | 0.67 ± 0.00 | 12.30 ± 0.00 | 14.19 ± 0.00 | 0.41 ± 0.00 | 8.66 ± 0.00 | 60.95 ± 0.00 | -21.1 ± 0.0 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_mu080_a10p0 | 54% | 62% | 70% | 39% | 70% | 89% |
+| tripod_mu080_a20p0 | 54% | 62% | 69% | 55% | 96% | 99% |
+| tripod_mu080_a30p0 | 54% | 61% | 69% | 34% | 85% | 97% |
+| tripod_mu080_a35p0 | 54% | 62% | 70% | 49% | 91% | 78% |
+| tripod_mu080_a40p0 | 100% | 100% | 100% | 104% | 104% | 103% |
+| ripple_mu080_a10p0 | 51% | 65% | 70% | 82% | 100% | 100% |
+| ripple_mu080_a20p0 | 52% | 66% | 70% | 62% | 100% | 100% |
+| ripple_mu080_a30p0 | 51% | 66% | 70% | 95% | 100% | 100% |
+| ripple_mu080_a35p0 | 51% | 65% | 70% | 55% | 100% | 100% |
+| ripple_mu080_a40p0 | 79% | 100% | 143% | 102% | 103% | 104% |
+| wave_mu080_a10p0 | 50% | 36% | 57% | 71% | 100% | 100% |
+| wave_mu080_a20p0 | 49% | 36% | 57% | 40% | 100% | 100% |
+| wave_mu080_a30p0 | 49% | 37% | 56% | 63% | 97% | 97% |
+| wave_mu080_a35p0 | 48% | 36% | 56% | 73% | 100% | 100% |
+| wave_mu080_a40p0 | 48% | 33% | 62% | 100% | 57% | 101% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_mu080_a10p0 | 37% | 60% | 64% | 0.0% | 0.0% |
+| tripod_mu080_a20p0 | 24% | 60% | 70% | 0.0% | 0.1% |
+| tripod_mu080_a30p0 | 20% | 65% | 58% | 0.0% | 0.0% |
+| tripod_mu080_a35p0 | 27% | 69% | 58% | 0.0% | 0.0% |
+| tripod_mu080_a40p0 | 97% | 62% | 101% | 2.3% | 25.0% |
+| ripple_mu080_a10p0 | 34% | 58% | 71% | 0.8% | 0.2% |
+| ripple_mu080_a20p0 | 22% | 56% | 64% | 0.1% | 0.1% |
+| ripple_mu080_a30p0 | 27% | 50% | 59% | 0.3% | 0.3% |
+| ripple_mu080_a35p0 | 31% | 46% | 53% | 0.0% | 0.0% |
+| ripple_mu080_a40p0 | 61% | 58% | 100% | 1.9% | 20.2% |
+| wave_mu080_a10p0 | 18% | 93% | 82% | 2.0% | 1.0% |
+| wave_mu080_a20p0 | 22% | 70% | 71% | 0.0% | 0.0% |
+| wave_mu080_a30p0 | 29% | 56% | 61% | 0.0% | 0.0% |
+| wave_mu080_a35p0 | 37% | 50% | 57% | 0.0% | 0.0% |
+| wave_mu080_a40p0 | 100% | 47% | 99% | 0.0% | 9.4% |
+
+## Ramp ladder: successes / trials per ramp angle (climb = at least 2/3; the first failing angle stops the ladder)
+
+| Group | 10° | 20° | 30° | 35° | 40° | Steepest climbed | First failed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| tripod_mu080 | 3/3 | 3/3 | 3/3 | 3/3 | 0/1 | 35.0° | 40° |
+| ripple_mu080 | 3/3 | 3/3 | 3/3 | 3/3 | 0/1 | 35.0° | 40° |
+| wave_mu080 | 3/3 | 3/3 | 3/3 | 3/3 | 0/1 | 35.0° | 40° |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[locomotion_node-7] [0m[INFO] [1797678459.459210187] [locomotion_node]: CAD gait ready (ik_solv[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[locomotion_node-7] Traceback (most recent call last):
+[locomotion_node-7]     raise handler.exception()
+[locomotion_node-7] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[gazebo-1] [INFO] [1797679603.332883920] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1797679603.334850362] [controller_manager.pal_statistics]: publish_async_failures_ 22
+[state_estimator_node-5] Traceback (most recent call last):
+[state_estimator_node-5] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[ERROR] [locomotion_node-7]: process has died [pid 32431, exit code 1, cmd '/home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/lib/hexapod_locomotion/locomotion_node --ros-args --params-file /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --params-file /tmp/launch_params_8y6kys2g --params-file /tmp/launch_params_patwlder'].
+[ERROR] [state_estimator_node-5]: process has died [pid 32429, exit code 1, cmd '/home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_state_estimation/lib/hexapod_state_estimation/state_estimator_node --ros-args --params-file /tmp/launch_params_ghkyxvvo'].
+
+results: /home/t/49x_Hexapod/ros2_ws/results/gait_ramp_stride50 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations

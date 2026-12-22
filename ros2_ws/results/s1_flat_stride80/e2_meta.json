@@ -1,0 +1,91 @@
+{
+  "generated": "2026-12-19 16:04:14",
+  "seed": 2,
+  "n": 1,
+  "distance_m": 2.0,
+  "plan": {
+    "n": 3,
+    "distance_m": 2.0,
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "gaits": [
+      "tripod",
+      "ripple",
+      "wave"
+    ],
+    "speeds": {
+      "common": 0.025,
+      "max": {
+        "tripod": 0.1,
+        "ripple": 0.057,
+        "wave": 0.025
+      }
+    },
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 2.0,
+    "name": "s1_flat"
+  },
+  "cycle_times_s": {
+    "tripod": 1.52,
+    "ripple": 2.08,
+    "wave": 3.84
+  },
+  "conditions": [
+    {
+      "gait": "tripod",
+      "speed": 0.025,
+      "label": "common",
+      "name": "tripod_common"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.1,
+      "label": "max",
+      "name": "tripod_max"
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_21286_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "b08ddde+",
+  "hw_hash": "4db9d3b3cb3c"
+}

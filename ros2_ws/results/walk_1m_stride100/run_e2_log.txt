@@ -1,0 +1,66 @@
+=== run_e2 2026-12-19T17:05:58+07:00  plan=walk_1m build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args= ===
+ROS_DOMAIN_ID=69 slot=none
+GZ_PARTITION=hexapod_25958_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/walk_1m.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_stride100.yaml --expect-hw hw_v1  ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash afd3927c4dab, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 6 conditions x 3 trials, 1.0 m; camera snapshots off
+tripod_common_01: OK   [flat] v   30.7 mm/s  SSMmin   67.6 mm  slip   5.3 mm  CoT   0.94  pitch   0.0 deg  
+tripod_max_01: OK   [flat] v  102.8 mm/s  SSMmin   66.0 mm  slip   5.1 mm  CoT   0.97  pitch   0.0 deg  
+ripple_common_01: OK   [flat] v   31.5 mm/s  SSMmin  100.7 mm  slip   1.6 mm  CoT   0.87  pitch   0.0 deg  
+ripple_max_01: OK   [flat] v   59.9 mm/s  SSMmin   98.7 mm  slip   2.5 mm  CoT   0.96  pitch   0.0 deg  
+wave_common_01: OK   [flat] v   26.1 mm/s  SSMmin  115.2 mm  slip   1.0 mm  CoT   0.90  pitch   0.0 deg  
+wave_max_01: OK   [flat] v   26.0 mm/s  SSMmin  115.6 mm  slip   1.1 mm  CoT   0.90  pitch   0.0 deg  
+tripod_common_02: OK   [flat] v   30.9 mm/s  SSMmin   67.5 mm  slip   4.7 mm  CoT   0.94  pitch   0.0 deg  
+tripod_max_02: OK   [flat] v  102.8 mm/s  SSMmin   65.4 mm  slip   4.9 mm  CoT   0.97  pitch   0.0 deg  
+ripple_common_02: OK   [flat] v   31.5 mm/s  SSMmin  100.6 mm  slip   1.7 mm  CoT   0.89  pitch   0.0 deg  
+ripple_max_02: OK   [flat] v   60.0 mm/s  SSMmin   98.8 mm  slip   2.7 mm  CoT   0.95  pitch   0.0 deg  
+wave_common_02: OK   [flat] v   26.1 mm/s  SSMmin  115.3 mm  slip   1.0 mm  CoT   0.90  pitch   0.0 deg  
+wave_max_02: OK   [flat] v   26.1 mm/s  SSMmin  115.4 mm  slip   1.0 mm  CoT   0.89  pitch   0.0 deg  
+tripod_common_03: OK   [flat] v   31.0 mm/s  SSMmin   67.4 mm  slip   4.7 mm  CoT   0.94  pitch   0.0 deg  
+tripod_max_03: OK   [flat] v  102.8 mm/s  SSMmin   66.1 mm  slip   5.1 mm  CoT   0.97  pitch   0.0 deg  
+ripple_common_03: OK   [flat] v   31.4 mm/s  SSMmin  100.5 mm  slip   1.6 mm  CoT   0.86  pitch   0.0 deg  
+ripple_max_03: OK   [flat] v   60.0 mm/s  SSMmin   98.7 mm  slip   2.5 mm  CoT   0.94  pitch   0.0 deg  
+wave_common_03: OK   [flat] v   26.1 mm/s  SSMmin  115.4 mm  slip   1.1 mm  CoT   0.91  pitch   0.0 deg  
+wave_max_03: OK   [flat] v   26.1 mm/s  SSMmin  115.5 mm  slip   1.0 mm  CoT   0.89  pitch   0.0 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-19 17:06:01; seed 2; course 1.0 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.9, 'ripple': 2.6, 'wave': 4.8}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_common | 30 | 3/3 (100%) | 0 | 30.9 ± 0.2 | 103 ± 1 | 67.5 ± 0.1 | 71.1 ± 0.1 | 112.8 ± 1.0 | 59.2 ± 0.0 | 3.80 ± 0.03 | 3.02 ± 0.00 | 4.89 ± 0.35 | 3.16 ± 0.03 | 0.94 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 1.2 ± 3.2 |
+| tripod_max | 100 | 3/3 (100%) | 0 | 102.8 ± 0.0 | 103 ± 0 | 65.8 ± 0.4 | 68.6 ± 0.4 | 105.2 ± 1.2 | 59.3 ± 0.6 | 3.61 ± 0.04 | 3.06 ± 0.00 | 5.05 ± 0.10 | 3.33 ± 0.19 | 0.97 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 1.3 ± 3.5 |
+| ripple_common | 30 | 3/3 (100%) | 0 | 31.5 ± 0.0 | 105 ± 0 | 100.6 ± 0.1 | 104.0 ± 0.2 | 122.4 ± 0.2 | 1.4 ± 0.1 | 4.54 ± 0.00 | 3.78 ± 0.02 | 1.66 ± 0.06 | 2.20 ± 0.12 | 0.87 ± 0.01 | 0.00 ± 0.00 | 0.00 ± 0.00 | -0.5 ± 1.2 |
+| ripple_max | 57 | 3/3 (100%) | 0 | 60.0 ± 0.0 | 105 ± 0 | 98.7 ± 0.1 | 102.4 ± 0.2 | 120.3 ± 0.2 | -0.7 ± 3.2 | 4.40 ± 0.01 | 3.77 ± 0.01 | 2.53 ± 0.12 | 3.92 ± 0.05 | 0.95 ± 0.01 | 0.00 ± 0.00 | 0.00 ± 0.00 | 2.9 ± 0.3 |
+| wave_common | 30 | 3/3 (100%) | 0 | 26.1 ± 0.0 | 87 ± 0 | 115.3 ± 0.1 | 117.6 ± 0.1 | 147.6 ± 0.7 | 1.4 ± 0.4 | 5.27 ± 0.01 | 4.32 ± 0.02 | 1.02 ± 0.03 | 0.98 ± 0.02 | 0.91 ± 0.01 | 0.00 ± 0.00 | 0.00 ± 0.00 | 1.8 ± 4.2 |
+| wave_max | 25 | 3/3 (100%) | 0 | 26.1 ± 0.0 | 104 ± 0 | 115.5 ± 0.1 | 117.9 ± 0.2 | 149.1 ± 0.9 | 2.0 ± 0.9 | 5.29 ± 0.01 | 4.32 ± 0.01 | 1.04 ± 0.05 | 0.95 ± 0.03 | 0.89 ± 0.00 | 0.00 ± 0.00 | 0.00 ± 0.00 | 6.3 ± 1.5 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_common | 17% | 10% | 20% | 69% | 100% | 100% |
+| tripod_max | 55% | 39% | 63% | 75% | 100% | 100% |
+| ripple_common | 28% | 16% | 30% | 61% | 100% | 100% |
+| ripple_max | 52% | 40% | 61% | 82% | 100% | 100% |
+| wave_common | 51% | 33% | 56% | 89% | 100% | 100% |
+| wave_max | 51% | 28% | 54% | 89% | 100% | 100% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_common | 43% | 69% | 63% | 0.0% | 0.0% |
+| tripod_max | 43% | 69% | 62% | 0.1% | 0.1% |
+| ripple_common | 37% | 98% | 85% | 5.4% | 1.1% |
+| ripple_max | 37% | 100% | 86% | 7.1% | 1.3% |
+| wave_common | 32% | 98% | 91% | 4.9% | 2.0% |
+| wave_max | 33% | 97% | 91% | 4.3% | 2.3% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+
+results: /home/t/49x_Hexapod/ros2_ws/results/walk_1m_stride100 (exit 0)

@@ -1,0 +1,28 @@
+{
+ "100": {
+  "speed_cmd_mm_s": 100.0,
+  "speed_mm_s": 102.78339582957854,
+  "drift_mm": 0.21877013250426458,
+  "coxa_swing_deg": {
+   "front_left": 16.6,
+   "middle_left": 22.9,
+   "rear_left": 16.6,
+   "front_right": 16.6,
+   "middle_right": 22.9,
+   "rear_right": 16.6
+  }
+ },
+ "30": {
+  "speed_cmd_mm_s": 30.0,
+  "speed_mm_s": 30.860101297817156,
+  "drift_mm": 0.13506122485096306,
+  "coxa_swing_deg": {
+   "front_left": 4.9,
+   "middle_left": 7.0,
+   "rear_left": 4.9,
+   "front_right": 4.9,
+   "middle_right": 7.0,
+   "rear_right": 4.9
+  }
+ }
+}

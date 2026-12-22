@@ -1,0 +1,89 @@
+=== run_e2 2026-12-19T19:20:44+07:00  plan=p1_sens build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v2_est override=none step=world args= ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=53 slot=none
+GZ_PARTITION=hexapod_46723_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p1_sens.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --expect-hw hw_v2_est  ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v2_est (hash 2cf525694369, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 9 conditions x 3 trials, 0.5 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+tripod_flat_mu080_s20_01: OK   [patch mu=0.8] v  143.9 mm/s  SSMmin   72.6 mm  slip   4.2 mm  CoT   1.03  pitch   0.4 deg  
+tripod_r20_mu080_s20_01: OK   [ramp 20 deg] v  141.3 mm/s  SSMmin   47.1 mm  slip   5.2 mm  CoT   0.97  pitch -16.6 deg  
+tripod_r35_mu080_s20_01: OK   [ramp 35 deg] v  126.5 mm/s  SSMmin   15.9 mm  slip  10.5 mm  CoT   0.96  pitch -31.6 deg  
+ripple_flat_mu080_s20_01: OK   [patch mu=0.8] v   82.8 mm/s  SSMmin  102.7 mm  slip   2.3 mm  CoT   1.08  pitch  -0.4 deg  
+ripple_r20_mu080_s20_01: OK   [ramp 20 deg] v   82.7 mm/s  SSMmin   74.0 mm  slip   2.0 mm  CoT   0.85  pitch -16.6 deg  
+ripple_r35_mu080_s20_01: OK   [ramp 35 deg] v   79.1 mm/s  SSMmin   39.9 mm  slip   3.2 mm  CoT   0.97  pitch -31.6 deg  
+wave_flat_mu080_s20_01: OK   [patch mu=0.8] v   35.2 mm/s  SSMmin  117.8 mm  slip   1.2 mm  CoT   1.06  pitch  -0.2 deg  
+wave_r20_mu080_s20_01: OK   [ramp 20 deg] v   34.9 mm/s  SSMmin   87.9 mm  slip   1.4 mm  CoT   0.88  pitch -16.7 deg  
+wave_r35_mu080_s20_01: OK   [ramp 35 deg] v   34.0 mm/s  SSMmin   52.4 mm  slip   2.5 mm  CoT   1.08  pitch -31.6 deg  
+tripod_flat_mu080_s20_02: OK   [patch mu=0.8] v  144.5 mm/s  SSMmin   73.8 mm  slip   5.8 mm  CoT   1.03  pitch  -0.0 deg  
+tripod_r20_mu080_s20_02: OK   [ramp 20 deg] v  143.5 mm/s  SSMmin   47.3 mm  slip  10.7 mm  CoT   0.96  pitch -16.7 deg  
+tripod_r35_mu080_s20_02: OK   [ramp 35 deg] v  129.8 mm/s  SSMmin   15.9 mm  slip   9.6 mm  CoT   0.92  pitch -31.7 deg  
+ripple_flat_mu080_s20_02: OK   [patch mu=0.8] v   82.7 mm/s  SSMmin  103.6 mm  slip   7.1 mm  CoT   1.21  pitch  -0.4 deg  
+ripple_r20_mu080_s20_02: OK   [ramp 20 deg] v   82.6 mm/s  SSMmin   74.2 mm  slip   2.1 mm  CoT   0.87  pitch -16.6 deg  
+ripple_r35_mu080_s20_02: OK   [ramp 35 deg] v   79.4 mm/s  SSMmin   40.4 mm  slip   8.2 mm  CoT   1.01  pitch -31.6 deg  
+wave_flat_mu080_s20_02: OK   [patch mu=0.8] v   35.1 mm/s  SSMmin  117.3 mm  slip   1.2 mm  CoT   1.11  pitch  -0.2 deg  
+wave_r20_mu080_s20_02: OK   [ramp 20 deg] v   34.9 mm/s  SSMmin   87.3 mm  slip   1.2 mm  CoT   0.87  pitch -16.7 deg  
+wave_r35_mu080_s20_02: OK   [ramp 35 deg] v   34.2 mm/s  SSMmin   51.7 mm  slip   1.9 mm  CoT   0.99  pitch -31.7 deg  
+tripod_flat_mu080_s20_03: OK   [patch mu=0.8] v  144.8 mm/s  SSMmin   73.2 mm  slip   6.5 mm  CoT   1.04  pitch  -0.1 deg  
+tripod_r20_mu080_s20_03: OK   [ramp 20 deg] v  141.9 mm/s  SSMmin   46.2 mm  slip   5.1 mm  CoT   0.95  pitch -16.7 deg  
+tripod_r35_mu080_s20_03: OK   [ramp 35 deg] v  128.5 mm/s  SSMmin   17.0 mm  slip  12.1 mm  CoT   0.95  pitch -31.6 deg  
+ripple_flat_mu080_s20_03: OK   [patch mu=0.8] v   82.8 mm/s  SSMmin  103.0 mm  slip   2.3 mm  CoT   1.08  pitch  -0.6 deg  
+ripple_r20_mu080_s20_03: OK   [ramp 20 deg] v   82.2 mm/s  SSMmin   74.0 mm  slip  31.8 mm  CoT   0.93  pitch -16.6 deg  
+ripple_r35_mu080_s20_03: OK   [ramp 35 deg] v   80.4 mm/s  SSMmin   39.0 mm  slip   3.2 mm  CoT   0.96  pitch -31.7 deg  
+wave_flat_mu080_s20_03: OK   [patch mu=0.8] v   35.2 mm/s  SSMmin  117.5 mm  slip   1.9 mm  CoT   1.07  pitch  -0.2 deg  
+wave_r20_mu080_s20_03: OK   [ramp 20 deg] v   34.9 mm/s  SSMmin   88.3 mm  slip   1.0 mm  CoT   0.88  pitch -16.6 deg  
+wave_r35_mu080_s20_03: create reply lost (Service call timed out) but the piece is in the world - continuing
+wave_r35_mu080_s20_03: OK   [ramp 35 deg] v   34.1 mm/s  SSMmin   50.8 mm  slip   1.5 mm  CoT   0.99  pitch -31.7 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-19 19:20:53; seed 2; course 0.5 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_flat_mu080_s20 | 141 | 3/3 (100%) | 0 | 144.4 ± 0.5 | 102 ± 0 | 73.2 ± 0.6 | 76.8 ± 0.6 | 115.0 ± 3.0 | 67.6 ± 0.8 | 3.67 ± 0.09 | 3.21 ± 0.07 | 5.51 ± 1.17 | 4.29 ± 1.66 | 1.03 ± 0.01 | 0.12 ± 0.05 | 0.24 ± 0.19 | -0.2 ± 0.2 |
+| tripod_r20_mu080_s20 | 141 | 3/3 (100%) | 0 | 142.2 ± 1.1 | 101 ± 1 | 46.9 ± 0.6 | 50.4 ± 1.4 | 96.1 ± 3.3 | 42.7 ± 0.7 | 3.65 ± 0.10 | 3.26 ± 0.13 | 6.97 ± 3.20 | 4.32 ± 4.67 | 0.96 ± 0.01 | 0.48 ± 0.16 | 16.66 ± 0.02 | -0.0 ± 3.0 |
+| tripod_r35_mu080_s20 | 141 | 3/3 (100%) | 0 | 128.3 ± 1.7 | 91 ± 1 | 16.3 ± 0.6 | 19.9 ± 0.3 | 59.7 ± 0.5 | 13.2 ± 0.4 | 3.61 ± 0.04 | 3.20 ± 0.10 | 10.72 ± 1.24 | 7.46 ± 1.80 | 0.94 ± 0.02 | 0.66 ± 0.20 | 31.64 ± 0.02 | 1.2 ± 3.7 |
+| ripple_flat_mu080_s20 | 79 | 3/3 (100%) | 0 | 82.7 ± 0.1 | 105 ± 0 | 103.1 ± 0.4 | 105.9 ± 0.6 | 124.3 ± 2.1 | -7.2 ± 0.7 | 4.43 ± 0.07 | 3.85 ± 0.18 | 3.87 ± 2.77 | 4.94 ± 2.79 | 1.12 ± 0.08 | 0.47 ± 0.12 | 0.51 ± 0.09 | -1.5 ± 2.1 |
+| ripple_r20_mu080_s20 | 79 | 3/3 (100%) | 0 | 82.5 ± 0.3 | 105 ± 0 | 74.1 ± 0.2 | 77.4 ± 0.5 | 118.0 ± 7.4 | 2.4 ± 0.3 | 4.52 ± 0.25 | 3.67 ± 0.46 | 11.98 ± 17.19 | 13.44 ± 17.01 | 0.88 ± 0.04 | 0.17 ± 0.16 | 16.63 ± 0.01 | -1.5 ± 1.2 |
+| ripple_r35_mu080_s20 | 79 | 3/3 (100%) | 0 | 79.6 ± 0.7 | 101 ± 1 | 39.8 ± 0.7 | 42.7 ± 0.3 | 84.2 ± 2.3 | 18.1 ± 0.8 | 4.42 ± 0.06 | 3.44 ± 0.17 | 4.87 ± 2.89 | 4.68 ± 3.18 | 0.98 ± 0.03 | 1.14 ± 0.56 | 31.65 ± 0.03 | 0.8 ± 0.6 |
+| wave_flat_mu080_s20 | 34 | 3/3 (100%) | 0 | 35.1 ± 0.0 | 105 ± 0 | 117.5 ± 0.2 | 120.2 ± 0.2 | 149.5 ± 0.3 | 1.4 ± 1.5 | 5.20 ± 0.01 | 4.36 ± 0.07 | 1.42 ± 0.39 | 1.49 ± 0.35 | 1.08 ± 0.03 | 0.30 ± 0.07 | 0.24 ± 0.01 | 1.1 ± 1.2 |
+| wave_r20_mu080_s20 | 34 | 3/3 (100%) | 0 | 34.9 ± 0.0 | 104 ± 0 | 87.8 ± 0.5 | 90.2 ± 0.1 | 138.4 ± 0.3 | 2.3 ± 2.4 | 5.19 ± 0.00 | 4.32 ± 0.03 | 1.21 ± 0.17 | 1.06 ± 0.13 | 0.88 ± 0.01 | 0.55 ± 0.44 | 16.67 ± 0.04 | 2.9 ± 0.6 |
+| wave_r35_mu080_s20 | 34 | 3/3 (100%) | 0 | 34.1 ± 0.1 | 102 ± 0 | 51.6 ± 0.8 | 54.2 ± 0.2 | 102.2 ± 0.5 | 18.4 ± 3.1 | 5.21 ± 0.03 | 4.31 ± 0.08 | 1.97 ± 0.50 | 1.36 ± 0.51 | 1.02 ± 0.05 | 1.05 ± 0.92 | 31.66 ± 0.04 | 2.9 ± 2.3 |
+
+Peak joint speed / torque in % of the servo limit (4.13 rad/s, 3.37 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_flat_mu080_s20 | 59% | 78% | 100% | 101% | 100% | 99% |
+| tripod_r20_mu080_s20 | 57% | 72% | 100% | 101% | 100% | 99% |
+| tripod_r35_mu080_s20 | 59% | 68% | 84% | 57% | 100% | 86% |
+| ripple_flat_mu080_s20 | 51% | 68% | 91% | 101% | 101% | 101% |
+| ripple_r20_mu080_s20 | 65% | 71% | 100% | 69% | 100% | 100% |
+| ripple_r35_mu080_s20 | 53% | 74% | 93% | 67% | 100% | 100% |
+| wave_flat_mu080_s20 | 55% | 77% | 100% | 100% | 100% | 100% |
+| wave_r20_mu080_s20 | 59% | 72% | 100% | 78% | 100% | 100% |
+| wave_r35_mu080_s20 | 61% | 82% | 100% | 79% | 100% | 100% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_flat_mu080_s20 | 45% | 70% | 60% | 0.3% | 0.0% |
+| tripod_r20_mu080_s20 | 24% | 67% | 74% | 0.1% | 0.2% |
+| tripod_r35_mu080_s20 | 32% | 72% | 61% | 0.0% | 0.0% |
+| ripple_flat_mu080_s20 | 28% | 100% | 89% | 10.1% | 1.2% |
+| ripple_r20_mu080_s20 | 21% | 75% | 69% | 0.1% | 0.1% |
+| ripple_r35_mu080_s20 | 33% | 51% | 54% | 0.1% | 0.1% |
+| wave_flat_mu080_s20 | 30% | 99% | 91% | 6.1% | 2.6% |
+| wave_r20_mu080_s20 | 23% | 84% | 78% | 0.2% | 0.0% |
+| wave_r35_mu080_s20 | 38% | 62% | 59% | 0.0% | 0.0% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p1_sens_hw_v2_est_v2 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations
