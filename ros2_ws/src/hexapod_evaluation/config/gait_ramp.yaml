@@ -1,0 +1,24 @@
+# Ramps at mu 0.8 (uphill, posture control on), every gait at 98 % of its own top speed (19 Dec 2026): gait.yaml vs gait_fast90.yaml
+#   bash scripts/run_e2.sh --real --headless --tag stride50 --plan gait_ramp
+#   bash scripts/run_e2.sh --real --headless --gait-config gait_fast90.yaml --tag fast90 --plan gait_ramp
+gait_ramp:
+  n: 3
+  distance_m: 0.5
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  nominal_posture: [0.100, 0.020]
+  speeds: {common: 1.0}      # never reached: the top speed of the gait config applies
+  ramp_ladder:
+    mu: [0.8]
+    angles_deg: [10, 20, 30, 35, 40]   # S2 at 25 mm/s: every gait passed 35, failed 40
+    posture_control: true
+    min_success: 2
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

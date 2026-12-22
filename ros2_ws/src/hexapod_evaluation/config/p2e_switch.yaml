@@ -1,0 +1,28 @@
+# P2 (e) of the simulation plan (19 Dec 2026), H3b: when to switch the gait at a terrain boundary.
+# Outcomes fixed beforehand: success first; then the lowest SSM in the 1 m around the boundary;
+# then the time over the course. 4 boundaries x 5 timings x n 5 = 100.
+p2e_switch:
+  mode: switch
+  n: 5
+  distance_m: 1.0
+  stall_s: 15.0
+  posture_control: true
+  nominal_posture: [0.100, 0.030]
+  speed_frac: 0.98
+  front_reach_m: 0.20            # front feet ahead of base_link, mid stance (measured in P1)
+  timings: [before, at, after, none, all]
+  transitions:
+    - {name: flat_rough, from: tripod, to: ripple, boundary_m: 0.70, layout: [{flat: 0.70}, {rough: 0.80, min_m: 0.010, amp_m: 0.030, seed: 141}]}
+    - {name: rough_flat, from: ripple, to: tripod, boundary_m: 0.95, layout: [{flat: 0.15}, {rough: 0.80, min_m: 0.010, amp_m: 0.030, seed: 142}, {flat: 0.80}]}
+    - {name: flat_up20, from: tripod, to: ripple, boundary_m: 0.70, end_margin_m: 0.3, layout: [{flat: 0.70}, {ramp: 1.2, deg: 20}]}
+    - {name: down20_flat, from: ripple, to: tripod, boundary_m: 0.846, layout: [{ramp: 0.90, deg: -20}, {flat: 0.80}]}
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

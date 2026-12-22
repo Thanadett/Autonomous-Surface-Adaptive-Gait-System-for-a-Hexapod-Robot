@@ -1,0 +1,20 @@
+# 1 m walking time from a standstill, stride 50 vs 80 mm (19 Dec 2026):
+#   bash scripts/run_e2.sh --real --headless --tag stride50 --plan walk_1m
+#   bash scripts/run_e2.sh --real --headless --gait-config gait_stride80.yaml --tag stride80 --plan walk_1m
+# The stopwatch time (walk command -> 1.00 m, start-off included) comes from samples/:
+#   python3 scripts/walk_time.py results/walk_1m_stride50 results/walk_1m_stride80
+walk_1m:
+  n: 3
+  distance_m: 1.0        # measured after the warm-up, so every trial walks a little over 1 m
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  speeds:
+    common: 0.030        # 30 % of Tripod's top speed = what the teleop starts with (Wave tops out at 0.025)
+    max: {tripod: 0.100, ripple: 0.057, wave: 0.025}
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 2.0

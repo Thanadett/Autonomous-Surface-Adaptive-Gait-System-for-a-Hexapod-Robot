@@ -27,6 +27,7 @@ setup(
             "e1_sim = hexapod_evaluation.e1_sim_node:main",
             "e2_runner = hexapod_evaluation.e2_runner:main",
             "ai_train = hexapod_evaluation.ai_train:main",
+            "ai_sim2real_check = hexapod_evaluation.ai_sim2real_check:main",
             "ai_rescore = hexapod_evaluation.ai_rescore:main",
             "e2_report = hexapod_evaluation.e2_report:main",
             "e2_reevaluate = hexapod_evaluation.e2_reevaluate:main",

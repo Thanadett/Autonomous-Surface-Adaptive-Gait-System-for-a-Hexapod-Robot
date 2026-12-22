@@ -1,0 +1,89 @@
+# P2 (a) (c) (d) of the simulation plan (19 Dec 2026), gait_fast90, depth camera on: the training /
+# prediction data set of the long-stride gait. (The old ai_collect set belongs to the 50 mm gait.)
+#   bash scripts/run_plan_parallel.sh p2_data 4 gait_fast90.yaml fast90 --ai
+# Seeds 101-133 only; evaluation courses (P4) use other seeds.
+p2_data:
+  ai: true
+  stall_s: 15.0
+  mode: collect
+  actions_per_terrain: 12        # (d) Latin hypercube over gait x body x step x speed
+  action_seed: 19
+  n: 1
+  posture_control: true
+  terrains:
+    - {type: patch, mu: 0.4}
+    - {type: patch, mu: 0.6}
+    - {type: patch, mu: 0.8}
+    - {type: patch, mu: 1.0}
+    - {type: ramp, angle_deg: 10, mu: 0.5}
+    - {type: ramp, angle_deg: 20, mu: 0.5}
+    - {type: ramp, angle_deg: 10, mu: 0.8}
+    - {type: ramp, angle_deg: 20, mu: 0.8}
+    - {type: ramp, angle_deg: 30, mu: 0.8}
+    - {type: ramp, angle_deg: 35, mu: 0.8}
+    - {type: ramp, angle_deg: 20, mu: 1.0}
+    - {type: ramp, angle_deg: 30, mu: 1.0}
+    - {type: ramp, angle_deg: 40, mu: 1.0}
+    - {type: ramp, direction: down, angle_deg: 10, mu: 0.5}
+    - {type: ramp, direction: down, angle_deg: 20, mu: 0.5}
+    - {type: ramp, direction: down, angle_deg: 10, mu: 0.8}
+    - {type: ramp, direction: down, angle_deg: 20, mu: 0.8}
+    - {type: ramp, direction: down, angle_deg: 30, mu: 0.8}
+    - {type: ramp, direction: down, angle_deg: 35, mu: 0.8}
+    - {type: ramp, direction: down, angle_deg: 20, mu: 1.0}
+    - {type: ramp, direction: down, angle_deg: 30, mu: 1.0}
+    - {type: ramp, direction: down, angle_deg: 40, mu: 1.0}
+    - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 131}
+    - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 132}
+    - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 133}
+  posture_grid:
+    # (a) flat ground: body x step x speed x gait, twice (body 85 / step 35 mm is out of reach)
+    - terrain: {type: patch, mu: 0.8}
+      postures: [[0.085, 0.015], [0.085, 0.02], [0.085, 0.03], [0.1, 0.015], [0.1, 0.02], [0.1, 0.03], [0.1, 0.035], [0.115, 0.015], [0.115, 0.02], [0.115, 0.03], [0.115, 0.035], [0.135, 0.015], [0.135, 0.02], [0.135, 0.03], [0.135, 0.035]]
+      speed_fracs: [0.50, 1.00]
+      repeats: [1, 2]
+    # (c) rough ground: 10 layouts x blocks up to 20 / 30 / 40 mm
+    - terrains:
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 101}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 102}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 103}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 104}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 105}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 106}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 107}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 108}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 109}
+        - {type: rough, min_m: 0.010, amp_m: 0.02, seed: 110}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 101}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 102}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 103}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 104}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 105}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 106}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 107}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 108}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 109}
+        - {type: rough, min_m: 0.010, amp_m: 0.03, seed: 110}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 101}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 102}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 103}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 104}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 105}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 106}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 107}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 108}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 109}
+        - {type: rough, min_m: 0.010, amp_m: 0.04, seed: 110}
+      postures: [[0.100, 0.020], [0.100, 0.030], [0.115, 0.035]]
+      speed_fracs: [1.00]
+  distance_m: 0.6
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: true
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

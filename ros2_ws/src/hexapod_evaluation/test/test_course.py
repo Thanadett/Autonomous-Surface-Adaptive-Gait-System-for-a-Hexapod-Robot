@@ -31,3 +31,23 @@ def test_course_geometry_and_fall_rule():
     assert fall_reason((x_top + 0.3, 0.0, z_top + 0.1), _quat_pitch(0), 30.0, 0.06, profile=piece["profile"]) is None
     assert fall_reason((x_top + 0.3, 0.0, z_top + 0.03), _quat_pitch(0), 30.0, 0.06,
                        profile=piece["profile"]) == "height"
+
+
+def test_course_starting_on_a_downhill_ramp():
+    c = {"type": "course", "name": "D", "end_margin_m": 0.1, "layout": [{"ramp": 0.9, "deg": -20}, {"flat": 0.8}]}
+    piece = sc.terrain(c, (0.0, 0.0), "scn_d")
+    assert piece["slope_deg"] == -20.0 and piece["metric_slope_deg"] == 0.0
+    run = 0.9 * math.cos(math.radians(20))
+    assert math.isclose(piece["ground_point"][2], 0.9 * math.sin(math.radians(20)))
+    assert math.isclose(piece["course_length_m"], run + 0.8 - 0.1)
+    slope, ground = local_plane(piece["profile"], 0.3)
+    assert math.isclose(slope, -20.0)
+    assert local_plane(piece["profile"], run + 0.2)[0] == 0.0
+    assert piece["sdf"].count("<link ") == 1      # the level part is the world ground at z = 0
+
+
+def test_uphill_course_unchanged():
+    c = {"type": "course", "name": "U", "layout": [{"flat": 0.5}, {"ramp": 0.7, "deg": 20}]}
+    piece = sc.terrain(c, (0.0, 0.0), "scn_u")
+    assert piece["ground_point"] == (0.0, 0.0, 0.0) and piece["slope_deg"] == 0.0
+    assert math.isclose(piece["course_length_m"], 0.5 + 0.7 * math.cos(math.radians(20)) - 0.1)
