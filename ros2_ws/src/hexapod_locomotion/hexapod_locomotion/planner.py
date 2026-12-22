@@ -21,7 +21,8 @@ import numpy as np
 from hexapod_kinematics import LEGS, CadRobotKinematics, WholeBodyModel, stability_margin
 
 from .cadence import SWING_PROFILE_SCALE, cadence_scale, max_step_height_for
-from .gait_transition import GaitTransitionManager
+from .foothold import FootholdAdapter
+from .gait_transition import GAITS, GaitTransitionManager
 from .trajectory import SWING_PROFILES, smoothstep5, vector_foot_trajectory
 
 
@@ -72,6 +73,30 @@ class WalkingSettings:
     # Swing path shape (trajectory.SWING_PROFILES); matched_quintic is the validated
     # default, the others are for side-by-side comparison in simulation.
     swing_profile: str = "matched_quintic"
+    # Long strides at low speed (19 Dec 2026). The stride is speed x stance time, so at 30 % speed
+    # the legs (coxa) barely move. > 1: below the speed where the stride reaches max_stride, slow
+    # the cycle down by up to this factor instead of shortening the stride. 1.0 = off.
+    stride_hold_max_stretch: float = 1.0
+    # Faster long strides (19 Dec 2026, gait_fast90.yaml). Defaults = off.
+    # Foot targets moved away from (+) / towards (-) the coxa axis, m.
+    foot_reach_offset: float = 0.0
+    # Longest sideways stride as a share of max_stride. Sideways steps need ~20 % more tibia speed
+    # than forward ones, so at 1.0 they set the cycle time of every direction. < 1 also shortens the
+    # strides of all six legs by one common factor, so they stay consistent with each other.
+    lateral_stride_ratio: float = 1.0
+    # Step height follows the stride actually taken. Off: it follows command / limit, so Wave
+    # (top speed 25 % of the limit) lifts its feet to only half of step_height.
+    lift_with_stride: bool = False
+    # Put each foot down where it touches the ground (foothold.py, P5). Needs set_contacts() every
+    # tick; without readings the gait stays blind.
+    foothold_adapt: bool = False
+    foothold_latency_s: float = 0.08
+    foothold_debounce: int = 2
+    # How a gait switch while walking is done. "blend": phase offsets and duty blend over
+    # blend_cycles (the original); D4 (19 Dec 2026) showed 5-6 rad/s at the joints and moments with
+    # fewer than three feet planned down. "stop": the stride shrinks to zero, the gait changes with
+    # all feet on the ground, the stride grows again: start / stop joint speeds only, costs ~2 s.
+    gait_switch: str = "blend"
 
 
 class CadWalkingPlanner:
@@ -88,12 +113,17 @@ class CadWalkingPlanner:
             settings.stance_height <= 0
             or settings.step_height < 0
             or settings.max_stride <= 0
+            or not settings.stride_hold_max_stretch >= 1.0
+            or not 0.0 < settings.lateral_stride_ratio <= 1.0
+            or not math.isfinite(settings.foot_reach_offset)
         ):
             raise ValueError("invalid gait dimensions")
         if settings.ik_solver not in ("analytic", "dls"):
             raise ValueError(f"unknown ik_solver '{settings.ik_solver}' (analytic | dls)")
         if settings.ik_branch_jump_rad <= 0:
             raise ValueError("ik_branch_jump_rad must be positive")
+        if settings.gait_switch not in ("blend", "stop"):
+            raise ValueError(f"unknown gait_switch '{settings.gait_switch}' (blend | stop)")
         if settings.swing_profile not in SWING_PROFILES:
             raise ValueError(f"unknown swing_profile '{settings.swing_profile}'")
         self.robot = robot
@@ -127,10 +157,21 @@ class CadWalkingPlanner:
         self.step_height = min(float(settings.step_height), self.max_step_height())
         self.transition = GaitTransitionManager(gait_name, settings.blend_cycles)
         self.filtered_command = np.zeros(3)
+        self._pending_gait: str | None = None   # gait_switch "stop": waiting for standstill
+        self.foothold = (FootholdAdapter(LEGS, settings.foothold_latency_s, settings.foothold_debounce)
+                         if settings.foothold_adapt else None)
+        self._stretch = 1.0   # stride hold: cycle stretch in use
+        self._stride_cap = 0.0   # stride hold: stride limit, ramped up when starting off
+        self._duty = 0.5      # duty factor of the last tick (stride hold; corrected on the first tick)
         self.neutral_angles: dict[str, np.ndarray] = {}
         self.nominal_feet: dict[str, np.ndarray] = {}
         for leg in LEGS:
             target = robot.legs[leg].forward(np.zeros(3))
+            if settings.foot_reach_offset:
+                # the coxa axis is halfway between the foot now and half a turn later
+                axis = (target[:2] + robot.legs[leg].forward(np.array((math.pi, 0.0, 0.0)))[:2]) / 2.0
+                reach = target[:2] - axis
+                target[:2] += reach / np.linalg.norm(reach) * settings.foot_reach_offset
             target[2] = -settings.stance_height
             neutral = self._solve(leg, target, None)
             if not neutral.converged:
@@ -177,7 +218,7 @@ class CadWalkingPlanner:
 
     @property
     def transitioning(self) -> bool:
-        return self.transition.blending
+        return self.transition.blending or self._pending_gait is not None
 
     def max_step_height(self) -> float:
         return max_step_height_for(self.stance_height, self.settings.max_step_height)
@@ -208,6 +249,24 @@ class CadWalkingPlanner:
             return current
         return current + self.transition.blend_weight() * (self.cycle_time_of(target) - current)
 
+    STRIDE_HOLD_RATE = 1.0  # 1/s
+    STRIDE_RAMP_M_S = 0.1   # 80 mm after 0.8 s of walking
+
+    def _stride_hold_stretch(self, cycle_time: float) -> float:
+        """Cycle stretch that keeps the fastest foot's stride at max_stride (settings.stride_hold_max_stretch)."""
+        limit = self.settings.stride_hold_max_stretch
+        if limit <= 1.0:
+            return 1.0
+        vx, vy, wz = self.filtered_command
+        fastest = self._fastest_foot(vx, vy, wz)
+        stride = fastest * self._duty * cycle_time
+        return limit if stride * limit <= self.settings.max_stride else max(1.0, self.settings.max_stride / stride)
+
+    def _fastest_foot(self, vx: float, vy: float, wz: float) -> float:
+        """Speed of the fastest foot, sideways motion weighted by 1 / lateral_stride_ratio."""
+        ratio = self.settings.lateral_stride_ratio
+        return max(math.hypot(vx - wz * p[1], (vy + wz * p[0]) / ratio) for p in self.nominal_feet.values())
+
     PROFILE_SCALE_RATE = 0.5  # 1/s: matched -> rectangular (x1 -> x2.55) takes ~3 s
 
     def _update_profile_scale(self, dt: float) -> None:
@@ -224,7 +283,19 @@ class CadWalkingPlanner:
         self.swing_profile = name
         return True
 
+    def set_contacts(self, contacts, fresh: bool = True) -> None:
+        """Foot contacts (LEGS order) for foothold_adapt; ignored when it is off."""
+        if self.foothold is not None:
+            self.foothold.set_contacts(contacts, fresh)
+
     def set_gait(self, name: str) -> bool:
+        if self.settings.gait_switch == "stop" and float(np.max(np.abs(self.filtered_command))) > 0.0:
+            name = (name or "tripod").strip().lower()
+            if name not in GAITS:
+                raise ValueError(f"unsupported gait '{name}'")
+            changed = self._pending_gait != name
+            self._pending_gait = None if name == self.active_gait else name
+            return changed and self._pending_gait is not None
         return self.transition.request_gait(name)
 
     def set_tilt_correction(self, roll: float, pitch: float) -> tuple[float, float]:
@@ -365,26 +436,45 @@ class CadWalkingPlanner:
         if not math.isfinite(lookahead) or lookahead < 0:
             raise ValueError("lookahead must be finite and non-negative")
         desired = self._clamped_command(command)
+        if self._pending_gait is not None:
+            desired = np.zeros(3)
         if self.settings.smoothing_time > 0:
-            alpha = 1.0 - math.exp(-dt / self.settings.smoothing_time)
+            # a stop for a gait switch is a little gentler: 3.6 -> 3.3 rad/s at the worst phase
+            tau = self.settings.smoothing_time * (1.5 if self._pending_gait is not None else 1.0)
+            alpha = 1.0 - math.exp(-dt / tau)
             self.filtered_command += alpha * (desired - self.filtered_command)
         else:
             self.filtered_command = desired
 
         limits = np.array((self.settings.max_linear_x, self.settings.max_linear_y, self.settings.max_angular_z))
         motion_ratio = float(np.max(np.abs(self.filtered_command) / limits))
-        moving = motion_ratio > 1e-3
+        moving = motion_ratio > (1e-2 if self._pending_gait is not None else 1e-3)
+        if self._pending_gait is not None and not moving:
+            self.transition.request_gait(self._pending_gait)   # completed below: all feet are down
+            self._pending_gait = None
 
         self._update_profile_scale(dt)
         # Freeze (don't reset) the phase accumulator while stopped, so
         # resuming motion continues smoothly instead of snapping to phase 0.
         cycle_time = self.current_cycle_time()  # per-gait, blended during a switch
+        if not moving:
+            self._stretch, self._stride_cap = 1.0, 0.0
+        else:
+            # lengthen gradually: starting off straight at the full stride would fling every
+            # foot half a stride in ~0.2 s (8 rad/s at the coxa). Shortening is not limited,
+            # the stride is at max_stride then and stays there.
+            self._stretch = min(self._stride_hold_stretch(cycle_time), self._stretch + self.STRIDE_HOLD_RATE * dt)
+            self._stride_cap = min(self.settings.max_stride, self._stride_cap + self.STRIDE_RAMP_M_S * dt)
+        cycle_time *= self._stretch
+        # stride hold off: the plain limit, exactly as before
+        max_stride = self._stride_cap if self.settings.stride_hold_max_stretch > 1.0 else self.settings.max_stride
         dt_phase = (dt / cycle_time) if moving else 0.0
         if not moving and self.transition.blending:
             # standing still: all feet are down at their nominal points, so the
             # switch can finish at once instead of waiting for the (frozen) phase
             self.transition.complete()
         sample = self.transition.advance(dt_phase)
+        self._duty = sample.duty_factor
         if not moving:
             self.filtered_command[:] = 0.0
 
@@ -395,6 +485,11 @@ class CadWalkingPlanner:
         vx, vy, wz = self.filtered_command
         stance_time = sample.duty_factor * cycle_time
         lift = self.step_height * min(1.0, 2.0 * motion_ratio)
+        longest = self._fastest_foot(vx, vy, wz) * stance_time   # weighted stride before the limit
+        if self.settings.lift_with_stride:
+            lift = self.step_height * min(1.0, longest / self.settings.max_stride,
+                                          max_stride / self.settings.max_stride)
+        common = min(1.0, max_stride / longest) if longest > 0.0 else 1.0
         next_angles, next_targets = {}, {}
         residual_max = 0.0
         for leg in LEGS:
@@ -402,8 +497,10 @@ class CadWalkingPlanner:
             velocity_at_foot = np.array((vx - wz * nominal[1], vy + wz * nominal[0]))
             stride = velocity_at_foot * stance_time
             stride_norm = float(np.linalg.norm(stride))
-            if stride_norm > self.settings.max_stride:
-                stride *= self.settings.max_stride / stride_norm
+            if self.settings.lateral_stride_ratio < 1.0:
+                stride *= common
+            elif stride_norm > max_stride:
+                stride *= max_stride / stride_norm
             leg_phase = (sample_phase + sample.offsets[leg]) % 1.0
             # Swing flag at the *current* phase, not the look-ahead one used for the
             # commanded target: the trajectory is sent `lookahead` s early so the feet
@@ -417,17 +514,32 @@ class CadWalkingPlanner:
                 self._leg_profile[leg] = self.swing_profile
             offset = vector_foot_trajectory(
                 leg_phase, stride, lift, sample.duty_factor, self._leg_profile[leg])
+            gait_offset = offset
+            if self.foothold is not None and moving:
+                offset = self.foothold.apply(leg, leg_phase, sample.duty_factor, offset, stride / stance_time, dt,
+                                             max_step_height_for(self.stance_height, 0.050), stance_time)
+            elif self.foothold is not None:
+                offset = self.foothold.offset[leg] + offset
             target = nominal + offset
             # posture correction (0 unless enabled): follow the ground plane seen from the
             # levelled body at the foot's current target, see set_tilt_correction
             target[2] += -self._tilt_slope[0] * target[0] + self._tilt_slope[1] * target[1]
             result = self._solve(leg, target, self.angles[leg], dt)
+            if not result.converged and self.foothold is not None:
+                # the adapted foothold is out of reach: drop it for this leg rather than reject the
+                # whole command, which froze all six legs for that tick (P5, 22 Dec 2026)
+                self.foothold.drop(leg)
+                target = nominal + gait_offset
+                target[2] += -self._tilt_slope[0] * target[0] + self._tilt_slope[1] * target[1]
+                result = self._solve(leg, target, self.angles[leg], dt)
             if not result.converged:
                 raise RuntimeError(f"IK failed for {leg}: residual {result.error:.6g} m")
             residual_max = max(residual_max, result.error)
             next_angles[leg] = result.angles
             next_targets[leg] = target
 
+        if self.foothold is not None and moving:
+            self.foothold.end_tick(dt, [leg for leg in LEGS if not self.foothold.was_swing[leg]])
         self.last_ik_residual_max = residual_max
         self.angles.update(next_angles)
         self.last_targets.update(next_targets)

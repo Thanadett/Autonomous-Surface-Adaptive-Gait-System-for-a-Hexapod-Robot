@@ -64,6 +64,7 @@ SWING_PROFILE_SCALE = {
     "sinusoidal": 1.0,
     "cycloid": 1.30,
     "bezier": 1.45,
+    "matched_flat": 1.0,   # slower than matched_quintic at the same cycle
 }
 
 

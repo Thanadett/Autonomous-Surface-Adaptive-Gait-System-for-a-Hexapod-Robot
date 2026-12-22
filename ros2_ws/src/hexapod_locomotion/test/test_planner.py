@@ -457,3 +457,100 @@ def test_swing_profile_switch_keeps_feet_on_their_paths(robot: CadRobotKinematic
     for profile in ("rectangular", "matched_quintic", "trapezoidal", "bezier", "cycloid", "sinusoidal"):
         planner.set_swing_profile(profile)
         assert worst_step(300) <= baseline * 1.05
+
+
+def _strides(robot, speed, hold):
+    """Foot travel (m) over one settled stretch of walking, and the biggest per-tick target step."""
+    planner = CadWalkingPlanner(robot, WalkingSettings(
+        stance_height=0.08, max_stride=0.02, cycle_time=1.0, auto_cadence=False, smoothing_time=0.0,
+        stride_hold_max_stretch=hold), "tripod")
+    xs = []
+    for _ in range(1200):
+        planner.update((speed, 0.0, 0.0), 0.02)
+        xs.append(planner.last_targets["front_left"][0])
+    return np.ptp(xs[400:])
+
+
+def test_stride_hold_keeps_the_stride_at_low_speed(robot: CadRobotKinematics) -> None:
+    # 0.04 m/s is the speed at which a 1 s Tripod cycle reaches the 20 mm stride
+    assert _strides(robot, 0.012, 1.0) < 0.3 * _strides(robot, 0.04, 1.0) * 1.05
+    assert _strides(robot, 0.012, 4.0) == pytest.approx(_strides(robot, 0.04, 1.0), rel=0.03)
+    assert _strides(robot, 0.002, 2.0) < 0.2 * _strides(robot, 0.04, 1.0)   # capped stretch
+
+
+def test_stride_hold_rejects_a_shortening_factor(robot: CadRobotKinematics) -> None:
+    with pytest.raises(ValueError):
+        CadWalkingPlanner(robot, WalkingSettings(stance_height=0.08, stride_hold_max_stretch=0.5), "tripod")
+
+
+def test_fast_gait_options(robot: CadRobotKinematics) -> None:
+    base = dict(stance_height=0.08, max_stride=0.02, cycle_time=1.0, max_linear_x=0.1, max_linear_y=0.1)
+    plain = CadWalkingPlanner(robot, WalkingSettings(**base), "tripod")
+    planner = CadWalkingPlanner(robot, WalkingSettings(
+        **base, foot_reach_offset=0.005, lateral_stride_ratio=0.5, lift_with_stride=True,
+        swing_profile="matched_flat"), "tripod")
+    for leg in LEGS:   # 5 mm further out, same direction and height
+        moved = planner.nominal_feet[leg] - plain.nominal_feet[leg]
+        assert np.linalg.norm(moved) == pytest.approx(0.005, abs=1e-6)
+        assert moved @ plain.nominal_feet[leg] > 0.0
+    spans = []
+    for command in ((0.1, 0.0, 0.0), (0.0, 0.1, 0.0)):
+        targets = []
+        for _ in range(300):
+            planner.update(command, 0.02)
+            targets.append(planner.last_targets["front_left"].copy())
+        spans.append(np.ptp(np.array(targets[150:]), axis=0))
+    # stance-matched ends carry the swing foot a little past the footholds
+    assert 0.020 <= spans[0][0] <= 0.024
+    assert spans[1][1] == pytest.approx(spans[0][0] / 2.0, rel=0.05)   # sideways: half the stride
+    assert spans[0][2] == pytest.approx(0.020, abs=0.001)
+
+
+def test_lift_with_stride_lifts_fully_at_wave_speed(robot: CadRobotKinematics) -> None:
+    # 0.024 m/s fills the 20 mm stride of a 1 s Wave cycle, but is only 24 % of the limit
+    def lift(**extra) -> float:
+        planner = CadWalkingPlanner(robot, WalkingSettings(
+            stance_height=0.08, max_stride=0.02, cycle_time=1.0, max_linear_x=0.1, **extra), "wave")
+        z = []
+        for _ in range(250):
+            planner.update((0.024, 0.0, 0.0), 0.02)
+            z.append(planner.last_targets["front_left"][2])
+        return max(z[100:]) - min(z[100:])
+    assert lift() < 0.011
+    assert lift(lift_with_stride=True) > 0.019
+
+
+def test_matched_flat_swing_shape() -> None:
+    from hexapod_locomotion.trajectory import flat_swing_profile
+    for v in (-1.0, -0.5, -0.2):
+        x = np.array([flat_swing_profile(t, v) for t in np.linspace(0.0, 1.0, 2001)])
+        speed = np.diff(x) * 2000
+        assert x[0] == pytest.approx(-0.5) and x[-1] == pytest.approx(0.5)
+        assert speed[0] == pytest.approx(v, abs=0.01) and speed[-1] == pytest.approx(v, abs=0.01)
+        assert np.abs(np.diff(speed)).max() < 0.02            # no velocity jump
+        assert speed.max() == pytest.approx((1 - 0.25 * v) / 0.75, abs=0.01)
+
+
+def test_stop_switch_changes_gait_only_at_standstill(robot):
+    import dataclasses
+    settings = WalkingSettings(stance_height=0.10, step_height=0.02, max_stride=0.03, gait_switch="stop")
+    planner = CadWalkingPlanner(robot, settings, "tripod")
+    command = np.array((0.05, 0.0, 0.0))
+    for _ in range(100):
+        planner.update(command, 0.02)
+    assert planner.set_gait("wave") and planner.transitioning and planner.active_gait == "tripod"
+    planner.set_gait("wave")                     # the node asks again every tick
+    for _ in range(200):
+        before = float(np.abs(planner.filtered_command).max())
+        planner.update(command, 0.02)
+        if planner.active_gait == "wave":
+            break
+        assert not planner.transition.blending
+    assert planner.active_gait == "wave" and before < 0.001 and not planner.transitioning
+    for _ in range(60):
+        planner.update(command, 0.02)
+    assert planner.filtered_command[0] > 0.04    # walks on by itself
+    with pytest.raises(ValueError):
+        planner.set_gait("gallop")
+    with pytest.raises(ValueError):
+        CadWalkingPlanner(robot, dataclasses.replace(settings, gait_switch="jump"))

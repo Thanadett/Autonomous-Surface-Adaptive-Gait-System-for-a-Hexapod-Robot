@@ -9,7 +9,9 @@ setup(
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
         ("share/" + package_name, ["package.xml"]),
-        ("share/" + package_name + "/config", ["config/gait.yaml"]),
+        ("share/" + package_name + "/config", ["config/gait.yaml", "config/gait_stride80.yaml",
+                                                     "config/gait_stride100.yaml",
+                                                     "config/gait_fast90.yaml", "config/gait_fast90_fh.yaml", "config/gait_fast90_sw.yaml"]),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
