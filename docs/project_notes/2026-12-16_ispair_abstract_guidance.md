@@ -69,7 +69,7 @@
 ## รูป Fig. 1 (b)–(d) ภาพ Gazebo ใหม่ (17 ธ.ค. 2569)
 - สคริปต์ `ros2_ws/scripts/capture_ispair_fig1.py --scene robot|robot_arena|ramp|surfaces` (รันกับ `sim.launch.py ... real_constraints:=true` ที่เปิดอยู่); ผลใน `results/figures_ispair/fig1b_*.png`, `fig1c_*.png`, `fig1d_*.png` (ครอปเป็นสัดส่วนประมาณ 2.38:1 แล้ว) และภาพเต็ม 1920×1080 `fig1_*.png`
 - (b) `flat_world`, Wave ท่ายืน 100/20 mm, มุม 3/4 ด้านหน้าขวา เงย 25° ฉากหลังเทาเรียบ (flat_world ไม่มีเงา)
-- (c) world ใหม่ `lab_arena_ramp25.sdf` (`make_lab_world.py --ramp-deg 25`), ทางลาดไม้อัด μ 0.5, Wave + posture control, วางบนทางลาดแบบ S2 แล้วเดินขึ้นถึงประมาณกลางทาง; ถ้าเริ่มจากพื้นราบ เท้าหน้าจะชนตีนทางลาด (planner แบบ blind เหมือน S6)
+- (c) world ใหม่ `lab_arena_ramp25.sdf` (`make_lab_world.py --ramp-deg 25 --ramp-length 2`: **ทางลาดยาว 2 m ตามแนวลาด**, สูง 0.85 m; แก้ 17 ธ.ค. จาก 1 m), ทางลาดไม้อัด μ 0.5, Wave + posture control, วางบนทางลาดแบบ S2 ที่ 0.25 m ใต้กึ่งกลาง แล้วเดินขึ้นถึงกึ่งกลาง (1 m); ภาพหลักเห็นทางลาดทั้งเส้น, `_alt_closer` / `_alt_close` ซูมเข้า; ถ้าเริ่มจากพื้นราบ เท้าหน้าจะชนตีนทางลาด (planner แบบ blind เหมือน S6)
 - (d) หุ่นบนเลนกระเบื้อง กล้องอยู่นอกกำแพงฝั่งใต้ มองลง 35° ให้เห็นปูน/กระเบื้อง/แผ่นโยคะ/ทราย
 - ต้อง spawn ใน arena ด้วย `spawn_x:=-3.25 spawn_y:=<lane>`: ค่าเริ่มต้น x = −5.45 อยู่ขอบพื้น หุ่นจะตกจากพื้น แล้ว teleport ทีหลังทำให้ฟิสิกส์พัง (RTF ≈ 0.003)
 - สีส้มของหุ่นเปลี่ยนเป็นส้มแบบ Claude #D97757 (`materials.xacro` `petg_orange` = linear 0.694 0.184 0.095 เพราะ Gazebo แปลงสีเป็น sRGB ค่าเดิม 0.95 0.45 0.10 จึงออกเป็นสีเหลือง); สีใน RViz จะเข้มกว่าเดิม
