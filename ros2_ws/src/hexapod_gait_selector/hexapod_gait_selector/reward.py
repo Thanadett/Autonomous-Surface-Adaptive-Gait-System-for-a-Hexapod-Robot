@@ -28,8 +28,10 @@ from __future__ import annotations
 
 import math
 
+from .action_space import MAX_LINEAR_M_S
+
 REWARD_VERSION = 2
-V_REF = 0.10      # m/s, tripod's top speed (max_linear_x)
+V_REF = MAX_LINEAR_M_S   # tripod's top speed (max_linear_x): 0.10 m/s with gait.yaml, 0.144 with gait_fast90
 NESM_REF = 0.04   # m, ~ the best flat-ground NESM p5 of ai_collect (Wave 42, Tripod 31 mm)
 SLIP_REF = 0.40   # m/m, ~ twice the flat-ground median slip per metre of ai_collect (0.14-0.19)
 COT_REF = 2.0     # -, twice the flat-ground median of S1 (~1.0)

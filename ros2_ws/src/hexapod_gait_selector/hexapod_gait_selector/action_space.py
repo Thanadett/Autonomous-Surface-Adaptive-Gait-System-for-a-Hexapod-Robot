@@ -14,15 +14,37 @@ from __future__ import annotations
 
 import itertools
 import math
+import os
 from dataclasses import dataclass
 
 import numpy as np
 
 GAITS = ("tripod", "ripple", "wave")
 DUTY = {"tripod": 0.5, "ripple": 2.0 / 3.0, "wave": 5.0 / 6.0}
-CYCLE_S = {"tripod": 0.95, "ripple": 1.30, "wave": 2.40}   # hexapod_locomotion/config/gait.yaml
-MAX_STRIDE_M = 0.05
-MAX_LINEAR_M_S = 0.10
+
+
+def _gait_constants() -> tuple:
+    """(name, cycle times, max stride, max forward speed) of the walking gait in use.
+
+    HEXAPOD_GAIT_CONFIG = a file of hexapod_locomotion/config, set by the launch files
+    (gait_config:=...) and scripts/run_e2.sh, so the selector, the runner and the training see
+    the same top speeds as locomotion_node. Unset or gait.yaml: the original 50 mm gait.
+    """
+    name = os.environ.get("HEXAPOD_GAIT_CONFIG", "") or "gait.yaml"
+    if name == "gait.yaml":
+        return name, {"tripod": 0.95, "ripple": 1.30, "wave": 2.40}, 0.05, 0.10
+    import yaml
+    from ament_index_python.packages import get_package_share_directory
+    path = os.path.join(get_package_share_directory("hexapod_locomotion"), "config", name)
+    with open(path, encoding="utf-8") as handle:
+        q = yaml.safe_load(handle)["locomotion_node"]["ros__parameters"]
+    return (name, {g: float(q[f"cycle_time_{g}_s"]) for g in GAITS}, float(q["max_stride_m"]),
+            float(q["max_linear_x_m_s"]))
+
+
+GAIT_CONFIG, CYCLE_S, MAX_STRIDE_M, MAX_LINEAR_M_S = _gait_constants()
+# What a trained model depends on: variants of a gait with the same key can share a model.
+GAIT_KEY = ",".join(f"{v:g}" for v in (*(CYCLE_S[g] for g in GAITS), MAX_STRIDE_M, MAX_LINEAR_M_S))
 
 
 @dataclass(frozen=True)
@@ -53,6 +75,14 @@ def speed_m_s(gait: str, stance_m: float, step_m: float, frac: float, cycles: di
     return float(frac) * top_speed(gait, stance_m, step_m, cycles)
 
 
+def max_step_at(stance_m: float, bounds: ActionBounds = BOUNDS) -> float:
+    """Highest step the legs reach at this body height. Long strides (gait_fast90) lose body 85 /
+    step 35 mm (no IK solution, offline planner sweep 19 Dec 2026): 30 mm at 85, 35 from 90 mm."""
+    if GAIT_CONFIG == "gait.yaml":
+        return bounds.step_m[1]
+    return min(bounds.step_m[1], 0.030 + max(0.0, stance_m - 0.085))
+
+
 def lhs(n: int, dims: int, rng: np.random.Generator) -> np.ndarray:
     """Latin hypercube in [0, 1)^dims: every dimension hits each of n strata once."""
     u = (rng.random((n, dims)) + np.arange(n)[:, None]) / n
@@ -68,10 +98,12 @@ def sample_actions(n: int, rng: np.random.Generator, bounds: ActionBounds = BOUN
     out = []
     for row in u:
         gait = GAITS[min(2, int(row[0] * 3))]
+        stance = round(bounds.stance_m[0] + row[1] * (bounds.stance_m[1] - bounds.stance_m[0]), 4)
+        step = round(bounds.step_m[0] + row[2] * (bounds.step_m[1] - bounds.step_m[0]), 4)
         out.append({
             "gait": gait,
-            "stance_m": round(bounds.stance_m[0] + row[1] * (bounds.stance_m[1] - bounds.stance_m[0]), 4),
-            "step_m": round(bounds.step_m[0] + row[2] * (bounds.step_m[1] - bounds.step_m[0]), 4),
+            "stance_m": stance,
+            "step_m": round(min(step, max_step_at(stance, bounds)), 4),
             "speed_frac": round(bounds.speed_frac[0] + row[3] * (bounds.speed_frac[1] - bounds.speed_frac[0]), 3),
         })
     return out
@@ -83,7 +115,7 @@ def candidate_grid(bounds: ActionBounds = BOUNDS, stance_n: int = 6, step_n: int
     steps = np.linspace(*bounds.step_m, step_n)
     fracs = np.linspace(*bounds.speed_frac, frac_n)
     return [{"gait": g, "stance_m": float(s), "step_m": float(h), "speed_frac": float(f)}
-            for g, s, h, f in itertools.product(GAITS, stances, steps, fracs)]
+            for g, s, h, f in itertools.product(GAITS, stances, steps, fracs) if h <= max_step_at(s, bounds) + 1e-9]
 
 
 def normalise_action(action: dict, bounds: ActionBounds = BOUNDS) -> np.ndarray:

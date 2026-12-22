@@ -8,7 +8,12 @@ and is what AUTO runs on until a model is trained in P4.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
+
+# Gait used when the terrain is unknown (19 Dec 2026). Not Wave: in ai_collect / ai_course it
+# stalled on rough ground, while fixed Ripple finished both mixed courses 10/10.
+CONSERVATIVE_GAIT = "ripple"
 
 
 @dataclass(frozen=True)
@@ -35,10 +40,12 @@ def select_gait(
     that belongs to the safety filter, which wraps this and any future
     learned model identically) so it stays trustworthy as the fallback.
     """
-    slope = max(abs(slope_pitch_rad), abs(slope_roll_rad))
-
     if tilt_variance >= thresholds.high_tilt_variance:
         return "wave"
+    if not all(math.isfinite(v) for v in (slope_pitch_rad, slope_roll_rad, roughness_m)):
+        # every comparison with NaN is False, which used to fall through to tripod
+        return CONSERVATIVE_GAIT
+    slope = max(abs(slope_pitch_rad), abs(slope_roll_rad))
     if slope >= thresholds.wave_slope_rad or roughness_m >= thresholds.wave_roughness_m:
         return "wave"
     if slope >= thresholds.ripple_slope_rad or roughness_m >= thresholds.ripple_roughness_m:

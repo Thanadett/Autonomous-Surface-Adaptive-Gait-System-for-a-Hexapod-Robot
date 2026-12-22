@@ -95,3 +95,69 @@ def test_kernel_bandit_follows_context_and_roundtrips(tmp_path):
     model.save(path)
     loaded = BanditModel.load(path)
     assert loaded.select(ramp)["gait"] == "ripple"
+
+
+def test_gait_config_changes_the_action_space(tmp_path):
+    """The long-stride gait has its own top speed and posture limit; models do not cross over."""
+    import os
+    import subprocess
+    import sys
+    code = ("from hexapod_gait_selector import action_space as a, reward as r;"
+            "g = a.candidate_grid();"
+            "print(round(a.top_speed('tripod', .1, .02), 3), r.V_REF, "
+            "round(max(x['step_m'] for x in g if x['stance_m'] < .086), 4))")
+    out = {}
+    for name in ("gait.yaml", "gait_fast90.yaml"):
+        run = subprocess.run([sys.executable, "-c", code], env=dict(os.environ, HEXAPOD_GAIT_CONFIG=name),
+                             capture_output=True, text=True)
+        if run.returncode and "PackageNotFoundError" in run.stderr:
+            import pytest
+            pytest.skip("workspace not sourced")
+        assert run.returncode == 0, run.stderr
+        out[name] = [float(v) for v in run.stdout.split()]
+    assert out["gait.yaml"] == [0.1, 0.1, 0.035]
+    assert out["gait_fast90.yaml"] == [0.144, 0.144, 0.030]
+
+
+def test_kernel_bandit_unknown_context_picks_the_action_that_works_on_average():
+    """22 Dec 2026: far from every trial all actions got the gait's mean and argmax took the first grid
+    point. The tie now goes to the context-free estimate: high steps worked, so a high step is chosen."""
+    from hexapod_gait_selector.bandit import KernelBanditModel
+    rng = np.random.default_rng(1)
+    feats, acts, rewards = [], [], []
+    for _ in range(200):
+        a = sample_actions(1, rng)[0]
+        feats.append({"slope_pitch_rad": 0.0, "slope_roll_rad": 0.0, "roughness_m": 0.002, "max_step_height_m": 0.003})
+        acts.append(a)
+        rewards.append(0.5 * (a["step_m"] - BOUNDS.step_m[0]) / (BOUNDS.step_m[1] - BOUNDS.step_m[0]))
+    x = np.array([context_vector(f) for f in feats])
+    far = {"slope_pitch_rad": 0.5, "slope_roll_rad": 0.0, "roughness_m": 0.012, "max_step_height_m": 0.03}
+    old = KernelBanditModel.fit(x, acts, np.array(rewards), h_context=0.06)
+    old.meta["tie_weight"] = 0.0
+    new = KernelBanditModel.fit(x, acts, np.array(rewards), h_context=0.06)
+    lo, hi = BOUNDS.step_m
+    for g in GAITS:
+        assert old.best_per_gait(far)[g]["step_m"] < lo + 0.3 * (hi - lo)    # the old behaviour: first grid point
+        assert new.best_per_gait(far)[g]["step_m"] > lo + 0.7 * (hi - lo)
+        assert abs(new.best_per_gait(far)[g]["score"] - old.best_per_gait(far)[g]["score"]) < 1e-9
+
+
+def test_kernel_bandit_prefers_actions_with_data_on_hard_ground():
+    """22 Dec 2026: rough ground has trials only at high steps, and they score below the gait's
+    overall mean. An action without trials there must not win on the prior."""
+    from hexapod_gait_selector.bandit import KernelBanditModel
+    rng = np.random.default_rng(2)
+    flat = {"slope_pitch_rad": 0.0, "slope_roll_rad": 0.0, "roughness_m": 0.002, "max_step_height_m": 0.003}
+    rough = {"slope_pitch_rad": 0.0, "slope_roll_rad": 0.0, "roughness_m": 0.009, "max_step_height_m": 0.025}
+    lo, hi = BOUNDS.step_m
+    feats, acts, rewards = [], [], []
+    for _ in range(300):
+        a = sample_actions(1, rng)[0]
+        feats.append(flat); acts.append(a); rewards.append(0.3 + rng.normal(0, 0.05))
+    for _ in range(60):
+        a = dict(sample_actions(1, rng)[0], step_m=hi)
+        feats.append(rough); acts.append(a); rewards.append(-0.2 + rng.normal(0, 0.05))
+    x = np.array([context_vector(f) for f in feats])
+    model = KernelBanditModel.fit(x, acts, np.array(rewards), h_context=0.06)
+    for g in GAITS:
+        assert model.best_per_gait(rough)[g]["step_m"] > lo + 0.5 * (hi - lo)   # within reach of the trials

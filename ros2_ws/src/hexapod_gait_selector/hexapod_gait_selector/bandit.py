@@ -24,7 +24,7 @@ import math
 
 import numpy as np
 
-from .action_space import BOUNDS, GAITS, candidate_grid, normalise_action
+from .action_space import BOUNDS, GAIT_CONFIG, GAIT_KEY, GAITS, candidate_grid, normalise_action
 
 CONTEXT_KEYS = ("slope_pitch_rad", "slope_roll_rad", "roughness_m", "max_step_height_m")
 CONTEXT_SCALE = np.array((0.6, 0.35, 0.015, 0.04))    # ~ the largest values the training terrains produce (ramps to 50 deg)
@@ -88,7 +88,7 @@ class BanditModel:
                 Xb, yb = X[boot], y[boot]
                 weights.append(np.linalg.solve(Xb.T @ Xb + penalty, Xb.T @ yb))
             members[gait] = np.array(weights)
-        info = dict(meta or {}, ridge=ridge, n_members=n_members, kappa=kappa, seed=seed, samples_per_gait=counts,
+        info = dict(meta or {}, gait_config=GAIT_CONFIG, gait_key=GAIT_KEY, ridge=ridge, n_members=n_members, kappa=kappa, seed=seed, samples_per_gait=counts,
                     context_keys=list(CONTEXT_KEYS), context_scale=CONTEXT_SCALE.tolist(),
                     bounds={"stance_m": BOUNDS.stance_m, "step_m": BOUNDS.step_m, "speed_frac": BOUNDS.speed_frac},
                     support_radius=SUPPORT_RADIUS, support_weight=SUPPORT_WEIGHT,
@@ -161,6 +161,10 @@ class BanditModel:
     def load(cls, path: str) -> "BanditModel":
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["meta"]))
+        trained_with = meta.get("gait_key", "0.95,1.3,2.4,0.05,0.1")   # models before 19 Dec 2026: gait.yaml
+        if trained_with != GAIT_KEY:
+            raise ValueError(f"model trained with {meta.get('gait_config', 'gait.yaml')}, "
+                             f"this robot walks with {GAIT_CONFIG}")
         if meta.get("kind") == "kernel":
             return KernelBanditModel.from_arrays(data, meta)
         if meta.get("format_version") not in (1, FORMAT_VERSION):
@@ -191,6 +195,12 @@ class KernelBanditModel:
 
     PRIOR_WEIGHT = 0.05
     NOISE = 0.1
+    # Tie-break (22 Dec 2026): with a narrow context kernel (h_c 0.06, chosen in P3) a context far from
+    # every trial gets the gait's mean for every action, and argmax took the first grid point (body
+    # 135 / step 15 mm on 10-40 mm rough ground, where 20 mm steps passed 10 %). TIE_WEIGHT x the
+    # context-free estimate of each action is added to the score: too small to change a choice that
+    # has data behind it (score differences ~0.01-0.1), it picks the action that works on average.
+    TIE_WEIGHT = 0.01
     TEMPERATURE = 0.02   # softmax over the gaits' scores -> confidence (see BanditModel.select)
 
     def __init__(self, data: dict[str, dict], meta: dict) -> None:
@@ -216,10 +226,11 @@ class KernelBanditModel:
             data[gait] = {"x": contexts[idx].reshape(-1, len(CONTEXT_KEYS)),
                           "a": np.array([normalise_action(actions[i]) for i in idx]).reshape(-1, 3),
                           "y": rewards[idx]}
-        info = dict(meta or {}, kind="kernel", h_context=h_context, h_action=h_action, kappa=kappa,
+        info = dict(meta or {}, gait_config=GAIT_CONFIG, gait_key=GAIT_KEY, kind="kernel", h_context=h_context, h_action=h_action, kappa=kappa,
                     samples_per_gait=counts, context_keys=list(CONTEXT_KEYS), context_scale=CONTEXT_SCALE.tolist(),
                     bounds={"stance_m": BOUNDS.stance_m, "step_m": BOUNDS.step_m, "speed_frac": BOUNDS.speed_frac},
-                    prior_weight=cls.PRIOR_WEIGHT, noise=cls.NOISE, temperature=cls.TEMPERATURE, format_version=3)
+                    prior_weight=cls.PRIOR_WEIGHT, noise=cls.NOISE, temperature=cls.TEMPERATURE, format_version=3,
+                    tie_weight=cls.TIE_WEIGHT, prior="context")
         return cls(data, info)
 
     def predict(self, context: np.ndarray, gait: str, actions_norm: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -232,20 +243,42 @@ class KernelBanditModel:
         wc = np.exp(-((d["x"] - x) ** 2).sum(axis=1) / (2.0 * self.h_c ** 2))
         wa = np.exp(-((actions_norm[:, None, :] - d["a"][None, :, :]) ** 2).sum(axis=2) / (2.0 * self.h_a ** 2))
         w = wa * wc[None, :]                                  # (n, m)
-        prior_y, w0 = float(np.mean(d["y"])), self.PRIOR_WEIGHT
+        y, w0 = d["y"], self.PRIOR_WEIGHT
+        prior_y, prior_var = float(np.mean(y)), 0.0
+        if self.meta.get("prior", "gait") == "context":
+            # Hierarchical prior (22 Dec 2026): an action with no trials nearby gets what this gait
+            # scored at this context over all actions (then the gait's overall mean and spread when
+            # the context has no trials either). The gait's overall mean alone was optimistic on hard
+            # ground: on 10-40 mm rough it beat every action with data there and the model chose
+            # body 135 / step 15 mm, where 20 mm steps passed 10 % (P3/P4 check).
+            g0, s0 = prior_y, float(np.var(y))
+            cw = wc.sum() + w0
+            prior_y = float((wc @ y + w0 * g0) / cw)
+            prior_var = float((wc @ (y - prior_y) ** 2 + w0 * (s0 + (g0 - prior_y) ** 2)) / cw)
         sw = w.sum(axis=1) + w0
-        mean = ((w * d["y"][None, :]).sum(axis=1) + w0 * prior_y) / sw
-        var = ((w * (d["y"][None, :] - mean[:, None]) ** 2).sum(axis=1) + w0 * (prior_y - mean) ** 2) / sw
+        mean = ((w * y[None, :]).sum(axis=1) + w0 * prior_y) / sw
+        var = ((w * (y[None, :] - mean[:, None]) ** 2).sum(axis=1) + w0 * (prior_var + (prior_y - mean) ** 2)) / sw
         n_eff = sw ** 2 / ((w ** 2).sum(axis=1) + w0 ** 2)
         return mean, np.sqrt((var + self.NOISE ** 2) / n_eff)
+
+    def context_free_mean(self, gait: str, actions_norm: np.ndarray) -> np.ndarray:
+        """Kernel estimate over the actions only (all contexts pooled), shrunk to the gait's mean."""
+        d = self.data.get(gait)
+        actions_norm = np.atleast_2d(actions_norm)
+        if d is None or len(d["y"]) == 0:
+            return np.zeros(len(actions_norm))
+        wa = np.exp(-((actions_norm[:, None, :] - d["a"][None, :, :]) ** 2).sum(axis=2) / (2.0 * self.h_a ** 2))
+        return (wa @ d["y"] + self.PRIOR_WEIGHT * float(np.mean(d["y"]))) / (wa.sum(axis=1) + self.PRIOR_WEIGHT)
 
     def best_per_gait(self, features: dict) -> dict[str, dict]:
         x = context_vector(features, self.scale)
         out = {}
+        tie = float(self.meta.get("tie_weight", 0.0))   # models trained before 22 Dec 2026: no tie-break
         for gait in GAITS:
             mean, std = self.predict(x, gait, self._grid_a[gait])
             score = mean - self.kappa * std
-            i = int(np.argmax(score))
+            pick = score + tie * self.context_free_mean(gait, self._grid_a[gait]) if tie > 0.0 else score
+            i = int(np.argmax(pick))   # the gaits are compared on score alone
             out[gait] = dict(self._grid_actions[gait][i], score=float(score[i]), mean=float(mean[i]),
                              std=float(std[i]))
         return out
