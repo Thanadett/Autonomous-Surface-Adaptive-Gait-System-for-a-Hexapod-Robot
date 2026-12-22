@@ -1,0 +1,113 @@
+=== run_e2 2026-12-19T18:29:24+07:00  plan=gait_rough build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args= ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=51 slot=none
+GZ_PARTITION=hexapod_38629_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/gait_rough.yaml --expect-hw hw_v1  ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash 038097930aad, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 12 conditions x 3 trials, 0.6 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+tripod_rough21_s20_01: OK   [rough 10-30 mm (seed 21)] v   64.9 mm/s  SSMmin   -8.4 mm  slip   4.5 mm  CoT   1.91  pitch  -0.0 deg  
+tripod_rough22_s20_01: OK   [rough 10-30 mm (seed 22)] v   86.7 mm/s  SSMmin   -5.9 mm  slip   3.7 mm  CoT   1.48  pitch   0.1 deg  
+tripod_rough21_s30_01: OK   [rough 10-30 mm (seed 21)] v   84.9 mm/s  SSMmin  -92.9 mm  slip   2.6 mm  CoT   1.47  pitch  -0.3 deg  
+tripod_rough22_s30_01: OK   [rough 10-30 mm (seed 22)] v   86.9 mm/s  SSMmin   -5.4 mm  slip   2.8 mm  CoT   1.39  pitch  -0.7 deg  
+ripple_rough21_s20_01: OK   [rough 10-30 mm (seed 21)] v   45.7 mm/s  SSMmin  -13.8 mm  slip   2.9 mm  CoT   1.85  pitch  -0.2 deg  
+ripple_rough22_s20_01: OK   [rough 10-30 mm (seed 22)] v   49.7 mm/s  SSMmin  -12.5 mm  slip   2.6 mm  CoT   1.73  pitch  -0.2 deg  
+ripple_rough21_s30_01: OK   [rough 10-30 mm (seed 21)] v   42.8 mm/s  SSMmin -102.6 mm  slip   1.6 mm  CoT   1.67  pitch  -1.0 deg  
+ripple_rough22_s30_01: OK   [rough 10-30 mm (seed 22)] v   46.5 mm/s  SSMmin  -10.2 mm  slip   1.4 mm  CoT   1.50  pitch  -0.9 deg  
+wave_rough21_s20_01: FAIL [rough 10-30 mm (seed 21)] v   11.7 mm/s  SSMmin  -13.8 mm  slip   5.1 mm  CoT   3.60  pitch  -0.1 deg  
+wave_rough22_s20_01: FAIL [rough 10-30 mm (seed 22)] v    5.9 mm/s  SSMmin  -10.1 mm  slip   7.0 mm  CoT   8.34  pitch  -0.7 deg  
+wave_rough21_s30_01: OK   [rough 10-30 mm (seed 21)] v   10.7 mm/s  SSMmin   -9.0 mm  slip   4.1 mm  CoT   2.89  pitch  -0.4 deg  
+wave_rough22_s30_01: FAIL [rough 10-30 mm (seed 22)] v    6.1 mm/s  SSMmin   -7.6 mm  slip   5.9 mm  CoT   5.43  pitch  -0.9 deg  
+tripod_rough21_s20_02: OK   [rough 10-30 mm (seed 21)] v   67.7 mm/s  SSMmin   -9.3 mm  slip   4.0 mm  CoT   1.86  pitch   0.1 deg  
+tripod_rough22_s20_02: OK   [rough 10-30 mm (seed 22)] v   86.9 mm/s  SSMmin   -7.1 mm  slip   4.0 mm  CoT   1.47  pitch   0.2 deg  
+tripod_rough21_s30_02: OK   [rough 10-30 mm (seed 21)] v   80.2 mm/s  SSMmin   -6.6 mm  slip   2.8 mm  CoT   1.52  pitch  -0.6 deg  
+tripod_rough22_s30_02: OK   [rough 10-30 mm (seed 22)] v   83.6 mm/s  SSMmin   -5.4 mm  slip   3.0 mm  CoT   1.54  pitch  -0.6 deg  
+ripple_rough21_s20_02: OK   [rough 10-30 mm (seed 21)] v   46.2 mm/s  SSMmin  -94.9 mm  slip   3.3 mm  CoT   1.74  pitch  -0.2 deg  
+ripple_rough22_s20_02: OK   [rough 10-30 mm (seed 22)] v   49.7 mm/s  SSMmin -103.2 mm  slip   2.0 mm  CoT   1.62  pitch  -0.2 deg  
+ripple_rough21_s30_02: OK   [rough 10-30 mm (seed 21)] v   41.9 mm/s  SSMmin  -10.8 mm  slip   2.0 mm  CoT   1.85  pitch  -1.0 deg  
+ripple_rough22_s30_02: OK   [rough 10-30 mm (seed 22)] v   47.1 mm/s  SSMmin  -10.1 mm  slip   1.6 mm  CoT   1.43  pitch  -0.8 deg  
+wave_rough21_s20_02: FAIL [rough 10-30 mm (seed 21)] v    9.9 mm/s  SSMmin  -16.9 mm  slip   5.4 mm  CoT   4.07  pitch  -0.1 deg  
+wave_rough22_s20_02: FAIL [rough 10-30 mm (seed 22)] v    6.2 mm/s  SSMmin  -11.1 mm  slip   6.7 mm  CoT   8.86  pitch  -0.5 deg  
+wave_rough21_s30_02: FAIL [rough 10-30 mm (seed 21)] v    9.6 mm/s  SSMmin  -15.7 mm  slip   3.6 mm  CoT   3.05  pitch  -0.6 deg  
+wave_rough22_s30_02: FAIL [rough 10-30 mm (seed 22)] v    7.5 mm/s  SSMmin  -10.3 mm  slip   5.9 mm  CoT   5.01  pitch  -0.7 deg  
+tripod_rough21_s20_03: OK   [rough 10-30 mm (seed 21)] v   61.8 mm/s  SSMmin  -93.6 mm  slip   4.8 mm  CoT   2.02  pitch   0.3 deg  
+tripod_rough22_s20_03: OK   [rough 10-30 mm (seed 22)] v   85.6 mm/s  SSMmin   -5.1 mm  slip   3.7 mm  CoT   1.54  pitch  -0.2 deg  
+tripod_rough21_s30_03: OK   [rough 10-30 mm (seed 21)] v   83.0 mm/s  SSMmin   -6.5 mm  slip   2.6 mm  CoT   1.60  pitch  -0.5 deg  
+tripod_rough22_s30_03: OK   [rough 10-30 mm (seed 22)] v   85.3 mm/s  SSMmin   -5.9 mm  slip   3.1 mm  CoT   1.46  pitch  -0.5 deg  
+ripple_rough21_s20_03: OK   [rough 10-30 mm (seed 21)] v   46.3 mm/s  SSMmin  -13.6 mm  slip   3.9 mm  CoT   1.75  pitch  -0.2 deg  
+ripple_rough22_s20_03: OK   [rough 10-30 mm (seed 22)] v   54.4 mm/s  SSMmin  -11.1 mm  slip   1.9 mm  CoT   1.39  pitch  -0.1 deg  
+ripple_rough21_s30_03: OK   [rough 10-30 mm (seed 21)] v   43.6 mm/s  SSMmin  -92.8 mm  slip   1.5 mm  CoT   1.66  pitch  -0.8 deg  
+ripple_rough22_s30_03: OK   [rough 10-30 mm (seed 22)] v   46.5 mm/s  SSMmin  -11.5 mm  slip   1.5 mm  CoT   1.60  pitch  -0.8 deg  
+wave_rough21_s20_03: FAIL [rough 10-30 mm (seed 21)] v   10.7 mm/s  SSMmin  -15.3 mm  slip   6.7 mm  CoT   4.30  pitch  -0.0 deg  
+wave_rough22_s20_03: FAIL [rough 10-30 mm (seed 22)] v    5.4 mm/s  SSMmin   -9.6 mm  slip   7.5 mm  CoT  12.19  pitch  -0.6 deg  
+wave_rough21_s30_03: FAIL [rough 10-30 mm (seed 21)] v    9.3 mm/s  SSMmin  -14.8 mm  slip   4.0 mm  CoT   3.21  pitch  -0.6 deg  
+wave_rough22_s30_03: FAIL [rough 10-30 mm (seed 22)] v    5.8 mm/s  SSMmin   -8.2 mm  slip   5.7 mm  CoT   4.40  pitch  -0.8 deg  
+# E2b - body height x step height on flat ground (chapter 4.1.2, posture cost)
+
+- Generated 2026-12-19 18:29:26; seed 2; course 0.6 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 0.95, 'ripple': 1.3, 'wave': 2.4}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) | Cadence k |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_rough21_s20 | 103 | 3/3 (100%) | 0 | 64.8 ± 3.0 | 63 ± 3 | -37.1 ± 48.9 | -3.0 ± 0.7 | 80.0 ± 4.5 | -107.0 ± 21.4 | 3.40 ± 0.05 | 2.96 ± 0.01 | 4.45 ± 0.38 | 3.81 ± 0.39 | 1.93 ± 0.08 | 1.08 ± 0.11 | 1.32 ± 0.15 | -275.4 ± 30.7 | 1.00 ± 0.00 |
+| tripod_rough22_s20 | 103 | 3/3 (100%) | 0 | 86.4 ± 0.7 | 84 ± 1 | -6.0 ± 1.0 | -1.7 ± 0.4 | 89.1 ± 4.1 | -85.8 ± 66.3 | 3.42 ± 0.04 | 2.98 ± 0.03 | 3.81 ± 0.17 | 3.38 ± 0.24 | 1.50 ± 0.04 | 1.02 ± 0.10 | 0.94 ± 0.08 | 22.1 ± 42.5 | 1.00 ± 0.00 |
+| tripod_rough21_s30 | 91 | 3/3 (100%) | 0 | 82.7 ± 2.3 | 91 ± 3 | -35.3 ± 49.9 | -2.0 ± 0.9 | 80.5 ± 3.0 | -99.5 ± 21.2 | 3.24 ± 0.07 | 2.94 ± 0.04 | 2.69 ± 0.10 | 2.25 ± 0.12 | 1.53 ± 0.07 | 1.13 ± 0.13 | 1.32 ± 0.07 | -55.5 ± 21.3 | 1.13 ± 0.00 |
+| tripod_rough22_s30 | 91 | 3/3 (100%) | 0 | 85.3 ± 1.6 | 93 ± 2 | -5.6 ± 0.3 | -1.6 ± 0.8 | 88.9 ± 5.4 | -44.9 ± 66.0 | 3.27 ± 0.06 | 2.97 ± 0.04 | 2.98 ± 0.12 | 2.51 ± 0.11 | 1.46 ± 0.08 | 1.15 ± 0.10 | 1.09 ± 0.09 | 13.9 ± 13.5 | 1.13 ± 0.00 |
+| ripple_rough21_s20 | 56 | 3/3 (100%) | 0 | 46.0 ± 0.3 | 81 ± 1 | -40.8 ± 46.9 | -7.0 ± 0.9 | 49.3 ± 3.1 | -105.0 ± 3.0 | 3.30 ± 0.07 | 2.69 ± 0.07 | 3.41 ± 0.52 | 3.39 ± 0.48 | 1.78 ± 0.06 | 1.02 ± 0.00 | 1.43 ± 0.19 | -96.3 ± 26.0 | 1.00 ± 0.00 |
+| ripple_rough22_s20 | 56 | 3/3 (100%) | 0 | 51.3 ± 2.7 | 91 ± 5 | -42.3 ± 52.8 | -6.3 ± 0.2 | 52.7 ± 1.6 | -145.6 ± 65.1 | 3.36 ± 0.04 | 2.67 ± 0.05 | 2.16 ± 0.36 | 2.56 ± 0.25 | 1.58 ± 0.17 | 1.13 ± 0.10 | 1.16 ± 0.05 | 29.4 ± 10.7 | 1.00 ± 0.00 |
+| ripple_rough21_s30 | 48 | 3/3 (100%) | 0 | 42.8 ± 0.8 | 90 ± 2 | -68.7 ± 50.4 | -7.2 ± 0.3 | 54.2 ± 7.4 | -76.9 ± 56.5 | 3.31 ± 0.08 | 2.70 ± 0.05 | 1.69 ± 0.30 | 1.78 ± 0.42 | 1.72 ± 0.11 | 1.03 ± 0.07 | 1.80 ± 0.12 | -40.2 ± 9.2 | 1.19 ± 0.00 |
+| ripple_rough22_s30 | 48 | 3/3 (100%) | 0 | 46.7 ± 0.4 | 98 ± 1 | -10.6 ± 0.8 | -6.4 ± 0.7 | 55.6 ± 0.9 | -104.6 ± 2.4 | 3.32 ± 0.06 | 2.67 ± 0.02 | 1.49 ± 0.10 | 1.90 ± 0.18 | 1.51 ± 0.08 | 1.11 ± 0.11 | 1.75 ± 0.06 | 16.4 ± 4.6 | 1.19 ± 0.00 |
+| wave_rough21_s20 | 24 | 0/3 (0%) | 0 | 10.8 ± 0.9 | 44 ± 4 | -15.3 ± 1.6 | -4.0 ± 1.0 | 68.9 ± 2.9 | -102.1 ± 3.9 | 3.87 ± 0.11 | 2.99 ± 0.02 | 5.75 ± 0.88 | 5.58 ± 0.95 | 3.99 ± 0.36 | 0.51 ± 0.01 | 1.18 ± 0.25 | -244.9 ± 30.7 | 1.00 ± 0.00 |
+| wave_rough22_s20 | 24 | 0/3 (0%) | 0 | 5.8 ± 0.4 | 24 ± 2 | -10.3 ± 0.8 | -0.9 ± 1.3 | 89.1 ± 10.6 | -201.9 ± 36.2 | 4.26 ± 0.14 | 3.22 ± 0.20 | 7.08 ± 0.43 | 6.90 ± 0.39 | 9.80 ± 2.09 | 0.66 ± 0.06 | 0.92 ± 0.11 | 177.9 ± 19.5 | 1.00 ± 0.00 |
+| wave_rough21_s30 | 20 | 1/3 (33%) | 0 | 9.9 ± 0.7 | 50 ± 4 | -13.2 ± 3.6 | -2.9 ± 2.1 | 65.3 ± 8.8 | -103.0 ± 3.8 | 3.85 ± 0.14 | 2.91 ± 0.08 | 3.94 ± 0.26 | 3.80 ± 0.22 | 3.05 ± 0.16 | 0.49 ± 0.05 | 1.42 ± 0.34 | -324.0 ± 28.7 | 1.25 ± 0.00 |
+| wave_rough22_s30 | 20 | 0/3 (0%) | 0 | 6.4 ± 0.9 | 33 ± 5 | -8.7 ± 1.4 | 0.4 ± 0.8 | 90.9 ± 5.6 | -158.0 ± 99.1 | 4.24 ± 0.08 | 3.20 ± 0.07 | 5.83 ± 0.09 | 5.66 ± 0.16 | 4.95 ± 0.52 | 1.14 ± 0.01 | 1.34 ± 0.06 | 450.6 ± 41.7 | 1.25 ± 0.00 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_rough21_s20 | 76% | 127% | 111% | 102% | 104% | 102% |
+| tripod_rough22_s20 | 54% | 63% | 100% | 101% | 103% | 102% |
+| tripod_rough21_s30 | 52% | 100% | 78% | 101% | 104% | 104% |
+| tripod_rough22_s30 | 49% | 84% | 73% | 101% | 103% | 103% |
+| ripple_rough21_s20 | 98% | 77% | 83% | 101% | 104% | 103% |
+| ripple_rough22_s20 | 51% | 75% | 74% | 101% | 104% | 102% |
+| ripple_rough21_s30 | 55% | 100% | 67% | 101% | 105% | 104% |
+| ripple_rough22_s30 | 44% | 87% | 72% | 101% | 104% | 102% |
+| wave_rough21_s20 | 100% | 68% | 100% | 105% | 104% | 102% |
+| wave_rough22_s20 | 100% | 90% | 100% | 104% | 104% | 103% |
+| wave_rough21_s30 | 100% | 58% | 100% | 102% | 103% | 103% |
+| wave_rough22_s30 | 100% | 85% | 100% | 105% | 103% | 103% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_rough21_s20 | 46% | 99% | 86% | 5.8% | 1.7% |
+| tripod_rough22_s20 | 45% | 98% | 89% | 6.1% | 3.4% |
+| tripod_rough21_s30 | 46% | 98% | 83% | 4.9% | 1.5% |
+| tripod_rough22_s30 | 43% | 92% | 82% | 4.5% | 1.8% |
+| ripple_rough21_s20 | 43% | 100% | 86% | 10.4% | 1.8% |
+| ripple_rough22_s20 | 40% | 100% | 85% | 10.9% | 2.0% |
+| ripple_rough21_s30 | 38% | 100% | 85% | 10.5% | 1.4% |
+| ripple_rough22_s30 | 40% | 100% | 84% | 10.5% | 1.4% |
+| wave_rough21_s20 | 49% | 100% | 97% | 14.7% | 5.5% |
+| wave_rough22_s20 | 81% | 100% | 100% | 12.1% | 8.2% |
+| wave_rough21_s30 | 46% | 100% | 89% | 13.1% | 2.7% |
+| wave_rough22_s30 | 71% | 100% | 98% | 13.3% | 6.6% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[locomotion_node-7] Traceback (most recent call last):
+[locomotion_node-7]     raise handler.exception()
+[locomotion_node-7] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[gazebo-1] [INFO] [1797681254.466585266] [controller_manager.pal_statistics]: publish_async_failures_ 0
+[gazebo-1] [INFO] [1797681254.468597302] [controller_manager.pal_statistics]: publish_async_failures_ 18
+[ERROR] [locomotion_node-7]: process has died [pid 38958, exit code 1, cmd '/home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/lib/hexapod_locomotion/locomotion_node --ros-args --params-file /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --params-file /tmp/launch_params_zn6xcq1_ --params-file /tmp/launch_params_a2_rk5ol'].
+
+results: /home/t/49x_Hexapod/ros2_ws/results/gait_rough_stride50 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations

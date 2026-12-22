@@ -15,6 +15,11 @@
 #        parallel run 1 of 3 (own ROS_DOMAIN_ID, no sweep of the others, results/<plan>/shard_1,
 #        runner --shard 1/3); start all slots at once with scripts/run_ai_parallel.sh
 #
+#   bash scripts/run_e2.sh --real --hw hw_v2_est --plan s1_flat     # hardware set (hexapod_bringup/config/hw_sets.yaml)
+#   bash scripts/run_e2.sh --real --hw-override "{servo_tau_s: 0.1}" --tag tau0.1 --plan s1_flat   # one value changed
+#   bash scripts/run_e2.sh --real --step 0.0005 --tag step0.5ms --plan s1_flat                     # physics step (s)
+#        --tag NAME writes to results/<plan>_NAME; --hw other than hw_v1 does so by itself
+#
 # Results: ros2_ws/results/<plan>/ (e2_summary.md, e2_trials.csv, e2_meta.json, samples/, run_e2_log.txt);
 # full launch output: ros2_ws/log/run_e2_launch.log
 set -uo pipefail
@@ -22,7 +27,7 @@ script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ws="$(dirname -- "$script_dir")"
 cd -- "$ws"
 
-build=0; quick=0; real=false; ai=false; plan="e2"; slot=""; headless=false; runner_args=()
+build=0; quick=0; real=false; ai=false; plan="e2"; slot=""; headless=false; hw="hw_v1"; hw_over=""; step=""; tag=""; gait_cfg=""; runner_args=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --build) build=1 ;;
@@ -32,6 +37,11 @@ while [[ $# -gt 0 ]]; do
     --plan) plan="$2"; shift ;;
     --slot) slot="$2"; headless=true; shift ;;   # parallel runs have no GUI
     --headless) headless=true ;;
+    --hw) hw="$2"; shift ;;
+    --hw-override) hw_over="$2"; shift ;;
+    --step) step="$2"; shift ;;
+    --tag) tag="$2"; shift ;;
+    --gait-config) gait_cfg="$2"; shift ;;   # a file of hexapod_locomotion/config
     --) shift; runner_args=("$@"); break ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -46,9 +56,17 @@ stale="$ws/build/hexapod_interfaces/ament_cmake_python/hexapod_interfaces/hexapo
 if [[ -d "$ws/build_final1" || ( -d "$stale" && ! -L "$stale" ) ]]; then
   build_base="build_final1"; install_base="install_final1"
 fi
+export HEXAPOD_GAIT_CONFIG="${gait_cfg:-gait.yaml}"   # action space / reward of the AI pipeline
 export COLCON_BUILD_BASE="$build_base" COLCON_INSTALL_BASE="$install_base"
 
-out_dir="$ws/results/$plan"
+if [[ $real != true && ( "$hw" != hw_v1 || -n "$hw_over" ) ]]; then
+  echo "--hw / --hw-override need --real" >&2; exit 2
+fi
+if [[ -z "$tag" && ( -n "$hw_over" || -n "$step" || -n "$gait_cfg" ) ]]; then
+  echo "--hw-override / --step / --gait-config change the simulation: give the results their own --tag" >&2; exit 2
+fi
+[[ "$hw" != hw_v1 ]] && tag="$hw${tag:+_$tag}"
+out_dir="$ws/results/$plan${tag:+_$tag}"
 log_suffix=""
 if [[ -n "$slot" ]]; then
   k="${slot%/*}"
@@ -61,7 +79,7 @@ mkdir -p "$out_dir" "$ws/log"
 log_file="$out_dir/run_e2_log.txt"
 : > "$log_file"
 log() { echo "$@" | tee -a "$log_file"; }
-log "=== run_e2 $(date -Iseconds)  plan=$plan build=$build_base install=$install_base quick=$quick real=$real ai=$ai args=${runner_args[*]:-} ==="
+log "=== run_e2 $(date -Iseconds)  plan=$plan build=$build_base install=$install_base quick=$quick real=$real ai=$ai hw=$hw override=${hw_over:-none} step=${step:-world} args=${runner_args[*]:-} ==="
 
 set +u; source /opt/ros/jazzy/setup.bash; set -u
 if [[ $build -eq 1 ]]; then
@@ -83,9 +101,17 @@ log "ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0} slot=${slot:-none}"   # e2_runner's `gz s
 _SIM_GUARD_WS="$ws"
 log "GZ_PARTITION=$GZ_PARTITION"
 
-launch_log="$ws/log/run_e2_launch${log_suffix}.log"
-setsid ros2 launch hexapod_bringup sim.launch.py world:=flat_world.sdf use_rviz:=false use_camera:=$ai \
-  real_constraints:=$real ai_pipeline:=$ai headless:=$headless \
+launch_log="$ws/log/run_e2_launch${tag:+_$tag}${log_suffix}.log"
+world="flat_world.sdf"
+if [[ -n "$step" ]]; then
+  world="$ws/log/flat_world_step_${step}.sdf"   # an absolute path is used as is
+  sed "s|<max_step_size>[^<]*<|<max_step_size>${step}<|" src/hexapod_simulation/worlds/flat_world.sdf > "$world"
+  grep -q "<max_step_size>${step}<" "$world" || { log "ABORT: could not set the physics step"; exit 1; }
+fi
+hw_args=()
+[[ -n "$hw_over" ]] && hw_args=("hw_overrides:=$hw_over")
+setsid ros2 launch hexapod_bringup sim.launch.py world:="$world" use_rviz:=false use_camera:=$ai \
+  real_constraints:=$real ai_pipeline:=$ai headless:=$headless hw_set:="$hw" gait_config:="${gait_cfg:-gait.yaml}" "${hw_args[@]}" \
   > "$launch_log" 2>&1 &
 launch_pid=$!
 cleanup() { sim_guard_stop "$launch_pid" 2>&1 | tee -a "$log_file"; }
@@ -93,6 +119,8 @@ trap cleanup EXIT
 
 extra=(--config "$(ros2 pkg prefix --share hexapod_evaluation)/config/$plan.yaml")
 [[ $quick -eq 1 ]] && extra+=(--quick)
+[[ -n "$gait_cfg" ]] && extra+=(--gait-config "$(ros2 pkg prefix --share hexapod_locomotion)/config/$gait_cfg")
+[[ $real == true && -z "$hw_over" ]] && extra+=(--expect-hw "$hw")
 log "--- e2_runner ${extra[*]:-} ${runner_args[*]:-} ---"
 PYTHONUNBUFFERED=1 ros2 run hexapod_evaluation e2_runner \
   --out "$out_dir" "${extra[@]}" "${runner_args[@]}" 2>&1 | tee -a "$log_file"

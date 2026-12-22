@@ -1,0 +1,50 @@
+=== run_e2 2026-12-20T00:15:09+07:00  plan=p2_data build=build_final1 install=install_final1 quick=0 real=true ai=true hw=hw_v1 override=none step=world args=--check ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=71 slot=none
+GZ_PARTITION=hexapod_95937_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p2_data.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --expect-hw hw_v1 --check ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash f89c35488983, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 2 conditions x 1 trials, 0.3 m; camera snapshots on
+world state readable via pose/info; no terrain left over
+c00_patch_mu0.4_a00_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+c00_patch_mu0.4_a00_01: SKIP - no valid context (39% valid): a trial without the context the policy would see is no training sample
+c00_patch_mu0.4_a00_01: retry 1/2 after a skip
+c00_patch_mu0.4_a00_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+c00_patch_mu0.4_a00_01: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+c00_patch_mu0.4_a00_01: retry 2/2 after a skip
+c00_patch_mu0.4_a00_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+c00_patch_mu0.4_a00_01: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+p_rough10-40_s110_wave_b115_s35_v100_01: only 27% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+p_rough10-40_s110_wave_b115_s35_v100_01: SKIP - no valid context (23% valid): a trial without the context the policy would see is no training sample
+p_rough10-40_s110_wave_b115_s35_v100_01: retry 1/2 after a skip
+p_rough10-40_s110_wave_b115_s35_v100_01: OK   [rough 10-40 mm (seed 110)] v   20.1 mm/s  SSMmin  -22.6 mm  slip   3.4 mm  CoT   2.36  pitch  -1.0 deg    R -0.617
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-20 00:15:23; seed 2; course 0.3 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| p_rough10-40_s110_wave_b115_s35_v100 | 25 | 1/1 (100%) | 0 | 20.1 ± 0.0 | 80 ± 0 | -22.6 ± 0.0 | -4.6 ± 0.0 | 55.4 ± 0.0 | -239.1 ± 0.0 | 3.31 ± 0.00 | 2.78 ± 0.00 | 3.36 ± 0.00 | 3.41 ± 0.00 | 2.36 ± 0.00 | 0.85 ± 0.00 | 2.01 ± 0.00 | 12.0 ± 0.0 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| p_rough10-40_s110_wave_b115_s35_v100 | 54% | 92% | 100% | 101% | 104% | 102% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| p_rough10-40_s110_wave_b115_s35_v100 | 51% | 100% | 85% | 17.9% | 0.8% |
+
+CHECK FAILED: 1 trial(s) ran, 1 skipped
+[ros2run]: Process exited with failure 2
+
+--- launch log: errors / warnings (last 40 lines) ---
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p2_data_check (exit 2)
+sim_guard (after run): parallel mode - no sweep of other simulations

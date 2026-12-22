@@ -172,13 +172,29 @@ def terrain(scenario: dict | None, start_xy, name: str) -> dict:
 def course_layout(scenario: dict, start_xy, name: str) -> dict:
     """Course from a list of segments starting on level ground at the start point and going
     along +x: {"flat": length_m} | {"rough": length_m, min_m, amp_m, seed} | {"ramp": run_m,
-    "deg": angle} (uphill). Used when the course ends on a ramp (no convex top edge: the
+    "deg": angle} (uphill; deg < 0 = downhill). A course whose first segment is a downhill ramp
+    starts on that ramp (19 Dec 2026, ramp -> flat of H3b). Used when the course ends on a ramp (no convex top edge: the
     blind planner loses the front feet over a ramp-top break, check runs 18 Dec 2026).
     Level parts at height 0 use the world ground; raised ones get a support box."""
     x0, y0 = float(start_xy[0]), float(start_xy[1])
     W, T = RAMP["width"], RAMP["thickness"]
     lead = float(scenario.get("lead_m", 0.3))           # level ground behind the start point
-    x, z = x0 - lead, 0.0
+    layout, rise, low = [dict(s) for s in scenario["layout"]], 0.0, 0.0
+    for s in layout:
+        rise += float(s["ramp"]) * math.sin(math.radians(float(s["deg"]))) if "ramp" in s else 0.0
+        low = min(low, rise)
+    z_start = -low                                      # 0 unless the course goes below its start
+    start_deg = float(layout[0]["deg"]) if "ramp" in layout[0] else 0.0
+    if start_deg < 0:
+        lead = 0.5
+        a0 = math.radians(start_deg)
+        layout[0]["ramp"] = float(layout[0]["ramp"]) + lead
+        x, z = x0 - lead * math.cos(a0), z_start - lead * math.sin(a0)
+        lead *= math.cos(a0)
+    else:
+        layout.insert(0, {"flat": lead})
+        start_deg = 0.0
+        x, z = x0 - lead, z_start
     mu = float(scenario.get("mu", 0.8))
     links, profile, goal = [], [], -lead
 
@@ -189,8 +205,7 @@ def course_layout(scenario: dict, start_xy, name: str) -> dict:
         return re.sub(r"<link name=['\"][^'\"]*['\"]>", f"<link name='{label}'>{pose.group(0) if pose else ''}",
                       body, count=1)
 
-    segs = [{"flat": lead}] + list(scenario["layout"])
-    for i, seg in enumerate(segs):
+    for i, seg in enumerate(layout):
         if "ramp" in seg:
             run, a = float(seg["ramp"]), math.radians(float(seg["deg"]))
             t, n = (math.cos(a), 0.0, math.sin(a)), (-math.sin(a), 0.0, math.cos(a))
@@ -202,7 +217,7 @@ def course_layout(scenario: dict, start_xy, name: str) -> dict:
             goal += run * math.cos(a)
             continue
         length = float(seg.get("flat", seg.get("rough", 0.0)))
-        if z > 0:
+        if z > 1e-6:
             links.append(link(box_model_sdf("f", (length, W, z), (x + length / 2, y0, z / 2, 0, 0, 0), mu=mu,
                                             colour=_colour(mu)), f"seg{i}"))
         if "rough" in seg:
@@ -212,7 +227,7 @@ def course_layout(scenario: dict, start_xy, name: str) -> dict:
         profile.append((x, x + length, 0.0, x, z))
         x += length
         goal += length
-    if z > 0:   # run-out at the end
+    if z > 1e-6:   # run-out at the end
         links.append(link(box_model_sdf("f", (0.6, W, z), (x + 0.3, y0, z / 2, 0, 0, 0), mu=mu,
                                         colour=_colour(mu)), "end"))
         profile.append((x, x + 0.6, 0.0, x, z))
@@ -221,7 +236,8 @@ def course_layout(scenario: dict, start_xy, name: str) -> dict:
     sdf = (f"<?xml version='1.0'?><sdf version='1.10'><model name='{name}'><static>true</static>"
            f"{''.join(links)}</model></sdf>")
     goal -= float(scenario.get("end_margin_m", 0.1))
-    return {"sdf": sdf, "ground_point": (x0, y0, 0.0), "slope_deg": 0.0, "start_pitch": 0.0,
+    return {"sdf": sdf, "ground_point": (x0, y0, z_start), "slope_deg": start_deg,
+            "start_pitch": -math.radians(start_deg),
             "metric_slope_deg": 0.0, "profile": tuple(profile), "course_length_m": goal,
             "describe": "course " + " -> ".join(
                 (f"ramp {s['deg']:g} deg {s['ramp']:g} m" if "ramp" in s else

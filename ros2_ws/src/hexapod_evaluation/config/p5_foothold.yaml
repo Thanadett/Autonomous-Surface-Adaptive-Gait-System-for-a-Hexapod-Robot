@@ -1,0 +1,30 @@
+# P5 of the simulation plan (19 Dec 2026): foothold adaptation, run twice:
+#   run_plan_parallel.sh p5_foothold 4 gait_fast90.yaml blind     and     gait_fast90_fh.yaml fh
+# Criteria fixed beforehand: fh must (1) not be worse on flat ground and the 20 deg ramp (success equal,
+# speed within 5 %), (2) pass more trials on obstacles > 10 mm and over the 25 deg ramp top.
+p5_foothold:
+  n: 3
+  distance_m: 0.8
+  stall_s: 15.0
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  nominal_posture: [0.100, 0.035]
+  speeds: {common: 1.0}
+  posture_control: true
+  scenarios:
+    flat: {type: patch, mu: 0.8}
+    r20: {type: ramp, angle_deg: 20, mu: 0.8}
+    obst10: {type: obstacle, height_m: 0.010}
+    obst20: {type: obstacle, height_m: 0.020}
+    obst30: {type: obstacle, height_m: 0.030}
+    obst40: {type: obstacle, height_m: 0.040}
+    rough40: {type: rough, min_m: 0.010, amp_m: 0.040, seed: 151}
+    top25: {type: course, name: top25, mu: 0.8, layout: [{flat: 0.3}, {ramp: 0.6, deg: 25}, {flat: 0.8}]}
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

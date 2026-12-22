@@ -1,0 +1,223 @@
+{
+  "generated": "2026-12-19 19:20:35",
+  "seed": 2,
+  "n": 3,
+  "distance_m": 0.5,
+  "plan": {
+    "n": 3,
+    "distance_m": 0.5,
+    "stall_s": 15.0,
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "gaits": [
+      "tripod",
+      "ripple",
+      "wave"
+    ],
+    "nominal_posture": [
+      0.1,
+      0.02
+    ],
+    "speeds": {
+      "common": 1.0
+    },
+    "posture_control": true,
+    "scenarios": {
+      "flat_mu080": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "r20_mu080": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "r35_mu080": {
+        "type": "ramp",
+        "angle_deg": 35,
+        "mu": 0.8
+      }
+    },
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "p1_sens"
+  },
+  "cycle_times_s": {
+    "tripod": 1.25,
+    "ripple": 1.68,
+    "wave": 3.15
+  },
+  "conditions": [
+    {
+      "gait": "tripod",
+      "speed": 0.1411,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "tripod_flat_mu080_s20"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.1411,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "tripod_r20_mu080_s20"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.1411,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 35,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "tripod_r35_mu080_s20"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0788,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "ripple_flat_mu080_s20"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0788,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "ripple_r20_mu080_s20"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0788,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 35,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "ripple_r35_mu080_s20"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0336,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "wave_flat_mu080_s20"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0336,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "wave_r20_mu080_s20"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0336,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.02,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 35,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "wave_r35_mu080_s20"
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_45963_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "b08ddde+",
+  "hw_hash": "f89c35488983"
+}

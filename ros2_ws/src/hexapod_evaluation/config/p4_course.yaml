@@ -1,0 +1,43 @@
+# P4 of the simulation plan (22 Dec 2026): the AI selector (gait_fast90, model trained on P2 data) on
+# mixed-terrain courses it has not seen. Written before any P4 run; only the courses may change after the
+# check runs, and only if a course cannot be passed by any fixed gait (as in ai_course, 18 Dec).
+#   criterion  per course: AI's mean reward (reward v2, equal weights) higher than the best fixed gait's on
+#              that course, Welch t-test p < 0.05 (as ai_course); reported as is either way
+#   secondary  AI vs rule; success and falls per policy; gait choices per terrain segment
+#   courses    three; rough seeds 201-203 (training 101-133, ai_course 41/42); downhill was trained in P2,
+#              so course C has one (ai_course had none)
+#   policies   ai, rule, fixed tripod / ripple / wave; nominal posture 100 / 30 mm, 100 % - stronger
+#              baselines than ai_course's 100 / 20 mm on rough ground (P2 (e) used 100 / 30)
+#   model      results/ai_model_fast90 (kernel, h_c 0.08, kappa 1, context prior, tie-break; chosen in P3)
+#   n          5 per policy per course
+#   bash scripts/run_plan_parallel.sh p4_course 3 gait_fast90.yaml fast90 --ai -- \
+#     --config $PWD/src/hexapod_evaluation/config/p4_course.yaml --model $PWD/results/ai_model_fast90/bandit.npz
+p4_course:
+  ai: true
+  stall_s: 15.0
+  distance_m: 2.12   # meta default only; each course uses its own length (ai_plan._distance)
+  mode: eval
+  n: 5
+  posture_control: true
+  policies: [ai, rule, fixed_tripod, fixed_ripple, fixed_wave]
+  nominal: {stance_m: 0.100, step_m: 0.030, speed_frac: 1.0}
+  terrains:
+    # A: flat -> rough -> flat -> ramp up 12 deg -> 28 deg, ends on the ramp (ai_course A, new rough seed)
+    - {type: course, name: A, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.5}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 201},
+       {flat: 0.5}, {ramp: 0.25, deg: 12, mu: 0.9}, {ramp: 0.7, deg: 28, mu: 0.9}]}
+    # B: ramp up 20 deg -> long flat -> rough -> flat (ai_course B, new rough seed)
+    - {type: course, name: B, ramp_deg: 20, ramp_mu: 0.9, ramp_run_m: 0.6, fillet_deg: 10, fillet_run_m: 0.25, plateau_mu: 0.8,
+       flat1_m: 1.0, rough: {min_m: 0.010, amp_m: 0.030, seed: 202, length_m: 0.6}, flat2_m: 0.5}
+    # C: (new) starts on a 20 deg downhill (as P2 (e) down20_flat) -> flat -> rough -> flat
+    - {type: course, name: C, mu: 0.8, layout: [{ramp: 0.9, deg: -20}, {flat: 0.5}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 203},
+       {flat: 0.4}]}
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

@@ -1,0 +1,1771 @@
+{
+ "d1": {
+  "speed + CoT (reward v2 on the robot as it is now)": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.43030303030303024,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.03776164548901495
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.804839968774395,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.018219121311132347
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.9636363636363635,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.309090909090909,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.7461538461538462,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01366327631319042
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.23636363636363633,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": -0.406060606060606,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.3055284985470964,
+    "action_regret": 0.2980212719385058
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.2538461538461539,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.3923076923076923,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.4915384615384616,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.5492307692307692,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.42076923076923073,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.9026086956521738,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.9078260869565216,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.9510489510489512,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.9720279720279721,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.8461538461538463,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.07202139842643637
+   }
+  ],
+  "+ NESM (switches)": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.19999999999999998,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.6172848832817104,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.6121212121212121,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.5636363636363636,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.46153846153846156,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01366327631319042
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.29696969696969694,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.28484848484848485,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.037391302304028984
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.19999999999999998,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.2869230769230769,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.48461538461538467,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.5576923076923077,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.4323076923076923,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.9486956521739129,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.9286956521739129,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.8951048951048951,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.7902097902097903,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.08784406180132424
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.8601398601398602,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.0
+   }
+  ],
+  "+ NESM (planned stance)": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.8545454545454544,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.9191659741633301,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.9515151515151514,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.006060606060606061,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.8892307692307693,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01366327631319042
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.5515151515151515,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.06666666666666665,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.06699421193546762
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.49846153846153846,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.5115384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.5415384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.6215384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.4323076923076923,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.906086956521739,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.917391304347826,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.9300699300699302,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.9580419580419581,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.08784406180132424
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.7132867132867133,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.07202139842643637
+   }
+  ],
+  "+ NESM (switches) + distance ratio": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.19999999999999998,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.6220190879101509,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.6121212121212121,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.5636363636363636,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.46153846153846156,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01366327631319042
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.29696969696969694,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.41818181818181815,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.037391302304028984
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.3792307692307692,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.4469230769230769,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.6338461538461537,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.7115384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.6961538461538461,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.946086956521739,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.9252173913043478,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.007428225575904127
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.9790209790209792,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.8881118881118882,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.08784406180132424
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.965034965034965,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.0
+   }
+  ],
+  "+ NESM (switches) + slip_index": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.13939393939393938,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.5914482133413916,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.6363636363636362,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.5878787878787878,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.4738461538461538,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01369478339640505
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.32121212121212117,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.4424242424242424,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.037391302304028984
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.10923076923076921,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": -0.009999999999999998,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.06606684127886672
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.2569230769230769,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.04100060587549348
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.2976923076923077,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.053973770635969344
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.1853846153846154,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.9069565217391303,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.8817391304347826,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.007428225575904127
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.8811188811188813,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.8601398601398602,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.20737242200478911
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.7902097902097903,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.0
+   }
+  ],
+  "+ NESM (switches) + both slip proxies": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.13939393939393938,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.6081690211780111,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.6484848484848483,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.5636363636363636,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.46615384615384614,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01366327631319042
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.32121212121212117,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.4424242424242424,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.037391302304028984
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.10999999999999999,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.09615384615384616,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.3384615384615385,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.3915384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.053973770635969344
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.2792307692307692,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.96,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.8904347826086956,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.007428225575904127
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.8811188811188813,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.8741258741258742,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.08784406180132424
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.8741258741258742,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.0
+   }
+  ],
+  "+ NESM (planned stance) + distance ratio": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.8545454545454544,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.9521543149253355,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.9515151515151514,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": 0.29696969696969694,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.8892307692307693,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.01366327631319042
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.5515151515151515,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.06666666666666665,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.06699421193546762
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.6415384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.6407692307692306,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.6853846153846154,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.7361538461538463,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.6961538461538461,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.9165217391304347,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.9069565217391303,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.07612249367713644
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.965034965034965,
+    "gait_v2": "tripod",
+    "gait_new": "ripple",
+    "gait_loss": 0.03424248663458866,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.965034965034965,
+    "gait_v2": "tripod",
+    "gait_new": "ripple",
+    "gait_loss": 0.09971796438758757,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.8811188811188813,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.09104722655769223
+   }
+  ],
+  "[v2 without slip]": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.8060606060606059,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.9090931983581377,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.9515151515151514,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.01818181818181818,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12583413070943594
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.8946153846153846,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.5515151515151515,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.9999999999999999,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.5107692307692308,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.5130769230769231,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.5415384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.6215384615384615,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.43076923076923074,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.9426086956521739,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.9669565217391304,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.9440559440559443,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.9860139860139862,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.9090909090909092,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.0
+   }
+  ],
+  "[v2 with slip replaced by distance ratio]": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.8060606060606059,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.9480748407242328,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.9515151515151514,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": 0.33333333333333326,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.8946153846153846,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.5515151515151515,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.9636363636363635,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.6407692307692306,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06603517752532653,
+    "action_regret": 0.051710207372673594
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.643076923076923,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.09005751942541501,
+    "action_regret": 0.05933903040036359
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.6961538461538461,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.036375503343816964,
+    "action_regret": 0.030294606092800783
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.7538461538461538,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06274768718498205,
+    "action_regret": 0.049221655672270194
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.6938461538461538,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.06032944036717995,
+    "action_regret": 0.029707907470609446
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.9495652173913043,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.9252173913043478,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.007428225575904127
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.9790209790209792,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.9930069930069931,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.9370629370629372,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.02916731832842323,
+    "action_regret": 0.0
+   }
+  ],
+  "[v2 with NESM replaced by switches]": [
+   {
+    "terrain": "patch_mu0.5",
+    "n": 10,
+    "rho": 0.2606060606060606,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.026394549089227684,
+    "action_regret": 0.027908622334060634
+   },
+   {
+    "terrain": "patch_mu0.8",
+    "n": 62,
+    "rho": 0.6589861751152073,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.01007480644727421,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "patch_mu1",
+    "n": 10,
+    "rho": 0.6484848484848483,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu0.5",
+    "n": 10,
+    "rho": -0.28484848484848485,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.11307505680636037,
+    "action_regret": 0.12027487847364987
+   },
+   {
+    "terrain": "ramp15_mu0.8",
+    "n": 25,
+    "rho": 0.5969230769230769,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.03740516537255959,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp15_mu1",
+    "n": 10,
+    "rho": 0.32121212121212117,
+    "gait_v2": "ripple",
+    "gait_new": "tripod",
+    "gait_loss": 0.017084745323780615,
+    "action_regret": 0.0031574126752505344
+   },
+   {
+    "terrain": "ramp30_mu0.5",
+    "n": 10,
+    "rho": 0.28484848484848485,
+    "gait_v2": "ripple",
+    "gait_new": "wave",
+    "gait_loss": 0.019660763756816357,
+    "action_regret": 0.037391302304028984
+   },
+   {
+    "terrain": "ramp30_mu0.8",
+    "n": 25,
+    "rho": 0.8400000000000001,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.031775197659528215
+   },
+   {
+    "terrain": "ramp30_mu1",
+    "n": 25,
+    "rho": 0.8684615384615384,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp35_mu0.8",
+    "n": 25,
+    "rho": 0.9453846153846153,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp35_mu1",
+    "n": 25,
+    "rho": 0.9569230769230769,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "ramp40_mu1",
+    "n": 25,
+    "rho": 0.9992307692307693,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s21",
+    "n": 24,
+    "rho": 0.994782608695652,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   },
+   {
+    "terrain": "rough10-30_s22",
+    "n": 24,
+    "rho": 0.96,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.007428225575904127
+   },
+   {
+    "terrain": "rough10-30_s23",
+    "n": 12,
+    "rho": 0.9860139860139862,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.12901853555759835
+   },
+   {
+    "terrain": "rough10-30_s24",
+    "n": 12,
+    "rho": 0.9580419580419581,
+    "gait_v2": "tripod",
+    "gait_new": "tripod",
+    "gait_loss": 0.0,
+    "action_regret": 0.08784406180132424
+   },
+   {
+    "terrain": "rough10-30_s25",
+    "n": 12,
+    "rho": 0.965034965034965,
+    "gait_v2": "ripple",
+    "gait_new": "ripple",
+    "gait_loss": 0.0,
+    "action_regret": 0.0
+   }
+  ]
+ },
+ "d2": [
+  {
+   "rmse": 0.33160691744941684,
+   "r2": 0.30882936701371777,
+   "agree": 15,
+   "n": 18,
+   "loss": 0.0030867704120917175,
+   "name": "camera, 4 features (current model)",
+   "mu": {
+    "rmse": 0.46511322676497013,
+    "r2": -0.3597388124043164,
+    "agree": 13,
+    "n": 18,
+    "loss": 0.02265307477648879
+   }
+  },
+  {
+   "rmse": 0.3596468963360074,
+   "r2": 0.18699962154936545,
+   "agree": 14,
+   "n": 18,
+   "loss": 0.003646481881384729,
+   "name": "slope pitch + roughness",
+   "mu": {
+    "rmse": 0.49726137533430886,
+    "r2": -0.5542023732657719,
+    "agree": 14,
+    "n": 18,
+    "loss": 0.003646481881384729
+   }
+  },
+  {
+   "rmse": 0.411725550342441,
+   "r2": -0.06550073006143275,
+   "agree": 14,
+   "n": 18,
+   "loss": 0.003646481881384729,
+   "name": "slope pitch only",
+   "mu": {
+    "rmse": 0.5257521914689164,
+    "r2": -0.7374019210757536,
+    "agree": 14,
+    "n": 18,
+    "loss": 0.003646481881384729
+   }
+  },
+  {
+   "rmse": 0.3454159409401189,
+   "r2": 0.2500663054354616,
+   "agree": 12,
+   "n": 18,
+   "loss": 0.0058061595337304955,
+   "name": "without slope",
+   "mu": {
+    "rmse": 0.44201074108533445,
+    "r2": -0.22801525051114857,
+    "agree": 8,
+    "n": 18,
+    "loss": 0.046702826913813444
+   }
+  },
+  {
+   "rmse": 0.41127646584370775,
+   "r2": -0.06317763448482916,
+   "agree": 14,
+   "n": 18,
+   "loss": 0.003646481881384729,
+   "name": "without roughness and step",
+   "mu": {
+    "rmse": 0.5256126811284562,
+    "r2": -0.736479991016318,
+    "agree": 14,
+    "n": 18,
+    "loss": 0.003646481881384729
+   }
+  },
+  {
+   "rmse": 0.4127410250258003,
+   "r2": -0.07076308658791608,
+   "agree": 14,
+   "n": 18,
+   "loss": 0.003646481881384729,
+   "name": "body pitch from the IMU only (no camera)",
+   "mu": {
+    "rmse": 0.5303862851779856,
+    "r2": -0.7681645743615897,
+    "agree": 15,
+    "n": 18,
+    "loss": 0.003646481881384729
+   }
+  },
+  {
+   "rmse": 0.39399370082972146,
+   "r2": 0.02429917787995406,
+   "agree": 13,
+   "n": 18,
+   "loss": 0.01767289933536027,
+   "name": "camera + noise (0.15 of full scale)",
+   "mu": {
+    "rmse": 0.47970666088248176,
+    "r2": -0.4464039921725931,
+    "agree": 12,
+    "n": 18,
+    "loss": 0.01108872916039452
+   }
+  },
+  {
+   "rmse": 0.31523818076623134,
+   "r2": 0.3753802110819089,
+   "agree": 16,
+   "n": 18,
+   "loss": 0.0030867704120917175,
+   "name": "camera + tilt_variance felt before",
+   "mu": {
+    "rmse": 0.42626093331667186,
+    "r2": -0.14206067400837874,
+    "agree": 14,
+    "n": 18,
+    "loss": 0.02265307477648879
+   }
+  },
+  {
+   "rmse": 0.3194309393093532,
+   "r2": 0.3586544713355211,
+   "agree": 12,
+   "n": 18,
+   "loss": 0.02746761526289161,
+   "name": "camera + slip_index felt before",
+   "mu": {
+    "rmse": 0.43375179490078797,
+    "r2": -0.18255319027159622,
+    "agree": 9,
+    "n": 18,
+    "loss": 0.04911198437020866
+   }
+  },
+  {
+   "rmse": 0.31629742599342947,
+   "r2": 0.3711755357049289,
+   "agree": 13,
+   "n": 18,
+   "loss": 0.027291676005271572,
+   "name": "camera + both felt before",
+   "mu": {
+    "rmse": 0.4208361421501446,
+    "r2": -0.11317687456879644,
+    "agree": 8,
+    "n": 18,
+    "loss": 0.06608578984504734
+   }
+  },
+  {
+   "rmse": 0.29722992048528535,
+   "r2": 0.444705764918235,
+   "agree": 14,
+   "n": 18,
+   "loss": 0.0047778592949765854,
+   "name": "[LEAK, for reference: own slip_index]",
+   "mu": {
+    "rmse": 0.41540031951905954,
+    "r2": -0.08460541075387584,
+    "agree": 12,
+    "n": 18,
+    "loss": 0.06428052020979814
+   }
+  }
+ ],
+ "slip_vs_mu": [
+  [
+   0,
+   0.5,
+   10,
+   0.12569869373464215,
+   0.043094603151690745,
+   0.2828175798506683
+  ],
+  [
+   0,
+   0.8,
+   62,
+   0.11377494247946239,
+   0.045043802470821105,
+   0.18698227391549194
+  ],
+  [
+   0,
+   1.0,
+   10,
+   0.12097039173437779,
+   0.04570756928673394,
+   0.1929517713213863
+  ],
+  [
+   35,
+   0.8,
+   25,
+   0.18275042249836826,
+   0.04935904708404307,
+   0.2549782724785547
+  ],
+  [
+   35,
+   1.0,
+   25,
+   0.1842770609136418,
+   0.047484396760629106,
+   0.27385182974730216
+  ],
+  [
+   40,
+   1.0,
+   25,
+   0.18430056077098214,
+   0.047610858320747976,
+   0.26625868353413135
+  ]
+ ]
+}

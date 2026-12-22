@@ -1,0 +1,109 @@
+=== run_e2 2026-12-19T23:49:28+07:00  plan=p2e_switch build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args=--n 1 --distance 1.1 --resume ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=70 slot=none
+GZ_PARTITION=hexapod_95938_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p2e_switch.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --expect-hw hw_v1 --n 1 --distance 1.1 --resume ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash f89c35488983, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 20 conditions x 1 trials, 1.1 m; camera snapshots off
+resume: 5 trial(s) already in /home/t/49x_Hexapod/ros2_ws/results/p2e_switch_check/e2_trials.csv
+world state readable via pose/info; no terrain left over
+x_rough_flat_before_01: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   70.6 mm/s  SSMmin  -16.4 mm  slip   6.3 mm  CoT   1.79  pitch  -0.1 deg  
+x_rough_flat_at_01: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   70.8 mm/s  SSMmin  -94.3 mm  slip   4.6 mm  CoT   1.75  pitch   0.1 deg  
+x_rough_flat_after_01: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   63.6 mm/s  SSMmin  -84.0 mm  slip   4.0 mm  CoT   1.81  pitch   0.5 deg  
+x_rough_flat_none_01: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   56.1 mm/s  SSMmin -104.4 mm  slip   3.8 mm  CoT   1.72  pitch   0.3 deg  
+x_rough_flat_all_01: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   97.2 mm/s  SSMmin   -7.2 mm  slip   5.2 mm  CoT   1.84  pitch  -0.1 deg  
+x_flat_up20_before_01: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   69.7 mm/s  SSMmin -233.8 mm  slip   3.9 mm  CoT   1.33  pitch -10.1 deg  
+x_flat_up20_at_01: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   65.4 mm/s  SSMmin  -26.8 mm  slip  11.1 mm  CoT   1.62  pitch  -9.9 deg  
+x_flat_up20_after_01: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   48.3 mm/s  SSMmin  -20.4 mm  slip  10.0 mm  CoT   3.48  pitch  -9.7 deg  
+x_flat_up20_none_01: FAIL [course flat 0.7 m -> ramp 20 deg 1.2 m] v   16.7 mm/s  SSMmin -165.3 mm  slip  16.6 mm  CoT  13.11  pitch  -6.4 deg  
+x_flat_up20_all_01: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   63.5 mm/s  SSMmin -254.8 mm  slip   4.3 mm  CoT   1.26  pitch  -9.5 deg  
+x_down20_flat_before_01: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   87.9 mm/s  SSMmin   -7.8 mm  slip   8.4 mm  CoT   1.60  pitch  13.1 deg  
+x_down20_flat_at_01: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   77.4 mm/s  SSMmin  -93.4 mm  slip   5.9 mm  CoT   1.81  pitch  13.9 deg  
+x_down20_flat_after_01: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   76.4 mm/s  SSMmin   -6.3 mm  slip   9.5 mm  CoT   1.72  pitch  13.3 deg  
+x_down20_flat_none_01: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   66.0 mm/s  SSMmin   -5.4 mm  slip   8.0 mm  CoT   1.34  pitch  12.1 deg  
+x_down20_flat_all_01: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v  117.8 mm/s  SSMmin   -7.6 mm  slip   6.7 mm  CoT   1.39  pitch  11.3 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-19 23:49:41; seed 2; course 1.1 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| x_flat_rough_before | 66 | 1/1 (100%) | 0 | 72.4 ± 0.0 | 109 ± 0 | -16.2 ± 0.0 | -7.8 ± 0.0 | 69.1 ± 0.0 | -243.8 ± 0.0 | 3.53 ± 0.00 | 2.86 ± 0.00 | 3.45 ± 0.00 | 3.39 ± 0.00 | 1.29 ± 0.00 | 0.87 ± 0.00 | 1.61 ± 0.00 | -0.8 ± 0.0 |
+| x_flat_rough_at | 66 | 1/1 (100%) | 0 | 69.0 ± 0.0 | 104 ± 0 | -22.3 ± 0.0 | -8.5 ± 0.0 | 68.1 ± 0.0 | -282.9 ± 0.0 | 3.45 ± 0.00 | 2.91 ± 0.00 | 5.60 ± 0.00 | 5.08 ± 0.00 | 1.59 ± 0.00 | 0.97 ± 0.00 | 1.64 ± 0.00 | 146.4 ± 0.0 |
+| x_flat_rough_after | 66 | 1/1 (100%) | 0 | 82.3 ± 0.0 | 124 ± 0 | -19.9 ± 0.0 | -5.2 ± 0.0 | 77.9 ± 0.0 | -302.2 ± 0.0 | 3.46 ± 0.00 | 2.88 ± 0.00 | 4.89 ± 0.00 | 4.88 ± 0.00 | 1.42 ± 0.00 | 0.68 ± 0.00 | 1.32 ± 0.00 | 26.6 ± 0.0 |
+| x_flat_rough_none | 66 | 1/1 (100%) | 0 | 118.7 ± 0.0 | 179 ± 0 | -89.3 ± 0.0 | -2.2 ± 0.0 | 86.0 ± 0.0 | -302.3 ± 0.0 | 3.30 ± 0.00 | 2.82 ± 0.00 | 3.79 ± 0.00 | 3.35 ± 0.00 | 1.27 ± 0.00 | 0.79 ± 0.00 | 1.17 ± 0.00 | -8.5 ± 0.0 |
+| x_flat_rough_all | 66 | 1/1 (100%) | 0 | 64.7 ± 0.0 | 98 ± 0 | -15.7 ± 0.0 | -5.3 ± 0.0 | 73.5 ± 0.0 | -299.2 ± 0.0 | 3.65 ± 0.00 | 3.02 ± 0.00 | 2.80 ± 0.00 | 3.39 ± 0.00 | 1.26 ± 0.00 | 0.88 ± 0.00 | 1.47 ± 0.00 | 35.2 ± 0.0 |
+| x_rough_flat_before | 66 | 1/1 (100%) | 0 | 70.6 ± 0.0 | 106 ± 0 | -16.4 ± 0.0 | -4.6 ± 0.0 | 78.4 ± 0.0 | -243.2 ± 0.0 | 3.57 ± 0.00 | 2.93 ± 0.00 | 6.30 ± 0.00 | 6.32 ± 0.00 | 1.79 ± 0.00 | 1.16 ± 0.00 | 1.86 ± 0.00 | -103.4 ± 0.0 |
+| x_rough_flat_at | 66 | 1/1 (100%) | 0 | 70.8 ± 0.0 | 107 ± 0 | -94.3 ± 0.0 | -4.8 ± 0.0 | 63.0 ± 0.0 | -245.4 ± 0.0 | 3.48 ± 0.00 | 2.89 ± 0.00 | 4.60 ± 0.00 | 5.13 ± 0.00 | 1.75 ± 0.00 | 1.25 ± 0.00 | 2.06 ± 0.00 | -27.0 ± 0.0 |
+| x_rough_flat_after | 66 | 1/1 (100%) | 0 | 63.6 ± 0.0 | 96 ± 0 | -84.0 ± 0.0 | -6.1 ± 0.0 | 62.9 ± 0.0 | -300.6 ± 0.0 | 3.45 ± 0.00 | 2.73 ± 0.00 | 4.05 ± 0.00 | 4.19 ± 0.00 | 1.81 ± 0.00 | 1.10 ± 0.00 | 2.39 ± 0.00 | -17.4 ± 0.0 |
+| x_rough_flat_none | 66 | 1/1 (100%) | 0 | 56.1 ± 0.0 | 85 ± 0 | -104.4 ± 0.0 | -5.9 ± 0.0 | 51.2 ± 0.0 | -299.6 ± 0.0 | 3.39 ± 0.00 | 2.72 ± 0.00 | 3.84 ± 0.00 | 4.36 ± 0.00 | 1.72 ± 0.00 | 1.21 ± 0.00 | 2.36 ± 0.00 | -2.8 ± 0.0 |
+| x_rough_flat_all | 66 | 1/1 (100%) | 0 | 97.2 ± 0.0 | 147 ± 0 | -7.2 ± 0.0 | 0.2 ± 0.0 | 93.1 ± 0.0 | -300.1 ± 0.0 | 3.55 ± 0.00 | 2.83 ± 0.00 | 5.15 ± 0.00 | 4.94 ± 0.00 | 1.84 ± 0.00 | 0.90 ± 0.00 | 1.48 ± 0.00 | -309.9 ± 0.0 |
+| x_flat_up20_before | 66 | 1/1 (100%) | 0 | 69.7 ± 0.0 | 105 ± 0 | -233.8 ± 0.0 | -2.7 ± 0.0 | 66.9 ± 0.0 | -312.6 ± 0.0 | 3.54 ± 0.00 | 2.73 ± 0.00 | 3.89 ± 0.00 | 4.08 ± 0.00 | 1.33 ± 0.00 | 1.66 ± 0.00 | 12.81 ± 0.00 | -20.8 ± 0.0 |
+| x_flat_up20_at | 66 | 1/1 (100%) | 0 | 65.4 ± 0.0 | 99 ± 0 | -26.8 ± 0.0 | -1.1 ± 0.0 | 68.0 ± 0.0 | -270.3 ± 0.0 | 3.51 ± 0.00 | 3.02 ± 0.00 | 11.08 ± 0.00 | 10.96 ± 0.00 | 1.62 ± 0.00 | 1.70 ± 0.00 | 12.68 ± 0.00 | -15.9 ± 0.0 |
+| x_flat_up20_after | 66 | 1/1 (100%) | 0 | 48.3 ± 0.0 | 73 ± 0 | -20.4 ± 0.0 | -5.1 ± 0.0 | 81.0 ± 0.0 | -301.9 ± 0.0 | 3.53 ± 0.00 | 2.88 ± 0.00 | 10.01 ± 0.00 | 9.57 ± 0.00 | 3.48 ± 0.00 | 3.05 ± 0.00 | 11.59 ± 0.00 | 129.7 ± 0.0 |
+| x_flat_up20_none | 66 | 0/1 (0%) | 0 | 16.7 ± 0.0 | 25 ± 0 | -165.3 ± 0.0 | -10.8 ± 0.0 | 76.3 ± 0.0 | -307.1 ± 0.0 | 3.50 ± 0.00 | 2.81 ± 0.00 | 16.58 ± 0.00 | 15.61 ± 0.00 | 13.11 ± 0.00 | 3.33 ± 0.00 | 7.19 ± 0.00 | 247.4 ± 0.0 |
+| x_flat_up20_all | 66 | 1/1 (100%) | 0 | 63.5 ± 0.0 | 96 ± 0 | -254.8 ± 0.0 | -14.4 ± 0.0 | 54.4 ± 0.0 | -304.8 ± 0.0 | 3.53 ± 0.00 | 2.79 ± 0.00 | 4.34 ± 0.00 | 4.50 ± 0.00 | 1.26 ± 0.00 | 1.63 ± 0.00 | 12.35 ± 0.00 | 7.3 ± 0.0 |
+| x_down20_flat_before | 66 | 1/1 (100%) | 0 | 87.9 ± 0.0 | 133 ± 0 | -7.8 ± 0.0 | 75.7 ± 0.0 | 126.3 ± 0.0 | -316.2 ± 0.0 | 4.63 ± 0.00 | 3.12 ± 0.00 | 8.43 ± 0.00 | 9.42 ± 0.00 | 1.60 ± 0.00 | 1.59 ± 0.00 | 15.04 ± 0.00 | -26.0 ± 0.0 |
+| x_down20_flat_at | 66 | 1/1 (100%) | 0 | 77.4 ± 0.0 | 117 ± 0 | -93.4 ± 0.0 | 13.9 ± 0.0 | 122.6 ± 0.0 | -295.2 ± 0.0 | 4.66 ± 0.00 | 2.97 ± 0.00 | 5.86 ± 0.00 | 6.74 ± 0.00 | 1.81 ± 0.00 | 1.78 ± 0.00 | 15.52 ± 0.00 | -61.8 ± 0.0 |
+| x_down20_flat_after | 66 | 1/1 (100%) | 0 | 76.4 ± 0.0 | 115 ± 0 | -6.3 ± 0.0 | 4.7 ± 0.0 | 119.9 ± 0.0 | -316.7 ± 0.0 | 4.63 ± 0.00 | 2.93 ± 0.00 | 9.46 ± 0.00 | 9.82 ± 0.00 | 1.72 ± 0.00 | 1.52 ± 0.00 | 15.18 ± 0.00 | 45.7 ± 0.0 |
+| x_down20_flat_none | 66 | 1/1 (100%) | 0 | 66.0 ± 0.0 | 100 ± 0 | -5.4 ± 0.0 | 13.4 ± 0.0 | 124.3 ± 0.0 | -313.7 ± 0.0 | 4.75 ± 0.00 | 3.09 ± 0.00 | 8.02 ± 0.00 | 9.70 ± 0.00 | 1.34 ± 0.00 | 1.49 ± 0.00 | 14.42 ± 0.00 | -3.7 ± 0.0 |
+| x_down20_flat_all | 66 | 1/1 (100%) | 0 | 117.8 ± 0.0 | 178 ± 0 | -7.6 ± 0.0 | 78.9 ± 0.0 | 130.2 ± 0.0 | -313.1 ± 0.0 | 4.58 ± 0.00 | 2.87 ± 0.00 | 6.70 ± 0.00 | 7.30 ± 0.00 | 1.39 ± 0.00 | 1.62 ± 0.00 | 13.75 ± 0.00 | -8.5 ± 0.0 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| x_flat_rough_before | 51% | 90% | 100% | 101% | 102% | 102% |
+| x_flat_rough_at | 100% | 100% | 100% | 102% | 103% | 102% |
+| x_flat_rough_after | 72% | 100% | 100% | 101% | 105% | 103% |
+| x_flat_rough_none | 56% | 87% | 100% | 101% | 105% | 104% |
+| x_flat_rough_all | 48% | 85% | 100% | 100% | 104% | 102% |
+| x_rough_flat_before | 67% | 92% | 100% | 102% | 103% | 102% |
+| x_rough_flat_at | 100% | 91% | 99% | 102% | 103% | 103% |
+| x_rough_flat_after | 73% | 101% | 100% | 101% | 105% | 103% |
+| x_rough_flat_none | 68% | 95% | 100% | 101% | 103% | 102% |
+| x_rough_flat_all | 100% | 158% | 129% | 137% | 103% | 103% |
+| x_flat_up20_before | 71% | 100% | 100% | 100% | 104% | 101% |
+| x_flat_up20_at | 71% | 97% | 100% | 101% | 104% | 102% |
+| x_flat_up20_after | 100% | 110% | 100% | 101% | 105% | 103% |
+| x_flat_up20_none | 82% | 106% | 100% | 103% | 106% | 104% |
+| x_flat_up20_all | 65% | 100% | 100% | 101% | 104% | 101% |
+| x_down20_flat_before | 100% | 100% | 100% | 101% | 104% | 104% |
+| x_down20_flat_at | 86% | 92% | 100% | 102% | 106% | 104% |
+| x_down20_flat_after | 63% | 95% | 100% | 101% | 104% | 104% |
+| x_down20_flat_none | 49% | 82% | 100% | 101% | 104% | 101% |
+| x_down20_flat_all | 70% | 95% | 100% | 100% | 104% | 102% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| x_flat_rough_before | 40% | 100% | 79% | 8.6% | 1.4% |
+| x_flat_rough_at | 46% | 100% | 81% | 9.6% | 2.3% |
+| x_flat_rough_after | 53% | 100% | 85% | 7.3% | 3.5% |
+| x_flat_rough_none | 47% | 89% | 80% | 3.8% | 2.7% |
+| x_flat_rough_all | 39% | 100% | 82% | 11.0% | 1.1% |
+| x_rough_flat_before | 64% | 100% | 99% | 12.1% | 5.4% |
+| x_rough_flat_at | 63% | 100% | 93% | 12.9% | 4.2% |
+| x_rough_flat_after | 49% | 100% | 98% | 12.8% | 4.9% |
+| x_rough_flat_none | 48% | 100% | 85% | 11.7% | 2.4% |
+| x_rough_flat_all | 58% | 100% | 99% | 7.5% | 6.7% |
+| x_flat_up20_before | 30% | 92% | 82% | 2.9% | 2.1% |
+| x_flat_up20_at | 35% | 89% | 83% | 2.6% | 2.6% |
+| x_flat_up20_after | 40% | 99% | 99% | 5.6% | 5.7% |
+| x_flat_up20_none | 44% | 101% | 100% | 7.9% | 10.5% |
+| x_flat_up20_all | 27% | 94% | 85% | 3.3% | 2.3% |
+| x_down20_flat_before | 51% | 91% | 84% | 3.6% | 2.9% |
+| x_down20_flat_at | 51% | 91% | 84% | 3.4% | 3.0% |
+| x_down20_flat_after | 51% | 94% | 95% | 3.5% | 4.4% |
+| x_down20_flat_none | 36% | 100% | 84% | 6.1% | 0.5% |
+| x_down20_flat_all | 55% | 88% | 76% | 3.5% | 2.3% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p2e_switch_check (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations

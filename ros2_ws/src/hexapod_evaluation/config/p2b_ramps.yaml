@@ -1,0 +1,27 @@
+# P2 (b) of the simulation plan (19 Dec 2026): friction x angle x direction map with gait_fast90.
+# Ladder per gait x direction x mu x posture, 2.5 deg steps around atan(mu); stops at the first
+# angle that fails (< 2 of 3). Speed: 98 % of each gait's own top speed, as in P1.
+p2b_ramps:
+  n: 3
+  distance_m: 0.5
+  stall_s: 15.0
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  speeds: {common: 1.0}      # never reached: the gait's own top speed applies
+  nominal_posture: [0.100, 0.020]
+  ramp_ladder:
+    mu: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+    near_limit: {coarse: [10, 20, 30], below: 7.5, above: 5.0, step: 2.5}
+    directions: [up, down]
+    postures: [[0.085, 0.020], [0.110, 0.020]]
+    posture_control: true
+    min_success: 2
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

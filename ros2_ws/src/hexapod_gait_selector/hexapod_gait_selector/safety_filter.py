@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from .rule_based import RuleThresholds, select_gait
+from .rule_based import CONSERVATIVE_GAIT, select_gait
 
 VALID_GAITS = ("tripod", "ripple", "wave")
 
@@ -19,6 +19,7 @@ class SafetyFilterConfig:
     min_dwell_s: float = 1.9  # ~2 gait cycles at cycle_time=0.95s
     max_feature_age_s: float = 0.5
     high_tilt_variance_override: float = 0.05  # forces Wave regardless of source
+    max_invalid_s: float = 1.0  # features invalid this long (camera lost) -> conservative gait
 
 
 @dataclass
@@ -39,6 +40,7 @@ class SafetyFilter:
         self.config = config
         self.current_gait = initial_gait
         self.time_in_current_gait = 0.0
+        self.invalid_s = 0.0  # how long the features have been invalid without a break
 
     def step(
         self,
@@ -48,10 +50,12 @@ class SafetyFilter:
         feature_age_s: float,
         tilt_variance: float,
         rule_based_fallback: "RuleBasedFallbackInputs | None" = None,
+        features_valid: bool = True,
     ) -> SafetyFilterResult:
         if not math.isfinite(dt) or dt < 0:
             raise ValueError("dt must be finite and non-negative")
         self.time_in_current_gait += dt
+        self.invalid_s = 0.0 if features_valid else self.invalid_s + dt
 
         # 1. High measured tilt variance overrides everything -- widen the
         #    base of support immediately regardless of what selected the
@@ -73,12 +77,21 @@ class SafetyFilter:
                 return self._commit(fallback, accepted=False, reason="stale_features_fallback")
             return self._commit(self.current_gait, accepted=False, reason="stale_features_hold")
 
-        # 3. Low confidence: hold the current gait rather than switch on a
+        # 3. Fresh messages whose content is invalid. terrain_estimator_node stamps every
+        #    message with the current time, so a lost camera shows up here and never as a
+        #    stale input (2). Ride out a short gap, then stop trusting the old choice: a
+        #    Tripod picked on flat ground must not walk blind onto a ramp.
+        if not features_valid:
+            if self.invalid_s >= self.config.max_invalid_s:
+                return self._commit(CONSERVATIVE_GAIT, accepted=False, reason="invalid_features_fallback")
+            return self._commit(self.current_gait, accepted=False, reason="invalid_features_hold")
+
+        # 4. Low confidence: hold the current gait rather than switch on a
         #    weak signal.
         if candidate_confidence < self.config.confidence_threshold:
             return self._commit(self.current_gait, accepted=False, reason="low_confidence_hold")
 
-        # 4. Minimum dwell time: even a confident candidate can't switch
+        # 5. Minimum dwell time: even a confident candidate can't switch
         #    the gait again too soon after the last switch (hysteresis).
         if candidate_gait != self.current_gait and self.time_in_current_gait < self.config.min_dwell_s:
             return self._commit(self.current_gait, accepted=False, reason="min_dwell_hold")

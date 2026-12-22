@@ -1,0 +1,19 @@
+=== run_e2 2026-12-19T15:29:41+07:00  plan=s1_flat build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args= ===
+ROS_DOMAIN_ID=69 slot=none
+GZ_PARTITION=hexapod_17778_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/s1_flat.yaml --expect-hw hw_v1  ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash 038097930aad, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 5 conditions x 3 trials, 2.0 m; camera snapshots off
+tripod_common_01: OK   [flat] v   25.7 mm/s  SSMmin   99.3 mm  slip   0.7 mm  CoT   1.15  pitch   0.0 deg  
+tripod_max_01: OK   [flat] v  102.8 mm/s  SSMmin   85.6 mm  slip   3.0 mm  CoT   1.02  pitch   0.0 deg  
+ripple_common_01: OK   [flat] v   26.2 mm/s  SSMmin  102.9 mm  slip   0.5 mm  CoT   1.01  pitch   0.0 deg  
+ripple_max_01: OK   [flat] v   59.9 mm/s  SSMmin  101.1 mm  slip   1.1 mm  CoT   1.04  pitch   0.0 deg  
+wave_common_max_01: OK   [flat] v   26.2 mm/s  SSMmin  109.4 mm  slip   0.8 mm  CoT   0.87  pitch   0.0 deg  
+tripod_common_02: OK   [flat] v   25.7 mm/s  SSMmin   99.4 mm  slip   0.8 mm  CoT   1.15  pitch   0.0 deg  
+tripod_max_02: OK   [flat] v  102.8 mm/s  SSMmin   85.7 mm  slip   2.8 mm  CoT   1.02  pitch   0.0 deg  
+ripple_common_02: OK   [flat] v   26.2 mm/s  SSMmin  102.9 mm  slip   0.5 mm  CoT   1.01  pitch   0.0 deg  
+ripple_max_02: OK   [flat] v   59.9 mm/s  SSMmin  101.1 mm  slip   1.1 mm  CoT   1.03  pitch   0.0 deg  
+wave_common_max_02: OK   [flat] v   26.2 mm/s  SSMmin  109.4 mm  slip   0.7 mm  CoT   0.84  pitch   0.0 deg  
+sim_guard (after run): stopping leftover simulation processes:
+    18543       00:00 /bin/bash -c source /home/t/.claude/shell-snapshots/snapshot-bash-iwsessbdzntp.sh 2>/dev/null || true && \builtin shopt -u extglob failglob 

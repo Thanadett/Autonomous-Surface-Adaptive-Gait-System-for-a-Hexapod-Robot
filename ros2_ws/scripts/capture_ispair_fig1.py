@@ -28,7 +28,7 @@ from hexapod_kinematics import WholeBodyModel  # noqa: E402
 
 NOMINAL = (0.100, 0.020)
 # lab_arena geometry (make_lab_world.py): START_X -3.0, lanes 1.2 m apart, ramp starts 0.5 m after the start line
-START_X, RAMP_X0, RAMP_DEG = -3.0, -2.5, 25.0
+START_X, RAMP_X0, RAMP_DEG, RAMP_LEN = -3.0, -2.5, 25.0, 2.0   # lab_arena_ramp25.sdf: --ramp-deg 25 --ramp-length 2
 LANE_Y = {"concrete": -3.6, "tile": -2.4, "mat": -1.2, "sand": 0.0, "plywood_ramp": 1.2}
 
 
@@ -55,10 +55,10 @@ VIEWS = {
         "34_az35_el25": (orbit(1.45, 35, 25), 40, (0, 0, -0.05)),
         "34_az25_el25": (orbit(1.45, 25, 25), 40, (0, 0, -0.05)),
     },
-    "ramp": {   # perpendicular to the walking direction, from -y, near body height
-        "side": ((0.0, -1.6, 0.05), 45, (0, 0, -0.08)),
-        "side_close": ((0.0, -1.15, 0.03), 45, (0, 0, -0.05)),
-        "side_wide": ((0.0, -2.3, 0.10), 45, (0.0, 0, -0.12)),
+    "ramp": {   # perpendicular to the walking direction, from -y; robot at mid-ramp (offsets from its base)
+        "side_full": ((0.05, -3.5, 0.0), 45, (0.05, 0, -0.12)),    # whole 2 m ramp
+        "side": ((0.0, -2.0, 0.0), 45, (0.0, 0, -0.08)),
+        "side_close": ((0.0, -1.3, 0.0), 45, (0.0, 0, -0.05)),
     },
     "surfaces": {   # from outside the south wall (y = -4.8, 0.5 m high), across concrete/tile/mat/sand
         "across_el35": ((0.3, -3.8, 3.2), 50, (0.3, 0.8, 0.0)),
@@ -114,14 +114,14 @@ def main() -> int:
             # (Starting on the flat does not work: the blind planner keeps the feet at floor level
             # and the front feet stall against the ramp toe, as in S6.)
             y = LANE_Y["plywood_ramp"]
-            x = RAMP_X0 + 0.22
+            x = RAMP_X0 + (0.5 * RAMP_LEN - 0.25) * math.cos(math.radians(RAMP_DEG))   # 0.25 m below mid
             px, py, pz, qx, qy, qz, qw = scn.start_pose((RAMP_X0, y, 0.0), RAMP_DEG, NOMINAL[0] + 0.01, x, y, 0.0)
             teleport(cf.WORLD, cf.MODEL, px, py, pz, 0.0, (qx, qy, qz, qw))
             c.spin(2.5)
             c.speed = 0.025
-            mid = RAMP_X0 + 0.45 * math.cos(math.radians(RAMP_DEG))
+            mid = RAMP_X0 + 0.5 * RAMP_LEN * math.cos(math.radians(RAMP_DEG))
             node.spin_sim(30.0, every=lambda: node.send(c.speed), stop=lambda: node.pose[1][0] >= mid)
-            log(f"base at x = {node.pose[1][0]:.3f} (ramp {RAMP_X0} .. {RAMP_X0 + math.cos(math.radians(RAMP_DEG)):.3f})")
+            log(f"base at x = {node.pose[1][0]:.3f} (ramp {RAMP_X0} .. {RAMP_X0 + RAMP_LEN * math.cos(math.radians(RAMP_DEG)):.3f})")
         elif args.scene == "robot_arena":
             teleport(cf.WORLD, cf.MODEL, 1.8, -3.0, 0.15, 0.0)
             c.spin(3.0)

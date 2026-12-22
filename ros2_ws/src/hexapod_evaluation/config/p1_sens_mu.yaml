@@ -1,0 +1,25 @@
+# P1: p1_sens.yaml at friction -0.1 / +0.1 (atan: 35.0 / 42.0 deg)
+p1_sens_mu:
+  n: 3
+  distance_m: 0.5
+  stall_s: 15.0
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  nominal_posture: [0.100, 0.020]
+  speeds: {common: 1.0}      # never reached: 98 % of each gait's own top speed applies
+  posture_control: true
+  scenarios:
+    flat_mu070: {type: patch, mu: 0.7}
+    r20_mu070: {type: ramp, angle_deg: 20, mu: 0.7}
+    r35_mu070: {type: ramp, angle_deg: 35, mu: 0.7}
+    flat_mu090: {type: patch, mu: 0.9}
+    r20_mu090: {type: ramp, angle_deg: 20, mu: 0.9}
+    r35_mu090: {type: ramp, angle_deg: 35, mu: 0.9}
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

@@ -13,6 +13,7 @@ the 50 mm stride cap the top speed falls to max_stride / (duty x cycle x k).
 """
 from __future__ import annotations
 
+import math
 import os
 
 import yaml
@@ -71,6 +72,18 @@ def conditions(plan: dict, gaits: list[str] | None = None, cycles: dict | None =
         speed = min(common, 0.98 * top)
         return round(speed, 4), ("common" if speed >= common else "capped")
 
+    if "scenarios" in plan:   # any scenario.py terrain x gait x posture, at min(common, 98 % of top)
+        for gait in plan["gaits"]:
+            if gaits and gait not in gaits:
+                continue
+            for stance, step in plan.get("postures", [nominal]):
+                speed, label = capped(gait, stance, step)
+                for name, scenario in plan["scenarios"].items():
+                    out.append({"gait": gait, "speed": speed, "label": label, "stance": float(stance),
+                                "step": float(step), "scenario": dict(scenario),
+                                "posture_control": bool(plan.get("posture_control", False)),
+                                "name": f"{gait}_{name}_s{step * 1000:.0f}"})
+        return out
     if "surfaces" in plan:
         for gait in plan["gaits"]:
             if gaits and gait not in gaits:
@@ -151,6 +164,19 @@ def ladder_groups(plan: dict, gaits: list[str] | None = None, cycles: dict | Non
     return out
 
 
+def ladder_angles(ladder: dict, mu: float) -> list[float]:
+    """The plan's angles_deg, or, with "near_limit", coarse angles plus a fine grid around the
+    friction limit atan(mu): {coarse: [10, 20], below: 7.5, above: 5, step: 2.5}."""
+    near = ladder.get("near_limit")
+    if not near:
+        return [float(a) for a in ladder["angles_deg"]]
+    limit, step = math.degrees(math.atan(mu)), float(near["step"])
+    first = math.floor((limit - float(near["below"])) / step) * step
+    last = math.ceil((limit + float(near["above"])) / step) * step
+    fine = [first + k * step for k in range(int(round((last - first) / step)) + 1)]
+    return sorted({float(a) for a in near["coarse"] if a < first} | set(fine))
+
+
 def _ramp_ladder_groups(plan: dict, gaits, cycles: dict, common: float, max_stride_m: float) -> list[dict]:
     """Ramp ladders: one group per gait x ramp friction; the angle rises until the gait no
     longer climbs the ramp (>= min_success of n), which gives the steepest climbable slope."""
@@ -170,7 +196,7 @@ def _ramp_ladder_groups(plan: dict, gaits, cycles: dict, common: float, max_stri
             for direction in directions:
                 for mu in ladder["mu"]:
                     mu = float(mu)
-                    angles = [float(a) for a in ladder["angles_deg"]]
+                    angles = ladder_angles(ladder, mu)
                     scenario = {"type": "ramp", "mu": mu}
                     if direction != "up":
                         scenario["direction"] = direction

@@ -1,0 +1,24 @@
+# Rough ground (10-30 mm blocks, the ai_collect layouts), every gait at 98 % of its own top speed (19 Dec 2026): gait.yaml vs gait_fast90.yaml
+#   bash scripts/run_e2.sh --real --headless --tag stride50 --plan gait_rough
+#   bash scripts/run_e2.sh --real --headless --gait-config gait_fast90.yaml --tag fast90 --plan gait_rough
+gait_rough:
+  n: 3
+  distance_m: 0.6           # as ai_collect (the block field is 1.4 m long)
+  stall_s: 15.0
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  nominal_posture: [0.100, 0.020]
+  speeds: {common: 1.0}      # never reached: the top speed of the gait config applies
+  posture_control: true
+  postures: [[0.100, 0.020], [0.100, 0.030]]
+  scenarios:
+    rough21: {type: rough, min_m: 0.010, amp_m: 0.030, seed: 21}
+    rough22: {type: rough, min_m: 0.010, amp_m: 0.030, seed: 22}
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

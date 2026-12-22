@@ -30,3 +30,10 @@ def test_roll_and_pitch_both_considered_via_max():
     thresholds = RuleThresholds()
     # Large roll, zero pitch should behave like large pitch, zero roll.
     assert select_gait(0.0, thresholds.wave_slope_rad + 0.05, 0.0, 0.0) == "wave"
+
+
+def test_unknown_terrain_is_never_tripod():
+    nan = float("nan")
+    for features in ((nan, 0.0, 0.0), (0.0, nan, 0.0), (0.0, 0.0, nan), (nan, nan, nan)):
+        assert select_gait(*features, 0.0) == "ripple"
+    assert select_gait(nan, nan, nan, 1.0) == "wave"  # the tilt override still comes first

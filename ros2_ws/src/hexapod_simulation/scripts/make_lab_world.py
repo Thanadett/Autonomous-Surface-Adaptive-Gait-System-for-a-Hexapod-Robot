@@ -11,18 +11,19 @@ terrain piece per trial (hexapod_evaluation/scenario.py), so their physics stays
 Seven parallel lanes along +x, 1.2 m apart, each with a start line at x = START_X and
 distance marks every 0.5 m (the H1-H3 courses are 2 m on the flat, 1 m along a ramp):
 
-  lane  surface (H3)                     model here                              mu (kinetic, mid)
-  1     concrete                         the arena floor                         0.65
-  2     glazed tile                      5 mm slab, 300 mm tiles with grout     0.50
-  3     yoga mat, 1 then 2 layers        6 mm / 12 mm slabs                      0.75
-  4     sand (approximation only)        low-mu slab + 3-12 mm random bumps      0.45
-  5     plywood ramp up / down           approach, ramp, 0.6 m top, ramp        0.50
-  6     mat-covered ramp up / down       as lane 5 with a mat surface           0.75
-  7     obstacles (H8)                   0.2 m deep boxes, 10/20/30/40 mm        0.65
+  lane  surface (H3)                     model here                              mu (S2 level)
+  1     concrete                         the arena floor                         0.8
+  2     glazed tile                      5 mm slab, 300 mm tiles with grout     0.5
+  3     yoga mat, 1 then 2 layers        two 5 mm slabs, level                   1.0
+  4     sand (approximation only)        low-mu slab + 2-4 mm random bumps       0.5
+  5     plywood ramp up / down           approach, ramp, 0.6 m top, ramp        0.5
+  6     mat-covered ramp up / down       as lane 5 with a mat surface           1.0
+  7     obstacles (H8)                   0.2 m deep boxes, 10/20/30/40 mm        0.8
   +     transition strip (H3b)           concrete -> tile -> mat, on lane 1's far end
 
-mu values are the middle of the estimates in the Gazebo plan (Claude Doc, 15 Dec 2026),
-not measurements: replace them with H0 results. The rigid-contact engine (DART) cannot
+mu values (19 Dec 2026) are the three friction levels of the S2 experiment, 0.5 / 0.8 / 1.0,
+given to the surfaces in their order of grip (before: estimates 0.45-0.75 from the Gazebo
+plan). Assigned, not measured: replace them with H0 results. The rigid-contact engine (DART) cannot
 sink into a mat or sand, so lanes 3 and 4 only approximate friction and geometry.
 Static models only; the robot spawns with sim.launch.py world:=lab_arena.sdf
 spawn_x:=<START_X> spawn_y:=<lane y> (lane y values: see LANES / the printed table).
@@ -38,7 +39,9 @@ START_X = -3.0          # start line of every lane (m)
 LANE_LENGTH = 3.5       # usable length (m)
 LANE_WIDTH = 1.0
 LANE_PITCH = 1.2
-MU = {"concrete": 0.65, "tile": 0.50, "mat": 0.75, "sand": 0.45, "plywood": 0.50}
+APPROACH = 0.7          # surface before the start line: the robot spawns 0.25 m before it, all feet on the lane
+SURFACE_T = 0.005       # every flat surface has the same thickness, so the lanes are level (m)
+MU = {"concrete": 0.8, "tile": 0.5, "mat": 1.0, "sand": 0.5, "plywood": 0.5}   # the S-series levels
 COLOUR = {
     "concrete": (0.56, 0.56, 0.54), "tile": (0.86, 0.85, 0.80), "grout": (0.55, 0.53, 0.50),
     "mat": (0.45, 0.30, 0.62), "mat2": (0.36, 0.22, 0.52), "sand": (0.82, 0.71, 0.50),
@@ -95,36 +98,36 @@ def slab(name, x0, length, y, thickness, colour, mu) -> str:
 
 
 def tile_lane(y: float) -> str:
-    t = 0.005
-    out = slab("tile_slab", START_X - 0.3, LANE_LENGTH + 0.3, y, t, COLOUR["tile"], MU["tile"])
-    x = START_X - 0.3
+    t = SURFACE_T
+    out = slab("tile_slab", START_X - APPROACH, LANE_LENGTH + APPROACH, y, t, COLOUR["tile"], MU["tile"])
+    x = START_X - APPROACH
     while x < START_X + LANE_LENGTH:          # grout lines every 300 mm (visual only)
         out += box(f"grout_x_{x:.2f}", (0.004, LANE_WIDTH, 0.0004), (x, y, t + 0.0002, 0, 0, 0),
                    COLOUR["grout"], collide=False)
         x += 0.3
     for k in range(-1, 2):
-        out += box(f"grout_y_{k}", (LANE_LENGTH + 0.3, 0.004, 0.0004),
-                   (START_X - 0.3 + (LANE_LENGTH + 0.3) / 2, y + k * 0.3, t + 0.0002, 0, 0, 0),
+        out += box(f"grout_y_{k}", (LANE_LENGTH + APPROACH, 0.004, 0.0004),
+                   (START_X - APPROACH + (LANE_LENGTH + APPROACH) / 2, y + k * 0.3, t + 0.0002, 0, 0, 0),
                    COLOUR["grout"], collide=False)
     return out
 
 
 def mat_lane(y: float) -> str:
     half = LANE_LENGTH / 2
-    return (slab("mat_1", START_X - 0.3, half + 0.3, y, 0.006, COLOUR["mat"], MU["mat"])
-            + slab("mat_2", START_X + half, half, y, 0.012, COLOUR["mat2"], MU["mat"]))
+    return (slab("mat_1", START_X - APPROACH, half + APPROACH, y, SURFACE_T, COLOUR["mat"], MU["mat"])
+            + slab("mat_2", START_X + half, half, y, SURFACE_T, COLOUR["mat2"], MU["mat"]))
 
 
 def sand_lane(y: float, seed: int) -> str:
     """Sand cannot be simulated with rigid contact; this is a low-friction bed with random
-    ripples (3-12 mm high, 80-200 mm long) so a depth camera sees an uneven surface."""
+    ripples (2-4 mm high, 80-200 mm long) so a depth camera sees an uneven surface."""
     rng = random.Random(seed)
-    t = 0.010
-    out = slab("sand_bed", START_X - 0.3, LANE_LENGTH + 0.3, y, t, COLOUR["sand"], MU["sand"])
+    t = SURFACE_T
+    out = slab("sand_bed", START_X - APPROACH, LANE_LENGTH + APPROACH, y, t, COLOUR["sand"], MU["sand"])
     x = START_X + 0.3
     k = 0
     while x < START_X + LANE_LENGTH - 0.2:
-        h = rng.uniform(0.003, 0.012)
+        h = rng.uniform(0.002, 0.004)
         length = rng.uniform(0.08, 0.20)
         width = rng.uniform(0.25, 0.6)
         dy = rng.uniform(-(LANE_WIDTH - width) / 2, (LANE_WIDTH - width) / 2)
@@ -135,11 +138,12 @@ def sand_lane(y: float, seed: int) -> str:
     return out
 
 
-def ramp_lane(prefix: str, y: float, deg: float, colour, mu) -> str:
-    """Flat approach 0.5 m, ramp 1.0 m (along the slope) up, 0.6 m top, ramp 1.0 m down.
-    Boxes 30 mm thick; each ramp's top face meets the floor / top at its edges."""
+def ramp_lane(prefix: str, y: float, deg: float, colour, mu, L: float = 1.0) -> str:
+    """Flat approach 0.5 m, ramp L (default 1.0 m, along the slope) up, 0.6 m top, ramp L down.
+    Collision: boxes 30 mm thick whose top face meets the floor / top at its edges. A solid wedge
+    (visual only) fills the space under each ramp, so it does not look like a floating board."""
     a = math.radians(deg)
-    T, L, top = 0.03, 1.0, 0.6
+    T, top = 0.03, 0.6
     rise = L * math.sin(a)
     run = L * math.cos(a)
     x_up = START_X + 0.5
@@ -150,8 +154,16 @@ def ramp_lane(prefix: str, y: float, deg: float, colour, mu) -> str:
         cx = x_low + run / 2
         cz = rise / 2
         n = (-math.sin(a), math.cos(a)) if up else (math.sin(a), math.cos(a))
-        return box(name, (L, LANE_WIDTH, T), (cx - n[0] * T / 2, y, cz - n[1] * T / 2, 0, -a if up else a, 0),
-                   colour, mu)
+        high = run if up else 0.0
+        # polyline in xy, extruded along z; roll +90 deg maps (x, y, z) -> (x, -z, y)
+        points = "".join(f"<point>{px:.5f} {pz:.5f}</point>"
+                         for px, pz in ((0, 0), (run, 0), (high, rise), (0, 0)))
+        wedge = (f"<visual name='{name}_fill'><pose>{x_low:.4f} {y + LANE_WIDTH / 2:.4f} 0 {math.pi / 2:.5f} 0 0</pose>"
+                 f"<geometry><polyline>{points}<height>{LANE_WIDTH}</height></polyline></geometry>"
+                 f"{material(colour)}</visual>")
+        plank_box = box(name, (L, LANE_WIDTH, T), (cx - n[0] * T / 2, y, cz - n[1] * T / 2, 0, -a if up else a, 0),
+                        colour, mu)
+        return plank_box[:plank_box.index("<visual")] + wedge
 
     out += plank(f"{prefix}_up", x_up, True)
     out += box(f"{prefix}_top", (top, LANE_WIDTH, rise), (x_up + run + top / 2, y, rise / 2, 0, 0, 0), colour, mu)
@@ -171,18 +183,18 @@ def obstacle_lane(y: float) -> str:
 def transition_strip(y: float) -> str:
     """H3b surface changes at the far end of the concrete lane: tile then mat."""
     x0 = START_X + LANE_LENGTH + 0.3
-    return (slab("trans_tile", x0, 0.8, y, 0.005, COLOUR["tile"], MU["tile"])
-            + slab("trans_mat", x0 + 0.8, 0.8, y, 0.006, COLOUR["mat"], MU["mat"]))
+    return (slab("trans_tile", x0, 0.8, y, SURFACE_T, COLOUR["tile"], MU["tile"])
+            + slab("trans_mat", x0 + 0.8, 0.8, y, SURFACE_T, COLOUR["mat"], MU["mat"]))
 
 
-def world(ramp_deg: float, seed: int) -> str:
+def world(ramp_deg: float, seed: int, ramp_len: float = 1.0) -> str:
     ys = {name: lane_y(i) for i, name in enumerate(LANES)}
     x_min, x_max = START_X - 1.5, START_X + LANE_LENGTH + 2.5
     y_min, y_max = lane_y(0) - 1.2, lane_y(len(LANES) - 1) + 1.2
     W, D = x_max - x_min, y_max - y_min
     cx, cy = (x_min + x_max) / 2, (y_min + y_max) / 2
     models = []
-    floor = box("floor", (W + 2, D + 2, 0.1), (cx, cy, -0.05, 0, 0, 0), COLOUR["concrete"], MU["concrete"])
+    floor = box("floor", (W + 60, D + 60, 0.1), (cx, cy, -0.05, 0, 0, 0), COLOUR["concrete"], MU["concrete"])
     models.append(model("lab_floor", floor))
     wall_h = 0.5
     walls = (box("wall_n", (W, 0.1, wall_h), (cx, y_max + 0.05, wall_h / 2, 0, 0, 0), COLOUR["wall"])
@@ -190,7 +202,7 @@ def world(ramp_deg: float, seed: int) -> str:
              + box("wall_e", (0.1, D, wall_h), (x_max + 0.05, cy, wall_h / 2, 0, 0, 0), COLOUR["wall"])
              + box("wall_w", (0.1, D, wall_h), (x_min - 0.05, cy, wall_h / 2, 0, 0, 0), COLOUR["wall"]))
     models.append(model("lab_walls", walls))
-    surface_z = {"tile": 0.005, "mat": 0.012, "sand": 0.010}
+    surface_z = {"tile": SURFACE_T, "mat": SURFACE_T, "sand": SURFACE_T}
     lane_marks = "".join(marks(y, surface_z.get(name, 0.0),
                                LANE_LENGTH if "ramp" not in name else 0.5)
                          for name, y in ys.items())
@@ -198,18 +210,18 @@ def world(ramp_deg: float, seed: int) -> str:
     models.append(model("lane_tile", tile_lane(ys["tile"])))
     models.append(model("lane_mat", mat_lane(ys["mat"])))
     models.append(model("lane_sand", sand_lane(ys["sand"], seed)))
-    models.append(model("lane_plywood_ramp", ramp_lane("ply", ys["plywood_ramp"], ramp_deg, COLOUR["plywood"], MU["plywood"])))
-    models.append(model("lane_mat_ramp", ramp_lane("matramp", ys["mat_ramp"], ramp_deg, COLOUR["mat"], MU["mat"])))
+    models.append(model("lane_plywood_ramp", ramp_lane("ply", ys["plywood_ramp"], ramp_deg, COLOUR["plywood"], MU["plywood"], ramp_len)))
+    models.append(model("lane_mat_ramp", ramp_lane("matramp", ys["mat_ramp"], ramp_deg, COLOUR["mat"], MU["mat"], ramp_len)))
     models.append(model("lane_obstacles", obstacle_lane(ys["obstacles"])))
     models.append(model("lane_transition", transition_strip(ys["concrete"])))
     lane_table = "\n".join(f"       lane {i + 1} {name:13s} spawn_x:={START_X - 0.25:.2f} spawn_y:={y:+.2f}"
                            for i, (name, y) in enumerate(ys.items()))
     return f"""<?xml version="1.0"?>
-<!-- GENERATED by hexapod_simulation/scripts/make_lab_world.py (ramp {ramp_deg:g} deg, seed {seed}).
+<!-- GENERATED by hexapod_simulation/scripts/make_lab_world.py (ramp {ramp_deg:g} deg x {ramp_len:g} m, seed {seed}).
      Do not edit by hand: change the script and re-run it. Lanes (start line x = {START_X}):
 {lane_table}
      mu: concrete {MU['concrete']}, tile {MU['tile']}, mat {MU['mat']}, sand {MU['sand']}, plywood {MU['plywood']}
-     (estimates, not measured). Foot mu stays 1.0, so the surface is the limiting friction. -->
+     (S2 friction levels, not measured). Foot mu stays 1.0, so the surface is the limiting friction. -->
 <sdf version="1.10">
   <world name="lab_arena">
     <physics name="physics" type="gz">
@@ -254,11 +266,12 @@ def world(ramp_deg: float, seed: int) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--ramp-deg", type=float, default=15.0, help="ramp angle of lanes 5 and 6 (deg)")
+    parser.add_argument("--ramp-length", type=float, default=1.0, help="length of each ramp along the slope (m)")
     parser.add_argument("--seed", type=int, default=7, help="sand ripple layout")
     here = os.path.dirname(os.path.abspath(__file__))
     parser.add_argument("--out", default=os.path.join(os.path.dirname(here), "worlds", "lab_arena.sdf"))
     args = parser.parse_args()
-    text = world(args.ramp_deg, args.seed)
+    text = world(args.ramp_deg, args.seed, args.ramp_length)
     with open(args.out, "w", encoding="utf-8") as handle:
         handle.write(text)
     print(f"wrote {args.out}")

@@ -72,3 +72,30 @@ def test_negative_dt_is_rejected():
     filt = SafetyFilter()
     with pytest.raises(ValueError):
         filt.step(dt=-1.0, candidate_gait="tripod", candidate_confidence=1.0, feature_age_s=0.0, tilt_variance=0.0)
+
+
+def _invalid(filt, dt=0.1):
+    return filt.step(dt=dt, candidate_gait="tripod", candidate_confidence=0.0, feature_age_s=0.0,
+                     tilt_variance=0.0, features_valid=False)
+
+
+def test_lost_camera_switches_to_the_conservative_gait():
+    filt = SafetyFilter(SafetyFilterConfig(max_invalid_s=1.0), initial_gait="tripod")
+    results = [_invalid(filt) for _ in range(15)]   # 10 Hz, 1.5 s
+    assert results[4].gait == "tripod" and results[4].reason == "invalid_features_hold"
+    assert results[-1].gait == "ripple" and results[-1].reason == "invalid_features_fallback"
+
+
+def test_short_invalid_gaps_do_not_add_up():
+    filt = SafetyFilter(SafetyFilterConfig(max_invalid_s=1.0), initial_gait="tripod")
+    for _ in range(5):
+        for _ in range(6):
+            assert _invalid(filt).gait == "tripod"
+        filt.step(dt=0.1, candidate_gait="tripod", candidate_confidence=1.0, feature_age_s=0.0, tilt_variance=0.0)
+
+
+def test_recovers_from_the_fallback_when_features_return():
+    filt = SafetyFilter(SafetyFilterConfig(max_invalid_s=1.0, min_dwell_s=1.0), initial_gait="tripod")
+    _invalid(filt, dt=2.0)
+    result = filt.step(dt=1.5, candidate_gait="tripod", candidate_confidence=1.0, feature_age_s=0.0, tilt_variance=0.0)
+    assert result.gait == "tripod" and result.accepted_candidate

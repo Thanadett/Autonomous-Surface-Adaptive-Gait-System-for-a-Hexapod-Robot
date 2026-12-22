@@ -1,0 +1,17 @@
+# 1 m walking time at gait_fast90.yaml's top speeds (walk_1m.yaml has the other gaits'):
+#   bash scripts/run_e2.sh --real --headless --gait-config gait_fast90.yaml --tag fast90 --plan walk_1m_fast
+walk_1m_fast:
+  n: 3
+  distance_m: 1.0
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  gaits: [tripod, ripple, wave]
+  speeds:
+    common: 0.030
+    max: {tripod: 0.142, ripple: 0.079, wave: 0.034}
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 2.0

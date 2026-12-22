@@ -2,15 +2,72 @@
 and locomotion_node. This is the P1 "walk in Gazebo" launch entry point --
 `ros2 launch hexapod_bringup sim.launch.py`.
 """
+import json
+import os
+import tempfile
+
+import yaml
+from ament_index_python.packages import get_package_share_directory
+from hexapod_locomotion import hw_params
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, RegisterEventHandler
+from launch.actions import (SetEnvironmentVariable, DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, RegisterEventHandler,
+                            SetLaunchConfiguration)
 from launch.conditions import IfCondition, UnlessCondition
 from launch.event_handlers import OnProcessExit
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution, PythonExpression
+from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
+
+
+def apply_hw_set(context):
+    """hw_set + hw_overrides -> the launch configurations used below (names starting hw_)."""
+    config_dir = os.path.join(get_package_share_directory("hexapod_bringup"), "config")
+    real = LaunchConfiguration("real_constraints").perform(context).lower() == "true"
+    name = LaunchConfiguration("hw_set").perform(context)
+    overrides = yaml.safe_load(LaunchConfiguration("hw_overrides").perform(context) or "{}") or {}
+    if not real and (name != "hw_v1" or overrides):
+        raise RuntimeError("hw_set / hw_overrides need real_constraints:=true")
+    with open(os.path.join(config_dir, "hw_sets.yaml"), encoding="utf-8") as handle:
+        params = hw_params.resolve(yaml.safe_load(handle), name, overrides)
+    controllers = os.path.join(config_dir, "controllers_sim_real.yaml" if real else "controllers.yaml")
+    if real:
+        with open(controllers, encoding="utf-8") as handle:
+            content = yaml.safe_load(handle)
+        loop = content["gz_ros_control"]["ros__parameters"]
+        gain = hw_params.position_gain(params)
+        if loop["position_proportional_gain"] != gain:
+            loop["position_proportional_gain"] = gain
+            with tempfile.NamedTemporaryFile("w", prefix="controllers_sim_", suffix=".yaml", delete=False) as handle:
+                yaml.safe_dump(content, handle)
+                controllers = handle.name
+    xacro_args = f"servo_effort:={params['servo_effort_nm']} servo_velocity:={params['servo_velocity_rad_s']}"
+    for joint in ("coxa", "femur", "tibia"):
+        lower, upper = params[f"{joint}_deg"]
+        xacro_args += f" {joint}_lower_deg:={lower} {joint}_upper_deg:={upper}"
+    xacro_args += f" mass_delta:={params.get('mass_delta_kg', 0.0)} com_x_shift:={params.get('com_x_shift_m', 0.0)}"
+    label = name + ("+" + ",".join(f"{k}={v}" for k, v in sorted(overrides.items())) if overrides else "")
+    values = {
+        "hw_controllers": controllers, "hw_xacro_args": xacro_args,
+        "hw_label": label if real else "ideal", "hw_json": json.dumps(params if real else {}, sort_keys=True),
+        "hw_min_stance": params["min_stance_m"], "hw_max_step": params["max_step_m"],
+        "hw_slew": params["slew_rad_s"], "hw_delay": params["delay_ticks"],
+    }
+    return [SetLaunchConfiguration(key, str(value)) for key, value in values.items()]
+
+
+def check_gait_config(context):
+    """Stop the launch if gait_config is missing: ROS only warns and walks on the node's defaults."""
+    name = LaunchConfiguration("gait_config").perform(context)
+    path = os.path.join(get_package_share_directory("hexapod_locomotion"), "config", name)
+    if not os.path.isfile(path):
+        raise RuntimeError(f"gait_config: {path} not found (new file? run scripts/build.sh)")
+    if not LaunchConfiguration("swing_profile").perform(context):
+        with open(path, encoding="utf-8") as handle:
+            params = yaml.safe_load(handle)["locomotion_node"]["ros__parameters"]
+        return [SetLaunchConfiguration("swing_profile", params.get("swing_profile", "matched_quintic"))]
+    return []
 
 
 def generate_launch_description():
@@ -23,8 +80,8 @@ def generate_launch_description():
         "initial_gait", default_value="tripod", description="tripod | ripple | wave"
     )
     swing_arg = DeclareLaunchArgument(
-        "swing_profile", default_value="matched_quintic",
-        description="matched_quintic | rectangular | trapezoidal | sinusoidal | cycloid | bezier",
+        "swing_profile", default_value="",
+        description="default: the one in gait_config; matched_quintic | matched_flat | rectangular | trapezoidal | sinusoidal | cycloid | bezier",
     )
     camera_arg = DeclareLaunchArgument(
         "use_camera", default_value="true",
@@ -41,6 +98,19 @@ def generate_launch_description():
         description="true: simulate under the real robot's constraints (S-series, 15 Dec 2026) - joint "
                     "ranges from calibration.yaml, body >= 85 mm, step <= 35 mm, 50 Hz control, "
                     "servo slew 3.3 rad/s + one-cycle command delay (controllers_sim_real.yaml)",
+    )
+    hw_set_arg = DeclareLaunchArgument(
+        "hw_set", default_value="hw_v1",
+        description="hardware parameter set of config/hw_sets.yaml (real_constraints:=true only): hw_v1 | hw_v2_est",
+    )
+    hw_overrides_arg = DeclareLaunchArgument(
+        "hw_overrides", default_value="",
+        description="single values on top of hw_set, YAML: \"{servo_tau_s: 0.1}\" (sensitivity runs)",
+    )
+    gait_config_arg = DeclareLaunchArgument(
+        "gait_config", default_value="gait.yaml",
+        description="hexapod_locomotion/config file: gait.yaml | gait_stride80.yaml | gait_stride100.yaml (long strides) | "
+                    "gait_fast90.yaml (long and faster)",
     )
     headless_arg = DeclareLaunchArgument(
         "headless", default_value="false", description="true: Gazebo server only (no GUI window)")
@@ -68,11 +138,7 @@ def generate_launch_description():
     # (hexapod_description defaults to mock hardware). controllers_file points
     # gz_ros2_control at this package's controllers.yaml (hexapod_controller,
     # which locomotion_node publishes to) instead of hexapod_description's own.
-    controllers = PathJoinSubstitution([
-        FindPackageShare("hexapod_bringup"), "config",
-        PythonExpression(["'controllers_sim_real.yaml' if '", LaunchConfiguration("real_constraints"),
-                          "'.lower() == 'true' else 'controllers.yaml'"]),
-    ])
+    controllers = LaunchConfiguration("hw_controllers")
     description = ParameterValue(
         Command([
             FindExecutable(name="xacro"), " ", model,
@@ -80,6 +146,7 @@ def generate_launch_description():
             " use_camera:=", LaunchConfiguration("use_camera"),
             " camera_visual:=", LaunchConfiguration("camera_visual"),
             " real_limits:=", LaunchConfiguration("real_constraints"),
+            " ", LaunchConfiguration("hw_xacro_args"),
         ]),
         value_type=str,
     )
@@ -196,18 +263,23 @@ def generate_launch_description():
     )
 
     loco_params = [
-        PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
+        PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", LaunchConfiguration("gait_config")]),
         {
             "use_sim_time": True,
             "initial_gait": LaunchConfiguration("initial_gait"),
             "swing_profile": LaunchConfiguration("swing_profile"),
+            # read back by e2_runner: the set this simulation really runs with
+            "hw_set": ParameterValue(LaunchConfiguration("hw_label"), value_type=str),
+            "hw_params_json": ParameterValue(LaunchConfiguration("hw_json"), value_type=str),
         },
     ]
     # Real robot's reach limits (= real.launch.py REAL_MIN_STANCE_HEIGHT_M / REAL_MAX_STEP_HEIGHT_M)
-    # and the servo model of HexapodSystem (max_velocity 3.3 rad/s, one 20 ms cycle of delay).
+    # and the servo model of HexapodSystem (slew = max_velocity, one 20 ms cycle of delay), from hw_set.
     real_loco_params = loco_params + [{
-        "min_stance_height_m": 0.085, "max_step_height_m": 0.035,
-        "servo_model_slew_rad_s": 3.3, "servo_model_delay_ticks": 1,
+        "min_stance_height_m": ParameterValue(LaunchConfiguration("hw_min_stance"), value_type=float),
+        "max_step_height_m": ParameterValue(LaunchConfiguration("hw_max_step"), value_type=float),
+        "servo_model_slew_rad_s": ParameterValue(LaunchConfiguration("hw_slew"), value_type=float),
+        "servo_model_delay_ticks": ParameterValue(LaunchConfiguration("hw_delay"), value_type=int),
     }]
     locomotion_real = Node(
         package="hexapod_locomotion",
@@ -261,10 +333,16 @@ def generate_launch_description():
             x_arg,
             y_arg,
             real_arg,
+            gait_config_arg,
+            hw_set_arg,
+            hw_overrides_arg,
             headless_arg,
             ai_arg,
             model_arg,
             rviz_arg,
+            OpaqueFunction(function=check_gait_config),
+            SetEnvironmentVariable("HEXAPOD_GAIT_CONFIG", LaunchConfiguration("gait_config")),   # gait_selector
+            OpaqueFunction(function=apply_hw_set),
             gazebo,
             robot_state_publisher,
             bridge,

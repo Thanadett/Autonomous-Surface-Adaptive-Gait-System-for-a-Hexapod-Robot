@@ -34,7 +34,7 @@ import re
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, RegisterEventHandler
+from launch.actions import DeclareLaunchArgument, OpaqueFunction, RegisterEventHandler, SetEnvironmentVariable
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.substitutions import Command, FindExecutable, LaunchConfiguration, PathJoinSubstitution
@@ -98,6 +98,15 @@ def _imu_nodes(context):
     )]
 
 
+def check_gait_config(context):
+    """Stop the launch if gait_config is missing: ROS only warns and walks on the node's defaults."""
+    name = LaunchConfiguration("gait_config").perform(context)
+    path = os.path.join(get_package_share_directory("hexapod_locomotion"), "config", name)
+    if not os.path.isfile(path):
+        raise RuntimeError(f"gait_config: {path} not found (new file? run scripts/build.sh)")
+    return []
+
+
 def generate_launch_description():
     args = [
         DeclareLaunchArgument("servo_port", default_value="/dev/ttyUSB0",
@@ -112,6 +121,9 @@ def generate_launch_description():
         DeclareLaunchArgument("max_velocity", default_value="3.3",
                               description="per-joint slew limit in HexapodSystem (rad/s)"),
         DeclareLaunchArgument("initial_gait", default_value="tripod", description="tripod | ripple | wave"),
+        DeclareLaunchArgument("gait_config", default_value="gait.yaml",
+                              description="hexapod_locomotion/config file: gait.yaml | gait_stride80.yaml | gait_stride100.yaml "
+                                          "| gait_fast90.yaml (80 / 100 / 90 mm strides, the coxa turns further; try it with the robot lifted first)"),
         DeclareLaunchArgument("use_joy", default_value="false",
                               description="start joy_node + teleop_joy (default: keyboard teleop in its own terminal)"),
         DeclareLaunchArgument("joy_device_id", default_value="0"),
@@ -172,7 +184,7 @@ def generate_launch_description():
         package="hexapod_locomotion",
         executable="locomotion_node",
         parameters=[
-            PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", "gait.yaml"]),
+            PathJoinSubstitution([FindPackageShare("hexapod_locomotion"), "config", LaunchConfiguration("gait_config")]),
             {"initial_gait": LaunchConfiguration("initial_gait"),
              "min_stance_height_m": REAL_MIN_STANCE_HEIGHT_M,
              "max_step_height_m": REAL_MAX_STEP_HEIGHT_M},
@@ -235,6 +247,8 @@ def generate_launch_description():
     )
 
     return LaunchDescription(args + [
+        OpaqueFunction(function=check_gait_config),
+        SetEnvironmentVariable("HEXAPOD_GAIT_CONFIG", LaunchConfiguration("gait_config")),   # gait_selector
         robot_state_publisher, control_node, spawner, start_locomotion,
         joy, teleop, imu, imu_filter, OpaqueFunction(function=_imu_nodes), rviz,
     ])

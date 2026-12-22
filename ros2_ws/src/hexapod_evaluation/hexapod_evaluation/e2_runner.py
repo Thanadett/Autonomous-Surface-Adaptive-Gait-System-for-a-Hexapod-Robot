@@ -58,6 +58,7 @@ from tf2_msgs.msg import TFMessage
 from hexapod_interfaces.msg import GaitSelection, LocomotionState, TerrainFeatures
 from hexapod_interfaces.srv import SetGaitMode
 from hexapod_kinematics import LEGS, SEGMENTS, WholeBodyModel
+from hexapod_locomotion.hw_params import run_hash
 
 from .metrics import JOINTS, TrialSamples, TrialSpec, evaluate, fall_reason, foot_radius_from_urdf, quat_to_rpy
 from .e2_plan import conditions, gait_cycle_times, gait_params, ladder_groups, load_plan
@@ -73,7 +74,8 @@ except ImportError:  # contact metrics become NaN, reported in the log
 CONTACT_HOLD_S = 0.025   # a foot counts as "in contact" this long after a non-empty contact message
 SNAPSHOT_PERIOD_S = 0.5  # camera snapshots while walking (E6 dataset)
 SNAPSHOT_STRIDE = 4      # 424 x 240 -> 106 x 60
-BAG_TOPICS = ["/tf", "/joint_states", "/locomotion_state", "/cmd_vel", "/imu/data", "/state/attitude"] + \
+BAG_TOPICS = ["/tf", "/joint_states", "/locomotion_state", "/cmd_vel", "/imu/data", "/state/attitude", "/foot_contacts",
+              "/hexapod_controller/joint_trajectory"] + \
     [f"/foot_contacts/{leg}" for leg in LEGS] + [f"/joint_wrench/{leg}_{seg}" for leg in LEGS for seg in SEGMENTS]
 STALL_STEP_M = 0.010   # forward progress that counts as "still walking" (stall rule)
 ROW_KEYS = ("trial", "condition", "group", "speed_label", "rep", "t_command", "warmup_s", "distance_m",
@@ -112,6 +114,19 @@ def image_array(msg: Image) -> np.ndarray | None:
     return None
 
 
+def latest_at(history, t: float, default=(-math.inf, math.nan)):
+    """Newest (stamp, value) of `history` not later than t.
+
+    Messages of different topics are not handled in stamp order when the PC is busy. The pose of
+    time t used to be paired with whatever had arrived last, so `t - last_contact` could be
+    negative and a swinging foot was recorded as standing: swing counted as slip (P1, 19 Dec 2026).
+    """
+    for item in reversed(history):
+        if item[0] <= t + 1e-9:
+            return item
+    return default
+
+
 class TrialRecorder(Node):
     def __init__(self, model: WholeBodyModel, axes: dict[str, np.ndarray], record_camera: bool = False) -> None:
         super().__init__("e2_runner", parameter_overrides=[Parameter("use_sim_time", Parameter.Type.BOOL, True)])
@@ -121,8 +136,8 @@ class TrialRecorder(Node):
         self.rows: list[dict] = []
         self.pose = None                     # (t, pos, quat) latest ground truth
         self.joint_buffer: deque = deque(maxlen=64)
-        self.torque = {name: (math.nan, -math.inf) for name in JOINTS}   # (tau, stamp)
-        self.last_contact = np.full(6, -math.inf)
+        self.torque = {name: deque(maxlen=64) for name in JOINTS}   # (stamp, tau)
+        self.contact_stamps = [deque(maxlen=64) for _ in LEGS]      # (stamp, True), non-empty messages
         self.contact_messages = 0
         self.torque_messages = 0
         self.imu_messages = 0
@@ -185,12 +200,12 @@ class TrialRecorder(Node):
     def on_wrench(self, name: str, msg: WrenchStamped) -> None:
         torque = msg.wrench.torque
         tau = float(np.dot(self.axes[name], (torque.x, torque.y, torque.z)))
-        self.torque[name] = (tau, self._stamp(msg.header))
+        self.torque[name].append((self._stamp(msg.header), tau))
         self.torque_messages += 1
 
     def on_contact(self, leg_index: int, msg) -> None:
         if len(msg.contacts) > 0:
-            self.last_contact[leg_index] = self._stamp(msg.header)
+            self.contact_stamps[leg_index].append((self._stamp(msg.header), True))
             self.contact_messages += 1
 
     def on_loco(self, msg: LocomotionState) -> None:
@@ -236,13 +251,14 @@ class TrialRecorder(Node):
         if not self.joint_buffer:
             return
         stamp, q, qd = min(self.joint_buffer, key=lambda item: abs(item[0] - t))
-        tau = [value if t - stamp_w < 0.1 else math.nan for value, stamp_w in (self.torque[n] for n in JOINTS)]
+        tau = [value if t - stamp_w < 0.1 else math.nan
+               for stamp_w, value in (latest_at(self.torque[n], t) for n in JOINTS)]
         loco = self.loco
         posture = ([getattr(loco, "posture_roll_rad", math.nan), getattr(loco, "posture_pitch_rad", math.nan)]
                    if loco is not None else [math.nan, math.nan])
         self.rows.append({
             "t": t, "pos": pos, "quat": quat, "q": q, "qd": qd, "tau": tau,
-            "contact": list(t - self.last_contact <= CONTACT_HOLD_S),
+            "contact": [t - latest_at(stamps, t)[0] <= CONTACT_HOLD_S for stamps in self.contact_stamps],
             "planned_ssm": loco.stability_margin_m if loco is not None else math.nan,
             "swing_plan": list(loco.leg_in_swing) if loco is not None else [False] * 6,
             "imu": list(self.imu), "att_est": list(self.attitude), "posture": posture,
@@ -313,6 +329,26 @@ class TrialRecorder(Node):
         while not future.done() and time.monotonic() < end:
             rclpy.spin_once(self, timeout_sec=0.05)
         return future.done() and future.result().accepted
+
+    def set_selector_params(self, values: dict, timeout: float = 10.0) -> bool:
+        """Float parameters of gait_selector_node (plan key `selector`, P4b); no call if unchanged."""
+        values = {k: float(v) for k, v in (values or {}).items()}
+        if not values or getattr(self, "selector_values", None) == values:
+            return True
+        from rcl_interfaces.msg import Parameter as ParamMsg, ParameterType, ParameterValue
+        from rcl_interfaces.srv import SetParameters
+        if not self.selector_params.wait_for_service(timeout_sec=timeout):
+            return False
+        request = SetParameters.Request(parameters=[ParamMsg(
+            name=k, value=ParameterValue(type=ParameterType.PARAMETER_DOUBLE, double_value=v)) for k, v in values.items()])
+        future = self.selector_params.call_async(request)
+        end = time.monotonic() + timeout
+        while not future.done() and time.monotonic() < end:
+            rclpy.spin_once(self, timeout_sec=0.05)
+        ok = future.done() and all(r.successful for r in future.result().results)
+        if ok:
+            self.selector_values = values
+        return ok
 
     def set_selector_model(self, path: str, timeout: float = 10.0) -> bool:
         """model_path parameter of gait_selector_node ('' = rule-based); no call if unchanged."""
@@ -397,6 +433,36 @@ def wait_for_description(node: Node, timeout: float = 120.0) -> str | None:
     return holder.get("xml")
 
 
+def running_hw_set(node: Node, timeout: float = 10.0) -> tuple[str, dict]:
+    """(hw_set, hardware parameters) of the running simulation, from locomotion_node."""
+    from rclpy.parameter_client import AsyncParameterClient
+    client = AsyncParameterClient(node, "/locomotion_node")
+    if not client.wait_for_services(timeout_sec=timeout):
+        return "", {}
+    future = client.get_parameters(["hw_set", "hw_params_json"])
+    end = time.monotonic() + timeout
+    while not future.done() and time.monotonic() < end:
+        rclpy.spin_once(node, timeout_sec=0.05)
+    if not future.done() or len(future.result().values) != 2:
+        return "", {}
+    name, text = (v.string_value for v in future.result().values)
+    return name, json.loads(text or "{}")
+
+
+def git_commit() -> str:
+    """Short commit of the source tree, '+' when tracked files differ from it."""
+    here = os.path.dirname(os.path.realpath(__file__))
+    try:
+        run = lambda *a: subprocess.run(("git", "-C", here) + a, capture_output=True, text=True, timeout=10)  # noqa: E731
+        head = run("rev-parse", "--short", "HEAD")
+        if head.returncode != 0:
+            return ""
+        dirty = run("status", "--porcelain", "--untracked-files=no", "--", "../..").stdout.strip()
+        return head.stdout.strip() + ("+" if dirty else "")
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
 def save_snapshots(path: str, snaps: list[dict]) -> int:
     keep = [s for s in snaps if s["rgb"] is not None or s["depth"] is not None]
     if not keep:
@@ -434,6 +500,10 @@ class Runner:
                 self.fields = list(reader.fieldnames or [])
                 self.results = list(reader)
             self.done_ids = {r["trial"] for r in self.results}
+            other = {r.get("hw_hash") for r in self.results} - {None, "", meta.get("hw_hash")}
+            if other:
+                raise SystemExit(f"ABORT: {self.csv_path} holds trials of hardware hash {sorted(other)}, this "
+                                 f"simulation is {meta.get('hw_hash')} - use another --out")
             log(f"resume: {len(self.done_ids)} trial(s) already in {self.csv_path}")
         elif os.path.exists(self.csv_path):
             os.replace(self.csv_path, self.csv_path + ".old")
@@ -634,7 +704,8 @@ class Runner:
                 log(f"{trial_id}: SKIP - no valid context ({ai_row['ctx_valid_frac']:.0%} valid): a trial "
                     "without the context the policy would see is no training sample")
                 return None
-        command_speed = speed
+        command_speed = cond.get("command_speed") or speed   # None for ai / rule: set just below
+        command_speed = float(command_speed) if command_speed is not None else None
         if policy in ("ai", "rule"):
             chosen = self.engage_auto(trial_id, policy)
             if chosen is None:
@@ -644,7 +715,8 @@ class Runner:
             # time limit from the slowest speed the selector could pick (it may switch to Wave
             # on the way); the operator command is the maximum, capped by the selector
             speed = min(chosen["ai_speed_m_s"], 0.3 * 0.025) if policy == "ai" else 0.3 * 0.025
-            command_speed = 0.10
+            from hexapod_gait_selector.action_space import MAX_LINEAR_M_S
+            command_speed = MAX_LINEAR_M_S
         # 4. walk
         loco = node.loco
         cadence = loco.cadence_scale if loco is not None and getattr(loco, "cadence_scale", 0) > 0 else 1.0
@@ -676,6 +748,12 @@ class Runner:
             if "p" not in origin:
                 yaw = quat_to_rpy(quat)[2]
                 origin.update(p=np.array(pos), h=np.array((math.cos(yaw), math.sin(yaw))))
+            # H3b: switch the gait when the front feet reach the planned place (no waiting here:
+            # the request is asynchronous, locomotion_node blends over the next cycle)
+            if switch and "t_switch" not in origin and pos[0] + switch["reach_m"] >= switch["x"]:
+                node.set_mode.call_async(SetGaitMode.Request(mode=f"MANUAL:{switch['to']}"))
+                origin.update(t_switch=t, x_switch=float(pos[0]))
+                command["v"] = switch["speed"]
             d = np.array(pos) - origin["p"]
             progress = along[0] * float(d[:2] @ origin["h"]) + along[1] * float(d[2])
             # stall (user, 18 Dec 2026): no forward progress of STALL_STEP_M for STALL_S of sim
@@ -688,10 +766,16 @@ class Runner:
                     return True
             return progress >= spec.distance_m + 0.01
 
+        command = {"v": command_speed}
+        switch = dict(cond["switch"]) if cond.get("switch") else None
+        if switch:
+            switch["reach_m"] = float(plan["front_reach_m"])
+            switch["x"] = (start["x"] + switch["boundary_m"]
+                           + switch["cycles"] * command_speed * self.cycles[gait] * cadence)
         stall_s = float(plan.get("stall_s", 0.0) or 0.0)
         sim_budget = spec.warmup_s + spec.time_limit_s + 1.0
         wall0, sim0 = time.monotonic(), node.now()
-        finished = node.spin_sim(sim_budget, every=lambda: node.send(command_speed), stop=done,
+        finished = node.spin_sim(sim_budget, every=lambda: node.send(command["v"]), stop=done,
                                  wall_limit=30.0 + sim_budget / MIN_WALL_RTF)
         sim_elapsed, wall_elapsed = node.now() - sim0, time.monotonic() - wall0
         rtf = sim_elapsed / max(wall_elapsed, 1e-3)
@@ -736,6 +820,10 @@ class Runner:
                     "start_height_mm": start_height * 1000.0, "rtf": rtf})
         row.update(extra or {})
         row["stalled_s"] = round(origin["stalled"], 2) if "stalled" in origin else ""
+        if switch or cond.get("command_speed"):
+            row.update(switch_to=switch["to"] if switch else "", switch_timing=cond.get("label", ""),
+                       t_switch_s=origin.get("t_switch", ""), x_switch_m=origin.get("x_switch", ""),
+                       x_boundary_m=start["x"] + float(cond.get("boundary_m", 0.0)))
         row.update(evaluate(samples, spec, self.model, t_command=t_command, foot_radius=self.foot_radius,
                             effort_limit=self.effort_limit, velocity_limit=self.velocity_limit))
         if plan.get("ai"):
@@ -786,6 +874,8 @@ class Runner:
         if not node.set_selector_model(model):
             log(f"{trial_id}: SKIP - could not set gait_selector_node model_path={model!r}")
             return None
+        if not node.set_selector_params(self.plan.get("selector")):
+            raise RunAbort(f"could not set gait_selector_node parameters {self.plan.get('selector')}")
         node.selection = None
         if not node.reset_selector():
             log(f"{trial_id}: SKIP - /gait_selector_node/reset unavailable (is the selector running?)")
@@ -844,6 +934,7 @@ class Runner:
         return out
 
     def _write(self, row: dict) -> None:
+        row.update({key: self.meta.get(key, "") for key in ("hw_set", "hw_hash", "git_commit")})
         self.results.append(row)
         if self.fields is None or any(key not in self.fields for key in row):
             # first row, or a resumed csv written by an older runner: (re)write with all columns
@@ -1069,6 +1160,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="AI plans: run only conditions i with i %% N == K (parallel simulations, "
                              "one output folder each; ai_train reads them all)")
     parser.add_argument("--model", help="AI plans: bandit model (.npz) for the 'ai' policy (default: plan model_path)")
+    parser.add_argument("--expect-hw", help="abort unless the simulation runs this hardware set (run_e2.sh passes it)")
     parser.add_argument("--no-samples", action="store_true", help="do not keep samples/<trial>.npz")
     args = parser.parse_args(argv)
 
@@ -1107,7 +1199,7 @@ def main(argv: list[str] | None = None) -> int:
         rclpy.try_shutdown()
         return status
 
-    if plan.get("ai") and "ramp_ladder" not in plan and "obstacles" not in plan:
+    if (plan.get("ai") or plan.get("mode") == "switch") and "ramp_ladder" not in plan and "obstacles" not in plan:
         groups = []
         conds = ai_plan.conditions(plan)
         if args.gaits:
@@ -1120,12 +1212,20 @@ def main(argv: list[str] | None = None) -> int:
             conds = conds[:1] + (conds[-1:] if len(conds) > 1 else [])
     elif "obstacles" in plan or "ramp_ladder" in plan:
         groups = ladder_groups(plan, args.gaits, cycles, max_stride)
+        if args.shard:
+            k, n_shards = (int(v) for v in args.shard.split("/"))
+            groups = [g for i, g in enumerate(groups) if i % n_shards == k]
+            log(f"shard {k}/{n_shards}: {len(groups)} ladder group(s)")
         conds = []
         if args.check:
             groups = [dict(g, heights=g["heights"][:1], steps=g["steps"][:1]) for g in groups[:1] + groups[-1:]]
     else:
         groups = []
         conds = conditions(plan, args.gaits, cycles, max_stride)
+        if args.shard:   # was missing until 22 Dec 2026: every slot ran the whole plan (P5)
+            k, n_shards = (int(v) for v in args.shard.split("/"))
+            conds = [c for i, c in enumerate(conds) if i % n_shards == k]
+            log(f"shard {k}/{n_shards}: {len(conds)} condition(s)")
         if args.check:
             conds = conds[:1] + (conds[-1:] if len(conds) > 1 else [])
     meta = {
@@ -1136,8 +1236,6 @@ def main(argv: list[str] | None = None) -> int:
         "velocity_limit_rad_s": velocity_limit, "gz_partition": os.environ.get("GZ_PARTITION", ""),
         "mode": "check" if args.check else "quick" if args.quick else "full",
     }
-    with open(os.path.join(args.out, "e2_meta.json"), "w", encoding="utf-8") as handle:
-        json.dump(meta, handle, indent=2)
 
     # wait for the stack: locomotion ready + a ground-truth pose
     log("waiting for locomotion_node and ground-truth pose ...")
@@ -1145,6 +1243,18 @@ def main(argv: list[str] | None = None) -> int:
                   stop=lambda: node.pose is not None and node.loco is not None, wall_limit=180.0)
     if node.pose is None or node.loco is None:
         log("ABORT: no /tf odom->base_link or /locomotion_state (stack not running?)")
+        rclpy.try_shutdown()
+        return 1
+    # which hardware set this simulation runs with; written into every row
+    hw_set, hw = running_hw_set(node)
+    meta.update(hw_set=hw_set, hw_params=hw, git_commit=git_commit(),
+                hw_hash=run_hash(hw, xml, loco_params))
+    with open(os.path.join(args.out, "e2_meta.json"), "w", encoding="utf-8") as handle:
+        json.dump(meta, handle, indent=2)
+    log(f"hardware set {hw_set or 'UNKNOWN'} (hash {meta['hw_hash']}, commit {meta['git_commit']})")
+    if args.expect_hw is not None and hw_set != args.expect_hw:
+        log(f"ABORT: expected hardware set {args.expect_hw!r}, the simulation runs {hw_set!r}")
+        node.destroy_node()
         rclpy.try_shutdown()
         return 1
     node.set_posture(*nominal)

@@ -27,7 +27,7 @@ from geometry_msgs.msg import Vector3Stamped
 from std_msgs.msg import Bool, Float64, String
 from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
-from hexapod_interfaces.msg import GaitSelection, LocomotionState
+from hexapod_interfaces.msg import FootContacts, GaitSelection, LocomotionState
 from hexapod_interfaces.srv import SetGaitMode
 from hexapod_kinematics import LEGS, CadRobotKinematics, WholeBodyModel
 
@@ -47,6 +47,10 @@ class LocomotionNode(Node):
         self.declare_parameter("stance_height_m", 0.100)
         self.declare_parameter("step_height_m", 0.020)
         self.declare_parameter("max_stride_m", 0.050)
+        self.declare_parameter("stride_hold_max_stretch", 1.0)   # planner.WalkingSettings
+        self.declare_parameter("foot_reach_offset_m", 0.0)       # planner.WalkingSettings
+        self.declare_parameter("lateral_stride_ratio", 1.0)
+        self.declare_parameter("lift_with_stride", False)
         self.declare_parameter("max_linear_x_m_s", 0.10)
         self.declare_parameter("max_linear_y_m_s", 0.10)
         self.declare_parameter("max_angular_z_rad_s", 0.40)
@@ -86,6 +90,17 @@ class LocomotionNode(Node):
         # whose hardware plugin already does this).
         self.declare_parameter("servo_model_slew_rad_s", 0.0)
         self.declare_parameter("servo_model_delay_ticks", 0)
+        # Not used here: what the launch file configured (sim.launch.py hw_set), so a recorder
+        # can ask the running simulation which hardware parameters it has.
+        self.declare_parameter("hw_set", "")
+        # Foothold adaptation (foothold.py): feet stop where /foot_contacts says they touched.
+        # Needs contact sensors: simulation now, limit switches on the robot later.
+        self.declare_parameter("gait_switch", "blend")   # blend | stop (planner.WalkingSettings)
+        self.declare_parameter("foothold_adapt", False)
+        self.declare_parameter("foothold_latency_s", 0.08)
+        self.declare_parameter("foothold_debounce", 2)
+        self.foot_contacts = None      # (receive time s, [6 bools])
+        self.declare_parameter("hw_params_json", "")
 
         self.update_rate = float(self.get_parameter("update_rate_hz").value)
         self.period = 1.0 / self.update_rate
@@ -158,6 +173,8 @@ class LocomotionNode(Node):
         self.create_subscription(String, "/gesture_command", self.on_gesture, 10)
         self.create_subscription(String, "/swing_profile_command", self.on_swing_profile, 10)
         self.create_subscription(GaitSelection, "/gait_selection", self.on_gait_selection, 10)
+        if bool(self.get_parameter("foothold_adapt").value):
+            self.create_subscription(FootContacts, "/foot_contacts", self.on_foot_contacts, 10)
         self.create_service(SetGaitMode, "/set_gait_mode", self.on_set_gait_mode)
 
         trajectory_topic = str(self.get_parameter("trajectory_topic").value)
@@ -199,6 +216,14 @@ class LocomotionNode(Node):
             stance_height=self.target_stance_height,
             step_height=float(self.get_parameter("step_height_m").value),
             max_stride=float(self.get_parameter("max_stride_m").value),
+            stride_hold_max_stretch=float(self.get_parameter("stride_hold_max_stretch").value),
+            foot_reach_offset=float(self.get_parameter("foot_reach_offset_m").value),
+            lateral_stride_ratio=float(self.get_parameter("lateral_stride_ratio").value),
+            lift_with_stride=bool(self.get_parameter("lift_with_stride").value),
+            gait_switch=str(self.get_parameter("gait_switch").value),
+            foothold_adapt=bool(self.get_parameter("foothold_adapt").value),
+            foothold_latency_s=float(self.get_parameter("foothold_latency_s").value),
+            foothold_debounce=int(self.get_parameter("foothold_debounce").value),
             max_linear_x=float(self.get_parameter("max_linear_x_m_s").value),
             max_linear_y=float(self.get_parameter("max_linear_y_m_s").value),
             max_angular_z=float(self.get_parameter("max_angular_z_rad_s").value),
@@ -254,6 +279,9 @@ class LocomotionNode(Node):
     def on_attitude(self, message: Vector3Stamped) -> None:
         stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
         self.attitude = (stamp, float(message.vector.x), float(message.vector.y))
+
+    def on_foot_contacts(self, message: FootContacts) -> None:
+        self.foot_contacts = (self.get_clock().now().nanoseconds * 1e-9, list(message.contact))
 
     def on_posture_enable(self, message: Bool) -> None:
         self.posture_enabled = bool(message.data)
@@ -483,6 +511,9 @@ class LocomotionNode(Node):
             command = np.zeros(3)
         command = self._auto_speed_cap(command, now)
 
+        if self.planner.foothold is not None:
+            fresh = self.foot_contacts is not None and now.nanoseconds * 1e-9 - self.foot_contacts[0] < 0.15
+            self.planner.set_contacts(self.foot_contacts[1] if fresh else [False] * 6, fresh)
         try:
             positions = self.planner.update(command, dt, lookahead=self.horizon)
         except (RuntimeError, ValueError, np.linalg.LinAlgError) as error:
@@ -490,6 +521,13 @@ class LocomotionNode(Node):
             self._publish_state("safe_stop")
             return
         self._publish_trajectory(positions)
+        if self.planner.foothold is not None:
+            events = self.planner.foothold.events
+            while events:
+                t, leg, kind, share, goal, planned = events.popleft()
+                self.get_logger().info(f"foothold {kind} {leg} at {share:.2f} of the "
+                                       f"{'swing' if kind == 'early' else 'stance'}: keep z {goal * 1000:+.1f} mm "
+                                       f"(planned {planned * 1000:+.1f} mm, t {t:.2f})")
         self._publish_state("blending" if self.planner.transitioning else "walking")
 
 

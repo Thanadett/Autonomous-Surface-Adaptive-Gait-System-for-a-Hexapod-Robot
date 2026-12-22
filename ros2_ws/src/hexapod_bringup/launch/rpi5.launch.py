@@ -22,6 +22,9 @@ def generate_launch_description():
         DeclareLaunchArgument("use_imu", default_value="true"),
         DeclareLaunchArgument("imu_port", default_value="/dev/hexapod_imu"),
         DeclareLaunchArgument("use_rviz", default_value="false"),
+        DeclareLaunchArgument("gait_config", default_value="gait.yaml",
+                              description="gait.yaml | gait_stride80.yaml | gait_stride100.yaml | "
+                                          "gait_fast90.yaml (80 / 100 / 90 mm strides)"),
     ]
     real = IncludeLaunchDescription(
         PathJoinSubstitution([FindPackageShare("hexapod_bringup"), "launch", "real.launch.py"]),
@@ -30,6 +33,7 @@ def generate_launch_description():
             "use_imu": LaunchConfiguration("use_imu"),
             "imu_port": LaunchConfiguration("imu_port"),
             "use_rviz": LaunchConfiguration("use_rviz"),
+            "gait_config": LaunchConfiguration("gait_config"),
         }.items(),
     )
     return LaunchDescription(args + [real])

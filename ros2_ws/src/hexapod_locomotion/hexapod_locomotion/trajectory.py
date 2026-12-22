@@ -25,11 +25,15 @@ import numpy as np
 #                     acceleration at lift-off and touch-down.
 #   bezier          - degree-8 Bezier with a backswing at lift-off and a
 #                     retraction before touch-down (MIT Cheetah / OpenSHC style).
+#   matched_flat    - (19 Dec 2026) stance-matched ends like matched_quintic, but cosine ramps
+#                     over 25 % of the swing to a constant mid-swing speed: the peak foot speed
+#                     is 1.67 instead of 2.75 x stride / swing time (Tripod), so the same servo
+#                     allows a shorter cycle. Cost: higher foot acceleration. sin^2 lift.
 # Only matched_quintic is covered by the cadence table (cadence.py): the others
 # leave and meet the ground at zero foot velocity, so the feet drag briefly against
 # the stance legs, and their peak joint speeds differ - use them in simulation for
 # comparison, not on the real robot without re-checking the joint speeds.
-SWING_PROFILES = ("matched_quintic", "rectangular", "trapezoidal", "sinusoidal", "cycloid", "bezier")
+SWING_PROFILES = ("matched_quintic", "rectangular", "trapezoidal", "sinusoidal", "cycloid", "bezier", "matched_flat")
 
 
 def smoothstep5(phase: float) -> float:
@@ -48,6 +52,21 @@ def swing_profile(time: float, end_velocity: float) -> float:
     h_p1 = 10 * t3 - 15 * t4 + 6 * t5
     h_v1 = -4 * t3 + 7 * t4 - 3 * t5
     return -0.5 * h_p0 + 0.5 * h_p1 + end_velocity * (h_v0 + h_v1)
+
+
+FLAT_RAMP = 0.25   # matched_flat: share of the swing used to reach the constant speed
+
+
+def flat_swing_profile(time: float, end_velocity: float) -> float:
+    """-0.5 -> +0.5 on time in [0, 1]: end_velocity -> cosine ramp -> constant speed -> back."""
+    r, v = FLAT_RAMP, end_velocity
+    top = (1.0 - v * r) / (1.0 - r)
+    t = min(time, 1.0 - time)
+    if t <= r:
+        x = v * t + (top - v) * (t / 2.0 - r / (2.0 * math.pi) * math.sin(math.pi * t / r))
+    else:
+        x = v * r + (top - v) * r / 2.0 + top * (t - r)
+    return x - 0.5 if time <= 0.5 else 0.5 - x
 
 
 _BEZIER_POINTS = np.array((
@@ -71,6 +90,9 @@ def swing_shape(profile: str, time: float, duty_factor: float) -> tuple[float, f
     """(stride scale -0.5 -> +0.5, height as a fraction of step_height) at swing time [0, 1]."""
     if profile == "matched_quintic":
         return swing_profile(time, -(1.0 - duty_factor) / duty_factor), math.sin(math.pi * time) ** 2
+    if profile == "matched_flat":
+        return (flat_swing_profile(time, -(1.0 - duty_factor) / duty_factor),
+                math.sin(math.pi * time) ** 2)
     if profile == "rectangular":
         if time < 0.25:
             return -0.5, smoothstep5(time / 0.25)

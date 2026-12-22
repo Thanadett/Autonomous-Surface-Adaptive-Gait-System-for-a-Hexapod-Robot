@@ -240,8 +240,38 @@ def grid_conditions(plan: dict) -> list[dict]:
     return out
 
 
+def switch_conditions(plan: dict) -> list[dict]:
+    """H3b: terrain transitions x moment of the gait switch (plan key "transitions").
+
+    timing: before / at / after = the front feet are one cycle of the first gait ahead of the
+    boundary, on it, or one cycle past it; none = first gait all the way; all = second gait all
+    the way. The operator speed changes with the gait (each gait's own top speed x speed_frac)."""
+    out = []
+    stance, step = (float(v) for v in plan.get("nominal_posture", (0.10, 0.02)))
+    frac = float(plan.get("speed_frac", 0.98))
+    for t in plan["transitions"]:
+        scenario = {"type": "course", "name": t["name"], "mu": float(t.get("mu", 0.8)),
+                    "end_margin_m": float(t.get("end_margin_m", 0.1)), "layout": t["layout"]}
+        speeds = {g: round(speed_m_s(g, stance, step, frac), 4) for g in (t["from"], t["to"])}
+        for timing in plan["timings"]:
+            gait = t["to"] if timing == "all" else t["from"]
+            switch = None
+            if timing in ("before", "at", "after"):
+                switch = {"to": t["to"], "speed": speeds[t["to"]], "boundary_m": float(t["boundary_m"]),
+                          "timing": timing, "cycles": {"before": -1.0, "at": 0.0, "after": 1.0}[timing]}
+            out.append({"name": f"x_{t['name']}_{timing}", "group": t["name"], "terrain": f"course_{t['name']}",
+                        "policy": "fixed", "gait": gait, "stance": stance, "step": step, "speed_frac": frac,
+                        "speed": min(speeds.values()), "command_speed": speeds[gait], "label": timing,
+                        "posture_control": bool(plan.get("posture_control", True)), "scenario": scenario,
+                        "distance_m": _distance(plan, scenario), "switch": switch,
+                        "boundary_m": float(t["boundary_m"])})
+    return out
+
+
 def conditions(plan: dict) -> list[dict]:
     mode = plan.get("mode")
+    if mode == "switch":
+        return switch_conditions(plan)
     if mode == "collect":
         return collect_conditions(plan)
     if mode == "grid":

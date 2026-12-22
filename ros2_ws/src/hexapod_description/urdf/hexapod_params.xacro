@@ -9,8 +9,8 @@
        LINEAR INTERPOLATIONS between 4.8 V and 8.4 V - TODO(verify) with a bench test:
          torque 32.7 + (35.2 - 32.7) * 1.2/3.6 = 33.5 kg.cm = 3.29 N.m
          speed  0.32 + (0.22 - 0.32) * 1.2/3.6 = 0.287 s/60deg = 3.65 rad/s              -->
-  <xacro:property name="servo_effort"   value="3.29"/>  <!-- N.m  (33.5 kg.cm @6.0 V, interpolated) -->
-  <xacro:property name="servo_velocity" value="3.65"/>  <!-- rad/s (0.287 s / 60 deg @6.0 V, interpolated) -->
+  <xacro:property name="servo_effort"   value="$(arg servo_effort)"/>  <!-- N.m, default 3.29 (33.5 kg.cm @6.0 V, interpolated) -->
+  <xacro:property name="servo_velocity" value="$(arg servo_velocity)"/>  <!-- rad/s, default 3.65 (0.287 s / 60 deg @6.0 V, interpolated) -->
   <xacro:property name="joint_damping"  value="0.05"/>
   <xacro:property name="joint_friction" value="0.0"/>
 
@@ -26,9 +26,9 @@
   </xacro:unless>
   <!-- real_limits: calibration.yaml min_us/max_us at 636.62 us/rad, identical on all six legs -->
   <xacro:if value="$(arg real_limits)">
-    <xacro:property name="coxa_lower"  value="${radians(-49.9)}"/> <xacro:property name="coxa_upper"  value="${radians(49.9)}"/>
-    <xacro:property name="femur_lower" value="${radians(-59.9)}"/> <xacro:property name="femur_upper" value="${radians(69.9)}"/>
-    <xacro:property name="tibia_lower" value="${radians(-69.9)}"/> <xacro:property name="tibia_upper" value="${radians(69.9)}"/>
+    <xacro:property name="coxa_lower" value="${radians($(arg coxa_lower_deg))}"/> <xacro:property name="coxa_upper" value="${radians($(arg coxa_upper_deg))}"/>
+    <xacro:property name="femur_lower" value="${radians($(arg femur_lower_deg))}"/> <xacro:property name="femur_upper" value="${radians($(arg femur_upper_deg))}"/>
+    <xacro:property name="tibia_lower" value="${radians($(arg tibia_lower_deg))}"/> <xacro:property name="tibia_upper" value="${radians($(arg tibia_upper_deg))}"/>
   </xacro:if>
 
   <!-- ===== Foot contact (Gazebo) =====
