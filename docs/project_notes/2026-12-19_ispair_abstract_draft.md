@@ -1,6 +1,6 @@
 # ร่าง abstract IS-PAIR 2027 ฉบับแก้ (19 ธ.ค. 2569)
 
-สถานะ: **ร่าง** – ผู้ใช้ตกลง 19 ธ.ค. ให้เขียน abstract ด้วยผลชุดปัจจุบัน (ไม่ทดลองยืนยัน AI vs Ripple เพิ่ม)
+สถานะ: **ส่ง abstract แล้ว** (ผู้ใช้แจ้ง 24 ธ.ค. 2569; ไฟล์นี้คือร่าง 19 ธ.ค. ยังไม่ได้เทียบกับฉบับที่ส่งจริง) – ผู้ใช้ตกลง 19 ธ.ค. ให้เขียน abstract ด้วยผลชุดปัจจุบัน (ไม่ทดลองยืนยัน AI vs Ripple เพิ่ม)
 แทนที่ข้อ "AI / decision layer → future work" ใน `2026-12-16_ispair_abstract_guidance.md`: decision layer มีผลในการจำลองแล้ว เขียนเป็น **ผลเบื้องต้นในการจำลอง** ได้ (CNN ยังเป็นงานต่อไป)
 ผลที่อ้าง: `2026-12-15_ispair_sim_s_series.md` (S1/S2/S6), `2026-12-18_ai_gazebo_pipeline.md` (ai_collect, ai_model, ai_course)
 ร่างเดิม: `~/Downloads/IS-PAIR2027_Abstract_Hexapod_Adaptive_Gait_preview.pdf`
