@@ -1,0 +1,236 @@
+=== run_e2 2026-12-24T15:25:12+07:00  plan=p4c_course build=build_final1 install=install_final1 quick=0 real=true ai=true hw=hw_v1 override=none step=world args=--shard 0/1 --resume --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/p4c_course.yaml --model /home/t/49x_Hexapod/ros2_ws/results/ai_model_fast90/bandit.npz ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=40 slot=0/1
+GZ_PARTITION=hexapod_26539_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p4c_course.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --expect-hw hw_v1 --shard 0/1 --resume --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/p4c_course.yaml --model /home/t/49x_Hexapod/ros2_ws/results/ai_model_fast90/bandit.npz ---
+shard 0/1: 12 condition(s)
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash f89c35488983, commit 2890ba2+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 12 conditions x 5 trials, 2.12 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+e00_course_G_ai_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_ai_01: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e00_course_G_ai_01: retry 1/2 after a skip
+e00_course_G_ai_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_ai_01: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e00_course_G_ai_01: retry 2/2 after a skip
+e00_course_G_ai_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_ai_01: SKIP - no valid context (16% valid): a trial without the context the policy would see is no training sample
+e00_course_G_rule_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_rule_01: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e00_course_G_rule_01: retry 1/2 after a skip
+e00_course_G_rule_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_rule_01: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e00_course_G_rule_01: retry 2/2 after a skip
+e00_course_G_rule_01: only 0% of 12 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_rule_01: SKIP - no valid context (45% valid): a trial without the context the policy would see is no training sample
+e00_course_G_fixed_tripod_01: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v  105.0 mm/s  SSMmin  -80.1 mm  slip   7.5 mm  CoT   1.71  pitch  -4.4 deg    R -0.272
+e00_course_G_fixed_ripple_01: only 18% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_fixed_ripple_01: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e00_course_G_fixed_ripple_01: retry 1/2 after a skip
+e00_course_G_fixed_ripple_01: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_fixed_ripple_01: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e00_course_G_fixed_ripple_01: retry 2/2 after a skip
+e00_course_G_fixed_ripple_01: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   63.9 mm/s  SSMmin  -62.5 mm  slip   4.1 mm  CoT   1.41  pitch  -4.9 deg    R -0.294
+e01_course_H_ai_01: FAIL [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   45.2 mm/s  SSMmin -161.1 mm  slip  10.8 mm  CoT   2.97  pitch  -1.5 deg  fall:roll  R -2.000
+e01_course_H_rule_01: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   79.1 mm/s  SSMmin  -81.4 mm  slip   8.7 mm  CoT   1.65  pitch  -3.7 deg    R -0.420
+e01_course_H_fixed_tripod_01: FAIL [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   88.0 mm/s  SSMmin  -87.6 mm  slip  10.7 mm  CoT   2.03  pitch  -2.6 deg  fall:roll  R -2.000
+e01_course_H_fixed_ripple_01: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   62.8 mm/s  SSMmin  -28.6 mm  slip   3.9 mm  CoT   1.31  pitch  -3.6 deg    R -0.267
+e02_course_I_ai_01: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   66.4 mm/s  SSMmin  -16.1 mm  slip   8.9 mm  CoT   1.69  pitch   3.1 deg    R -0.448
+e02_course_I_rule_01: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   72.3 mm/s  SSMmin  -87.3 mm  slip   7.4 mm  CoT   1.58  pitch   6.9 deg    R -0.388
+e02_course_I_rule_01: remove reply: Service call timed out - checking the world
+e02_course_I_fixed_tripod_01: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  105.8 mm/s  SSMmin   -7.4 mm  slip  10.7 mm  CoT   1.65  pitch   4.4 deg    R -0.307
+e02_course_I_fixed_ripple_01: only 18% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e02_course_I_fixed_ripple_01: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   63.2 mm/s  SSMmin  -21.4 mm  slip   6.0 mm  CoT   1.41  pitch   4.8 deg    R -0.319
+e00_course_G_ai_02: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   75.9 mm/s  SSMmin  -24.0 mm  slip   7.6 mm  CoT   1.86  pitch  -5.6 deg    R -0.388
+e00_course_G_rule_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_rule_02: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   39.7 mm/s  SSMmin  -88.0 mm  slip  10.3 mm  CoT   3.25  pitch  -2.8 deg    R -0.879
+e00_course_G_fixed_tripod_02: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v  106.7 mm/s  SSMmin  -85.3 mm  slip   8.0 mm  CoT   1.68  pitch  -4.9 deg    R -0.263
+e00_course_G_fixed_ripple_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_fixed_ripple_02: SKIP - no valid context (16% valid): a trial without the context the policy would see is no training sample
+e00_course_G_fixed_ripple_02: retry 1/2 after a skip
+e00_course_G_fixed_ripple_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_fixed_ripple_02: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e00_course_G_fixed_ripple_02: retry 2/2 after a skip
+e00_course_G_fixed_ripple_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_fixed_ripple_02: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e01_course_H_ai_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_ai_02: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e01_course_H_ai_02: retry 1/2 after a skip
+e01_course_H_ai_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_ai_02: SKIP - no valid context (23% valid): a trial without the context the policy would see is no training sample
+e01_course_H_ai_02: retry 2/2 after a skip
+e01_course_H_ai_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_ai_02: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e01_course_H_rule_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_rule_02: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e01_course_H_rule_02: retry 1/2 after a skip
+e01_course_H_rule_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_rule_02: SKIP - no valid context (16% valid): a trial without the context the policy would see is no training sample
+e01_course_H_rule_02: retry 2/2 after a skip
+e01_course_H_rule_02: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   42.5 mm/s  SSMmin  -78.0 mm  slip   6.1 mm  CoT   1.95  pitch  -3.6 deg    R -0.558
+e01_course_H_fixed_tripod_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_fixed_tripod_02: SKIP - no valid context (16% valid): a trial without the context the policy would see is no training sample
+e01_course_H_fixed_tripod_02: retry 1/2 after a skip
+e01_course_H_fixed_tripod_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_fixed_tripod_02: SKIP - no valid context (42% valid): a trial without the context the policy would see is no training sample
+e01_course_H_fixed_tripod_02: retry 2/2 after a skip
+e01_course_H_fixed_tripod_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_fixed_tripod_02: SKIP - no valid context (45% valid): a trial without the context the policy would see is no training sample
+e01_course_H_fixed_ripple_02: only 45% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e01_course_H_fixed_ripple_02: SKIP - no valid context (16% valid): a trial without the context the policy would see is no training sample
+e01_course_H_fixed_ripple_02: retry 1/2 after a skip
+e01_course_H_fixed_ripple_02: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   63.9 mm/s  SSMmin  -23.4 mm  slip   3.3 mm  CoT   1.30  pitch  -3.7 deg    R -0.239
+e02_course_I_ai_02: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   84.6 mm/s  SSMmin  -18.4 mm  slip  10.2 mm  CoT   1.57  pitch   4.3 deg    R -0.387
+e02_course_I_rule_02: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   65.1 mm/s  SSMmin  -80.0 mm  slip   7.7 mm  CoT   1.90  pitch   6.1 deg    R -0.479
+e02_course_I_fixed_tripod_02: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  117.2 mm/s  SSMmin  -87.3 mm  slip   7.7 mm  CoT   1.43  pitch   5.0 deg    R -0.173
+e02_course_I_fixed_ripple_02: only 36% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e02_course_I_fixed_ripple_02: SKIP - no valid context (48% valid): a trial without the context the policy would see is no training sample
+e02_course_I_fixed_ripple_02: remove reply: Service call timed out - checking the world
+e02_course_I_fixed_ripple_02: retry 1/2 after a skip
+e02_course_I_fixed_ripple_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e02_course_I_fixed_ripple_02: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e02_course_I_fixed_ripple_02: retry 2/2 after a skip
+e02_course_I_fixed_ripple_02: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e02_course_I_fixed_ripple_02: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e00_course_G_ai_03: only 9% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_ai_03: SKIP - no valid context (32% valid): a trial without the context the policy would see is no training sample
+e00_course_G_ai_03: retry 1/2 after a skip
+e00_course_G_ai_03: only 9% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_ai_03: SKIP - no valid context (29% valid): a trial without the context the policy would see is no training sample
+e00_course_G_ai_03: retry 2/2 after a skip
+e00_course_G_ai_03: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_ai_03: SKIP - no valid context (6% valid): a trial without the context the policy would see is no training sample
+e00_course_G_rule_03: only 0% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_rule_03: SKIP - no valid context (0% valid): a trial without the context the policy would see is no training sample
+e00_course_G_rule_03: retry 1/2 after a skip
+e00_course_G_rule_03: only 27% of 11 /terrain_features messages valid at the start - capturing again (3 s)
+e00_course_G_rule_03: SKIP - no valid context (26% valid): a trial without the context the policy would see is no training sample
+e00_course_G_rule_03: retry 2/2 after a skip
+e00_course_G_rule_03: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   34.0 mm/s  SSMmin  -85.5 mm  slip  12.3 mm  CoT   3.50  pitch  -3.5 deg    R -0.939
+e00_course_G_fixed_tripod_03: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   48.1 mm/s  SSMmin  -99.3 mm  slip  16.0 mm  CoT   4.16  pitch  -2.3 deg    R -0.944
+e00_course_G_fixed_ripple_03: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   60.1 mm/s  SSMmin -100.4 mm  slip   5.4 mm  CoT   1.55  pitch  -4.5 deg    R -0.373
+e01_course_H_ai_03: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   28.0 mm/s  SSMmin  -77.5 mm  slip  10.2 mm  CoT   5.51  pitch   6.7 deg    R -0.849
+e01_course_H_rule_03: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   75.3 mm/s  SSMmin  -79.7 mm  slip   6.9 mm  CoT   1.89  pitch  -3.3 deg    R -0.386
+e01_course_H_fixed_tripod_03: FAIL [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   58.8 mm/s  SSMmin -169.2 mm  slip   9.2 mm  CoT   4.18  pitch   1.4 deg    R -0.727
+e01_course_H_fixed_ripple_03: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   63.6 mm/s  SSMmin  -74.6 mm  slip   4.5 mm  CoT   1.44  pitch  -3.7 deg    R -0.305
+e02_course_I_ai_03: create reply lost (Service call timed out) but the piece is in the world - continuing
+e02_course_I_ai_03: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   62.6 mm/s  SSMmin  -22.7 mm  slip   8.7 mm  CoT   1.78  pitch   4.0 deg    R -0.471
+e02_course_I_rule_03: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   59.3 mm/s  SSMmin  -87.7 mm  slip   6.7 mm  CoT   1.57  pitch   8.8 deg    R -0.440
+e02_course_I_fixed_tripod_03: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   90.0 mm/s  SSMmin  -89.4 mm  slip  14.5 mm  CoT   2.31  pitch   3.5 deg    R -0.583
+e02_course_I_fixed_ripple_03: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   63.9 mm/s  SSMmin -105.0 mm  slip   6.7 mm  CoT   1.39  pitch   4.6 deg    R -0.366
+e00_course_G_ai_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   76.1 mm/s  SSMmin  -28.0 mm  slip   7.5 mm  CoT   1.61  pitch  -5.5 deg    R -0.355
+e00_course_G_rule_04: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   60.6 mm/s  SSMmin -133.4 mm  slip   8.7 mm  CoT   2.39  pitch  -0.3 deg  fall:height  R -2.000
+e00_course_G_fixed_tripod_04: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   49.7 mm/s  SSMmin -169.2 mm  slip  14.3 mm  CoT   4.02  pitch  -3.1 deg    R -0.943
+e00_course_G_fixed_ripple_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   64.2 mm/s  SSMmin  -20.3 mm  slip   5.2 mm  CoT   1.40  pitch  -4.8 deg    R -0.317
+e01_course_H_ai_04: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   75.5 mm/s  SSMmin  -58.5 mm  slip   8.3 mm  CoT   1.80  pitch  -3.0 deg    R -0.444
+e01_course_H_rule_04: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   78.9 mm/s  SSMmin  -90.5 mm  slip   8.4 mm  CoT   1.64  pitch  -3.2 deg    R -0.401
+e01_course_H_fixed_tripod_04: FAIL [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   52.6 mm/s  SSMmin -109.8 mm  slip  13.8 mm  CoT   4.68  pitch   2.8 deg    R -0.929
+e01_course_H_fixed_ripple_04: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   63.2 mm/s  SSMmin  -21.2 mm  slip   3.9 mm  CoT   1.34  pitch  -3.6 deg    R -0.260
+e02_course_I_ai_04: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  100.0 mm/s  SSMmin  -88.4 mm  slip  11.1 mm  CoT   1.68  pitch   4.4 deg    R -0.377
+e02_course_I_rule_04: teleport attempt 1 failed (Service call timed out), retrying
+e02_course_I_rule_04: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   56.1 mm/s  SSMmin  -80.2 mm  slip   7.2 mm  CoT   1.87  pitch   8.1 deg    R -0.516
+e02_course_I_fixed_tripod_04: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  108.3 mm/s  SSMmin  -91.0 mm  slip  10.5 mm  CoT   1.70  pitch   4.5 deg    R -0.314
+e02_course_I_fixed_ripple_04: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   58.5 mm/s  SSMmin  -20.2 mm  slip   7.7 mm  CoT   1.83  pitch   4.5 deg    R -0.486
+e00_course_G_ai_05: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   67.0 mm/s  SSMmin  -28.1 mm  slip   8.2 mm  CoT   1.65  pitch  -5.1 deg    R -0.418
+e00_course_G_rule_05: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   49.4 mm/s  SSMmin  -24.5 mm  slip   7.2 mm  CoT   2.03  pitch  -7.3 deg    R -0.563
+e00_course_G_fixed_tripod_05: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   48.5 mm/s  SSMmin -107.6 mm  slip  13.5 mm  CoT   4.16  pitch  -3.3 deg    R -0.948
+e00_course_G_fixed_ripple_05: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 18 deg 0.7 m] v   64.5 mm/s  SSMmin  -17.8 mm  slip   4.6 mm  CoT   1.36  pitch  -4.9 deg    R -0.284
+e01_course_H_ai_05: FAIL [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   63.0 mm/s  SSMmin  -97.2 mm  slip   7.3 mm  CoT   1.95  pitch  -2.7 deg  fall:roll  R -2.000
+e01_course_H_rule_05: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   79.2 mm/s  SSMmin -196.9 mm  slip   7.5 mm  CoT   1.71  pitch  -3.4 deg    R -0.405
+e01_course_H_fixed_tripod_05: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   65.1 mm/s  SSMmin -168.0 mm  slip  10.5 mm  CoT   3.34  pitch   1.2 deg    R -0.681
+e01_course_H_fixed_ripple_05: OK   [course ramp 15 deg 0.6 m -> ramp 8 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   63.7 mm/s  SSMmin  -84.6 mm  slip   3.8 mm  CoT   1.32  pitch  -3.7 deg    R -0.262
+e02_course_I_ai_05: OK   [course ramp -18 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   63.3 mm/s  SSMmin -105.5 mm  slip   8.3 mm  CoT   1.73  pitch   3.5 deg    R -0.433
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 640, in _trial
+    return self._walk(cond, trial_id, rep, gait, speed, stance, step, posture_control, scenario, piece,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 778, in _walk
+    finished = node.spin_sim(sim_budget, every=lambda: node.send(command["v"]), stop=done,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 280, in spin_sim
+    rclpy.spin_once(self, timeout_sec=0.02)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 584, in handler
+    call_coroutine = take_from_wait_list(entity)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 470, in _take_subscription
+    msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 1289, in main
+    runner.run_conditions(conds, n)
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 963, in run_conditions
+    self.trial(cond, trial_id, rep)
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 599, in trial
+    row = self._trial(cond, trial_id, rep, extra, offsets)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 645, in _trial
+    if not node.call_mode(f"MANUAL:{current}"):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 325, in call_mode
+    if not self.set_mode.wait_for_service(timeout_sec=timeout):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/client.py", line 191, in wait_for_service
+    return self.service_is_ready()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/client.py", line 170, in service_is_ready
+    return self.__client.service_server_is_available()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to check service availability: rcl node's context is invalid, at ./src/rcl/node.c:404
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/lib/hexapod_evaluation/e2_runner", line 33, in <module>
+    sys.exit(load_entry_point('hexapod-evaluation', 'console_scripts', 'e2_runner')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 1294, in main
+    node.set_posture(*nominal)  # leave the robot in the nominal posture, posture control off
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 308, in set_posture
+    return self.spin_sim(timeout_sim, every=send, stop=reached)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 280, in spin_sim
+    rclpy.spin_once(self, timeout_sec=0.02)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 645, in _wait_for_ready_callbacks
+    timeout_timer = Timer(None, None, timeout_nsec, self._clock, context=self._context)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/timer.py", line 60, in __init__
+    self.__timer = _rclpy.Timer(
+                   ^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to create timer: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/guard_condition.c:67
+[ros2run]: Process exited with failure 1
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p4c_course_fast90/shard_0 (exit 1)
+sim_guard (after run): parallel mode - no sweep of other simulations

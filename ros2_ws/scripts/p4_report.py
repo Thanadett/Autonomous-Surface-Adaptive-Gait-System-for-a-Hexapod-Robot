@@ -1,4 +1,5 @@
-"""P4: AI selector on unseen mixed-terrain courses (config/p4_course.yaml). Writes results/p4_report.md.
+"""P4: AI selector on unseen mixed-terrain courses (config/p4_course.yaml). Writes results/p4_report.md
+(results/p4b_report.md for a p4b_* folder).
 
     HEXAPOD_GAIT_CONFIG=gait_fast90.yaml python3 scripts/p4_report.py [results/p4_course_fast90]
 
@@ -13,6 +14,7 @@ from hexapod_gait_selector.reward import reward_from_row
 
 assert GAIT_CONFIG == "gait_fast90.yaml", "run with HEXAPOD_GAIT_CONFIG=gait_fast90.yaml"
 folder = sys.argv[1] if len(sys.argv) > 1 else "results/p4_course_fast90"
+name = "p4b" if "p4b_" in folder else "p4"
 d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f"{folder}/shard_*/e2_trials.csv"))], ignore_index=True)
 d["R"] = [reward_from_row(r) for r in d.to_dict("records")]
 d["ok"] = d.success.astype(str) == "True"
@@ -20,7 +22,7 @@ d["fell"] = d.fell.astype(str) == "True"
 d["course"] = d.trial.str.extract(r"course_([A-Z])_")[0]
 d["pol"] = d.trial.str.extract(r"course_[A-Z]_(.+)_\d+$")[0]
 POL = ("ai", "rule", "fixed_tripod", "fixed_ripple", "fixed_wave")
-out = ["# P4: AI บนเส้นทางที่ไม่เคยเห็น (gait_fast90)", "",
+out = [f"# {name.upper().replace('B', 'b')}: AI บนเส้นทางที่ไม่เคยเห็น (gait_fast90)", "",
        f"{len(d)} trial, ล้ม {int(d.fell.sum())}; reward v2 คำนวณซ้ำด้วย `reward_from_row`; "
        f"reward ที่ runner บันทึกต่างจากที่คำนวณซ้ำสูงสุด {np.nanmax(np.abs(d.R - d.reward)):.3g}", ""]
 verdict = []
@@ -45,5 +47,5 @@ for c, q in d.groupby("course"):
             f"- AI เทียบ rule: ต่าง {ai.mean() - rule.mean():+.3f}, p = {tr.pvalue:.3g}", ""]
 out += ["## สรุป", "", "เกณฑ์หลักผ่าน " + f"{sum(w for _, w in verdict)}/{len(verdict)} เส้นทาง (" +
         ", ".join(f"{c} {'ผ่าน' if w else 'ไม่ผ่าน'}" for c, w in verdict) + ")"]
-open("results/p4_report.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
+open(f"results/{name}_report.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("\n".join(out))

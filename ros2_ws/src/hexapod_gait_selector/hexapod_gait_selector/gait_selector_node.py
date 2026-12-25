@@ -39,6 +39,7 @@ FEATURE_KEYS = ("slope_pitch_rad", "slope_roll_rad", "roughness_m", "max_step_he
 
 
 FILTER_PARAMS = ("min_dwell_s", "confidence_threshold", "max_feature_age_s", "max_invalid_s")
+PIN_PARAMS = ("pin_stance_m", "pin_step_m", "pin_speed_frac")   # > 0: fixed for every gait (bandit.set_grid)
 
 
 class GaitSelectorNode(Node):
@@ -52,6 +53,9 @@ class GaitSelectorNode(Node):
         self.declare_parameter("model_path", "")
         self.declare_parameter("kappa", -1.0)            # < 0: the value the model was trained with
         self.declare_parameter("action_hold_s", 2.0)
+        for name in PIN_PARAMS:
+            self.declare_parameter(name, 0.0)
+        self.pins = {name: float(self.get_parameter(name).value) for name in PIN_PARAMS}
 
         self.config = SafetyFilterConfig(
             confidence_threshold=float(self.get_parameter("confidence_threshold").value),
@@ -68,8 +72,9 @@ class GaitSelectorNode(Node):
         self.model_version = "rule_based_v0"
         path = str(self.get_parameter("model_path").value)
         if path:
-            from .bandit import BanditModel
+            from .bandit import BanditModel, set_grid
             self.model = BanditModel.load(path)
+            set_grid(self.model, *self.pins.values())
             kappa = float(self.get_parameter("kappa").value)
             if kappa >= 0.0:
                 self.model.kappa = kappa
@@ -96,9 +101,10 @@ class GaitSelectorNode(Node):
                 if not path:
                     self.model, self.model_version = None, "rule_based_v0"
                 else:
-                    from .bandit import BanditModel
+                    from .bandit import BanditModel, set_grid
                     try:
                         model = BanditModel.load(path)
+                        set_grid(model, *self.pins.values())
                     except (OSError, ValueError, KeyError) as error:
                         return SetParametersResult(successful=False, reason=str(error))
                     self.model = model
@@ -107,6 +113,16 @@ class GaitSelectorNode(Node):
                 self.get_logger().info(f"decision source -> {self.model_version}")
             elif param.name == "kappa" and self.model is not None and float(param.value) >= 0.0:
                 self.model.kappa = float(param.value)
+            elif param.name in PIN_PARAMS:
+                pins = dict(self.pins, **{param.name: float(param.value)})
+                if self.model is not None:
+                    from .bandit import set_grid
+                    try:
+                        set_grid(self.model, *pins.values())
+                    except ValueError as error:
+                        return SetParametersResult(successful=False, reason=str(error))
+                self.pins, self.held_action = pins, None
+                self.get_logger().info(f"{param.name} -> {float(param.value):g}")
             elif param.name in FILTER_PARAMS:
                 # safety-filter settings at run time (P4b, 22 Dec 2026): evaluation plans set them per
                 # run; the filter restarts with the new values
