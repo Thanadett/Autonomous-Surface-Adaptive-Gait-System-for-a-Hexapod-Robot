@@ -286,3 +286,9 @@ femur +85° (offline, planner + IK ของ URDF จริง, tripod 4 คำ�
 - ขีดจำกัด +85° (หลังแก้ ถ้าชนที่ 90°): ใช้ได้เมื่อ ลำตัว − ยกเท้า ≥ ~50 mm → ลำตัวต่ำสุด 70 mm (ยก 20), 85 mm ยกได้ 35 mm, 100 mm ยกได้ 50 mm; ช่องที่เหลือติด IK (ระยะเอื้อม) ไม่ใช่ femur
 
 แหล่งอ้างอิง: [Tiankong RC TD-8135MG](https://www.tiankongrc.com/sale-51835036-tiankongrc-td-8135mg-35kg-360-degree-continuous-rotation-servo-digital-coreless-500-s-2500-s-large-t.html), [SharingWin TD-8135MG](https://sharingwin.com/product/35kg-digital-waterproof-rc-servo-copy/)
+
+## Posture Control เปิดเป็นค่าเริ่มต้น (25 ธ.ค. 2569, ผู้ใช้ตัดสินใจ)
+- `posture_control: true` ในทุกไฟล์ `hexapod_locomotion/config/gait*.yaml` (ทั้งซิมและหุ่นจริง); ต้องมี IMU (`use_imu:=true`) ถ้าไม่มี `/state/attitude` ใหม่ ระบบจะไม่ปรับท่า
+- **ยังไม่ทดสอบบนหุ่นจริง:** ครั้งแรกวางบนแท่น/มีคนพยุง ตรวจว่าพื้นราบ roll/pitch ≈ 0, หัวก้ม = pitch บวก, ซ้ายยก = roll บวก
+- ปิดชั่วคราว: `ros2 topic pub --once /posture_control/enable std_msgs/msg/Bool "{data: false}"`
+- ผลซิม E4: ชดเชยเต็มถึง 5°, สูงสุด ~7.5°; แผนทดลองใน `hexapod_evaluation` ตั้งค่าเปิด/ปิดเองทุก trial จึงไม่กระทบ

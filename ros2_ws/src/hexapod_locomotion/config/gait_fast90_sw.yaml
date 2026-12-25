@@ -22,9 +22,9 @@ locomotion_node:
     max_step_height_m: 0.050
     step_height_rate_m_s: 0.040
     # IMU posture control (E4): integral loop on /state/attitude -> per-foot height offsets,
-    # limited by the legs' reach (~8 deg pitch at body height 100 mm). Off by default;
+    # limited by the legs' reach (~8 deg pitch at body height 100 mm). On by default;
     # /posture_control/enable (std_msgs/Bool) switches it at run time.
-    posture_control: false
+    posture_control: true   # on by default (user, 25 Dec 2026); without a fresh /state/attitude it does nothing
     posture_ki: 1.5
     posture_max_deg: 20.0
     max_stride_m: 0.090
