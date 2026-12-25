@@ -1,0 +1,34 @@
+# Pilot of the in-between gaits (24 Dec 2026): is one of them better than Tripod / Ripple / Wave?
+#   bash scripts/run_plan_parallel.sh gait_mid 3 gait_fast90.yaml fast90 -- --config $PWD/src/hexapod_evaluation/config/gait_mid.yaml
+#   and with gait_fast90_mid_a.yaml / gait_fast90_mid_b.yaml, --gaits ripple (= the new gait)
+# Same posture as P4's fixed gaits (100 / 30 mm, 100 %). Rough seeds 301-302 are new.
+gait_mid:
+  ai: true
+  context: false   # fixed gaits only: run without --ai (no depth camera, no terrain features)
+  mode: collect
+  actions_per_terrain: 0
+  n: 3
+  stall_s: 15.0
+  distance_m: 1.0
+  distances_m: {flat: 1.0, patch: 1.0, ramp: 0.8, rough: 1.0}
+  posture_control: true
+  terrains: []
+  posture_grid:
+    terrains:
+      - {type: patch, mu: 0.8}
+      - {type: ramp, angle_deg: 20, mu: 0.8}
+      - {type: ramp, direction: down, angle_deg: 20, mu: 0.8}
+      - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 301, mu: 0.8}
+      - {type: rough, min_m: 0.010, amp_m: 0.030, seed: 302, mu: 0.8}
+    postures: [[0.100, 0.030]]
+    speed_fracs: [1.0]
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

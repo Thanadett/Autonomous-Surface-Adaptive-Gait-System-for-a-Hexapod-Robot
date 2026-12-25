@@ -694,7 +694,7 @@ class Runner:
         # 3b. AI pipeline: context the robot senses standing at the start; AUTO trials hand over
         ai_row: dict = {}
         policy = cond.get("policy", "fixed")
-        if plan.get("ai"):
+        if plan.get("ai") and plan.get("context", True):   # context: false = fixed actions only, no camera needed
             ai_row.update(node.capture_context())
             if ai_row["ctx_valid_frac"] < 0.5:   # slow point clouds (overloaded machine): one longer try
                 log(f"{trial_id}: only {ai_row['ctx_valid_frac']:.0%} of {ai_row['ctx_msgs']} "

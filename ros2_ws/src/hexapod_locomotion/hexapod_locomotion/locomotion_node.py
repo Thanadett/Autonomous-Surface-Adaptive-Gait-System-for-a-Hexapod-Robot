@@ -31,6 +31,7 @@ from hexapod_interfaces.msg import FootContacts, GaitSelection, LocomotionState
 from hexapod_interfaces.srv import SetGaitMode
 from hexapod_kinematics import LEGS, CadRobotKinematics, WholeBodyModel
 
+from .ripple_gait import use_ripple_variant
 from .planner import CadWalkingPlanner, WalkingSettings
 from .trajectory import SWING_PROFILES, smoothstep5
 
@@ -81,6 +82,7 @@ class LocomotionNode(Node):
         # Per-gait cycle times (0 = use cycle_time_s), see gait.yaml / WalkingSettings.cycle_time_by_gait
         for gait in ("tripod", "ripple", "wave"):
             self.declare_parameter(f"cycle_time_{gait}_s", 0.0)
+        self.declare_parameter("ripple_variant", "")   # "" | mid_a | mid_b (ripple_gait.VARIANTS)
         self.declare_parameter("initial_gait", "tripod")
         self.declare_parameter("trajectory_topic", "/hexapod_controller/joint_trajectory")
         # Servo model for simulation runs under the real robot's constraints (sim.launch.py
@@ -211,6 +213,7 @@ class LocomotionNode(Node):
     def _try_become_ready(self) -> None:
         if self.ready or self.robot is None or not self.have_joint_states:
             return
+        use_ripple_variant(str(self.get_parameter("ripple_variant").value))
         settings = WalkingSettings(
             cycle_time=float(self.get_parameter("cycle_time_s").value),
             stance_height=self.target_stance_height,

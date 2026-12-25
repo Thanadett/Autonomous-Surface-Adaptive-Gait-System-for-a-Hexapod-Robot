@@ -24,7 +24,7 @@ def _share(package: str, *parts: str) -> str:
     return os.path.join(get_package_share_directory(package), *parts)
 
 
-DUTY = {"tripod": 0.5, "ripple": 2.0 / 3.0, "wave": 5.0 / 6.0}  # hexapod_locomotion/*_gait.py
+from hexapod_gait_selector.action_space import DUTY  # noqa: E402  hexapod_locomotion/*_gait.py, ripple_variant included
 
 
 def load_plan(path: str | None) -> dict:

@@ -1,0 +1,40 @@
+=== run_e2 2026-12-24T14:59:58+07:00  plan=gait_mid build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args=--shard 2/3 --resume --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/gait_mid.yaml --gaits ripple ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=42 slot=2/3
+GZ_PARTITION=hexapod_23497_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/gait_mid.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90_mid_b.yaml --expect-hw hw_v1 --shard 2/3 --resume --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/gait_mid.yaml --gaits ripple ---
+shard 2/3: 1 condition(s)
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash a6a117e424a7, commit 2890ba2+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 1 conditions x 3 trials, 1.0 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+p_rampdn20_mu0.8_ripple_b100_s30_v100_01: OK   [ramp down 20 deg] v   48.8 mm/s  SSMmin   82.8 mm  slip   1.1 mm  CoT   1.04  pitch  18.3 deg    R +0.016
+p_rampdn20_mu0.8_ripple_b100_s30_v100_02: OK   [ramp down 20 deg] v   48.8 mm/s  SSMmin   82.5 mm  slip   1.3 mm  CoT   1.05  pitch  18.3 deg    R +0.002
+p_rampdn20_mu0.8_ripple_b100_s30_v100_03: OK   [ramp down 20 deg] v   48.7 mm/s  SSMmin   82.1 mm  slip   1.4 mm  CoT   1.06  pitch  18.4 deg    R +0.008
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-24 15:00:04; seed 2; course 1.0 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 2.2, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| p_rampdn20_mu0.8_ripple_b100_s30_v100 | 46 | 3/3 (100%) | 0 | 48.8 ± 0.0 | 106 ± 0 | 82.5 ± 0.3 | 86.0 ± 0.3 | 143.3 ± 0.9 | -226.7 ± 22.5 | 5.29 ± 0.01 | 3.78 ± 0.02 | 1.27 ± 0.15 | 2.03 ± 0.23 | 1.05 ± 0.01 | 0.76 ± 0.31 | 18.33 ± 0.02 | 3.6 ± 0.9 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| p_rampdn20_mu0.8_ripple_b100_s30_v100 | 96% | 100% | 100% | 100% | 100% | 100% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| p_rampdn20_mu0.8_ripple_b100_s30_v100 | 40% | 87% | 80% | 0.2% | 0.0% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+
+results: /home/t/49x_Hexapod/ros2_ws/results/gait_mid_mid_b/shard_2 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations
