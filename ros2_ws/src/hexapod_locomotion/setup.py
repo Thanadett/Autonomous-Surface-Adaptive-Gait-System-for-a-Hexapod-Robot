@@ -11,7 +11,7 @@ setup(
         ("share/" + package_name, ["package.xml"]),
         ("share/" + package_name + "/config", ["config/gait.yaml", "config/gait_stride80.yaml",
                                                      "config/gait_stride100.yaml",
-                                                     "config/gait_fast90.yaml", "config/gait_fast90_mid_a.yaml", "config/gait_fast90_mid_b.yaml", "config/gait_fast90_fh.yaml", "config/gait_fast90_sw.yaml"]),
+                                                     "config/gait_fast90.yaml", "config/gait_fast90_mid_a.yaml", "config/gait_fast90_mid_b.yaml", "config/gait_fast90_fh.yaml", "config/gait_fast90_sw.yaml", "config/gait_fast90_hh.yaml"]),
     ],
     install_requires=["setuptools"],
     zip_safe=True,
