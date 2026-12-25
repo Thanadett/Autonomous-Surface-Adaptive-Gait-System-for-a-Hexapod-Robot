@@ -1,0 +1,494 @@
+{
+  "generated": "2026-12-20 08:45:12",
+  "seed": 2,
+  "n": 3,
+  "distance_m": 0.8,
+  "plan": {
+    "n": 3,
+    "distance_m": 0.8,
+    "stall_s": 15.0,
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "gaits": [
+      "tripod",
+      "ripple",
+      "wave"
+    ],
+    "nominal_posture": [
+      0.1,
+      0.035
+    ],
+    "speeds": {
+      "common": 1.0
+    },
+    "posture_control": true,
+    "scenarios": {
+      "flat": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "r20": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "obst10": {
+        "type": "obstacle",
+        "height_m": 0.01
+      },
+      "obst20": {
+        "type": "obstacle",
+        "height_m": 0.02
+      },
+      "obst30": {
+        "type": "obstacle",
+        "height_m": 0.03
+      },
+      "obst40": {
+        "type": "obstacle",
+        "height_m": 0.04
+      },
+      "rough40": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.04,
+        "seed": 151
+      },
+      "top25": {
+        "type": "course",
+        "name": "top25",
+        "mu": 0.8,
+        "layout": [
+          {
+            "flat": 0.3
+          },
+          {
+            "ramp": 0.6,
+            "deg": 25
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      }
+    },
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "p5_foothold"
+  },
+  "cycle_times_s": {
+    "tripod": 1.25,
+    "ripple": 1.68,
+    "wave": 3.15
+  },
+  "conditions": [
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "tripod_flat_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "tripod_r20_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.01
+      },
+      "posture_control": true,
+      "name": "tripod_obst10_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.02
+      },
+      "posture_control": true,
+      "name": "tripod_obst20_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.03
+      },
+      "posture_control": true,
+      "name": "tripod_obst30_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.04
+      },
+      "posture_control": true,
+      "name": "tripod_obst40_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.04,
+        "seed": 151
+      },
+      "posture_control": true,
+      "name": "tripod_rough40_s35"
+    },
+    {
+      "gait": "tripod",
+      "speed": 0.104,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "course",
+        "name": "top25",
+        "mu": 0.8,
+        "layout": [
+          {
+            "flat": 0.3
+          },
+          {
+            "ramp": 0.6,
+            "deg": 25
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      },
+      "posture_control": true,
+      "name": "tripod_top25_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "ripple_flat_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "ripple_r20_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.01
+      },
+      "posture_control": true,
+      "name": "ripple_obst10_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.02
+      },
+      "posture_control": true,
+      "name": "ripple_obst20_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.03
+      },
+      "posture_control": true,
+      "name": "ripple_obst30_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.04
+      },
+      "posture_control": true,
+      "name": "ripple_obst40_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.04,
+        "seed": 151
+      },
+      "posture_control": true,
+      "name": "ripple_rough40_s35"
+    },
+    {
+      "gait": "ripple",
+      "speed": 0.0556,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "course",
+        "name": "top25",
+        "mu": 0.8,
+        "layout": [
+          {
+            "flat": 0.3
+          },
+          {
+            "ramp": 0.6,
+            "deg": 25
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      },
+      "posture_control": true,
+      "name": "ripple_top25_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "patch",
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "wave_flat_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "ramp",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "posture_control": true,
+      "name": "wave_r20_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.01
+      },
+      "posture_control": true,
+      "name": "wave_obst10_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.02
+      },
+      "posture_control": true,
+      "name": "wave_obst20_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.03
+      },
+      "posture_control": true,
+      "name": "wave_obst30_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "obstacle",
+        "height_m": 0.04
+      },
+      "posture_control": true,
+      "name": "wave_obst40_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "rough",
+        "min_m": 0.01,
+        "amp_m": 0.04,
+        "seed": 151
+      },
+      "posture_control": true,
+      "name": "wave_rough40_s35"
+    },
+    {
+      "gait": "wave",
+      "speed": 0.0224,
+      "label": "capped",
+      "stance": 0.1,
+      "step": 0.035,
+      "scenario": {
+        "type": "course",
+        "name": "top25",
+        "mu": 0.8,
+        "layout": [
+          {
+            "flat": 0.3
+          },
+          {
+            "ramp": 0.6,
+            "deg": 25
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      },
+      "posture_control": true,
+      "name": "wave_top25_s35"
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_252612_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "b08ddde+",
+  "hw_hash": "26fe1179dc28"
+}

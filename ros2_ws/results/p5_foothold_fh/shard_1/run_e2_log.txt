@@ -1,0 +1,220 @@
+=== run_e2 2026-12-20T08:44:50+07:00  plan=p5_foothold build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args=--shard 1/4 --resume ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=41 slot=1/4
+GZ_PARTITION=hexapod_252292_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p5_foothold.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90_fh.yaml --expect-hw hw_v1 --shard 1/4 --resume ---
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash 26fe1179dc28, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 24 conditions x 3 trials, 0.8 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+tripod_flat_s35_01: OK   [patch mu=0.8] v  106.6 mm/s  SSMmin   71.5 mm  slip   4.2 mm  CoT   1.08  pitch   0.3 deg  
+tripod_r20_s35_01: OK   [ramp 20 deg] v  105.4 mm/s  SSMmin   42.1 mm  slip   4.2 mm  CoT   0.96  pitch -19.2 deg  
+tripod_obst10_s35_01: OK   [obstacle 10 mm at 0.3 m] v  103.9 mm/s  SSMmin   -3.1 mm  slip   2.8 mm  CoT   1.18  pitch   0.1 deg  
+tripod_obst20_s35_01: OK   [obstacle 20 mm at 0.3 m] v   98.6 mm/s  SSMmin  -12.4 mm  slip   3.1 mm  CoT   1.29  pitch   0.6 deg  
+tripod_obst30_s35_01: FAIL [obstacle 30 mm at 0.3 m] v   34.7 mm/s  SSMmin  -86.4 mm  slip   8.8 mm  CoT   4.37  pitch   0.7 deg  
+tripod_obst40_s35_01: FAIL [obstacle 40 mm at 0.3 m] v   19.8 mm/s  SSMmin -163.4 mm  slip  17.8 mm  CoT  10.81  pitch   0.5 deg  
+tripod_rough40_s35_01: OK   [rough 10-40 mm (seed 151)] v   82.0 mm/s  SSMmin -248.7 mm  slip   8.4 mm  CoT   2.20  pitch  -0.2 deg  
+tripod_top25_s35_01: FAIL [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   15.7 mm/s  SSMmin  -78.2 mm  slip   7.5 mm  CoT   8.59  pitch  -4.9 deg  
+ripple_flat_s35_01: OK   [patch mu=0.8] v   56.4 mm/s  SSMmin   -8.4 mm  slip   1.4 mm  CoT   1.38  pitch  -1.4 deg  
+ripple_r20_s35_01: OK   [ramp 20 deg] v   53.3 mm/s  SSMmin   23.1 mm  slip   1.9 mm  CoT   1.46  pitch -22.1 deg  
+ripple_obst10_s35_01: OK   [obstacle 10 mm at 0.3 m] v   56.1 mm/s  SSMmin   -8.4 mm  slip   1.7 mm  CoT   1.41  pitch  -1.9 deg  
+ripple_obst20_s35_01: OK   [obstacle 20 mm at 0.3 m] v   54.7 mm/s  SSMmin  -14.7 mm  slip   2.3 mm  CoT   1.41  pitch  -1.5 deg  
+ripple_obst30_s35_01: OK   [obstacle 30 mm at 0.3 m] v   54.9 mm/s  SSMmin  -19.8 mm  slip   1.3 mm  CoT   1.41  pitch  -1.0 deg  
+ripple_obst40_s35_01: FAIL [obstacle 40 mm at 0.3 m] v    2.5 mm/s  SSMmin -142.6 mm  slip  14.1 mm  CoT  42.85  pitch   3.2 deg  
+ripple_rough40_s35_01: OK   [rough 10-40 mm (seed 151)] v   53.0 mm/s  SSMmin  -15.6 mm  slip   3.8 mm  CoT   1.78  pitch  -3.0 deg  
+ripple_top25_s35_01: OK   [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   43.2 mm/s  SSMmin  -25.6 mm  slip   2.9 mm  CoT   1.77  pitch -16.0 deg  
+wave_flat_s35_01: OK   [patch mu=0.8] v   21.8 mm/s  SSMmin   -3.1 mm  slip   1.1 mm  CoT   1.81  pitch  -2.9 deg  
+wave_r20_s35_01: OK   [ramp 20 deg] v   20.2 mm/s  SSMmin   31.5 mm  slip   1.7 mm  CoT   1.79  pitch -22.8 deg  
+wave_obst10_s35_01: OK   [obstacle 10 mm at 0.3 m] v   21.2 mm/s  SSMmin  -19.5 mm  slip   1.3 mm  CoT   2.06  pitch  -2.1 deg  
+wave_obst20_s35_01: OK   [obstacle 20 mm at 0.3 m] v   21.4 mm/s  SSMmin  -18.8 mm  slip   1.6 mm  CoT   2.31  pitch  -1.5 deg  
+wave_obst30_s35_01: OK   [obstacle 30 mm at 0.3 m] v   21.0 mm/s  SSMmin  -15.2 mm  slip   1.7 mm  CoT   2.49  pitch  -1.5 deg  
+wave_obst40_s35_01: OK   [obstacle 40 mm at 0.3 m] v   17.6 mm/s  SSMmin -233.2 mm  slip   3.8 mm  CoT   3.14  pitch   0.4 deg  
+wave_rough40_s35_01: OK   [rough 10-40 mm (seed 151)] v   21.1 mm/s  SSMmin  -10.9 mm  slip   2.5 mm  CoT   2.14  pitch  -2.2 deg  
+wave_top25_s35_01: OK   [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   13.3 mm/s  SSMmin  -29.8 mm  slip   3.3 mm  CoT   3.09  pitch -14.2 deg  
+tripod_flat_s35_02: OK   [patch mu=0.8] v  106.6 mm/s  SSMmin   72.0 mm  slip   3.6 mm  CoT   1.10  pitch   0.0 deg  
+tripod_r20_s35_02: OK   [ramp 20 deg] v  105.3 mm/s  SSMmin   40.9 mm  slip   4.9 mm  CoT   0.96  pitch -19.2 deg  
+tripod_obst10_s35_02: OK   [obstacle 10 mm at 0.3 m] v  102.9 mm/s  SSMmin   -6.6 mm  slip   2.7 mm  CoT   1.17  pitch   0.2 deg  
+tripod_obst20_s35_02: teleport attempt 1 failed (Service call timed out), retrying
+tripod_obst20_s35_02: OK   [obstacle 20 mm at 0.3 m] v   97.9 mm/s  SSMmin   -6.3 mm  slip   2.7 mm  CoT   1.39  pitch   0.3 deg  
+tripod_obst30_s35_02: OK   [obstacle 30 mm at 0.3 m] v   85.1 mm/s  SSMmin   -8.4 mm  slip   5.2 mm  CoT   1.83  pitch   0.8 deg  
+tripod_obst40_s35_02: FAIL [obstacle 40 mm at 0.3 m] v   32.3 mm/s  SSMmin -155.2 mm  slip  13.4 mm  CoT   6.24  pitch  -0.1 deg  
+tripod_rough40_s35_02: OK   [rough 10-40 mm (seed 151)] v   56.9 mm/s  SSMmin  -85.8 mm  slip  14.0 mm  CoT   3.32  pitch  -0.6 deg  
+tripod_top25_s35_02: FAIL [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   10.4 mm/s  SSMmin  -96.3 mm  slip  11.1 mm  CoT  12.05  pitch  -2.5 deg  
+ripple_flat_s35_02: OK   [patch mu=0.8] v   56.9 mm/s  SSMmin   -7.2 mm  slip   1.0 mm  CoT   1.33  pitch  -0.2 deg  
+ripple_r20_s35_02: OK   [ramp 20 deg] v   53.0 mm/s  SSMmin   21.7 mm  slip   2.1 mm  CoT   1.44  pitch -22.0 deg  
+ripple_obst10_s35_02: OK   [obstacle 10 mm at 0.3 m] v   55.5 mm/s  SSMmin   -9.4 mm  slip   1.7 mm  CoT   1.44  pitch  -1.4 deg  
+ripple_obst20_s35_02: OK   [obstacle 20 mm at 0.3 m] v   54.6 mm/s  SSMmin  -15.6 mm  slip   1.6 mm  CoT   1.43  pitch  -1.7 deg  
+ripple_obst30_s35_02: OK   [obstacle 30 mm at 0.3 m] v   53.0 mm/s  SSMmin  -19.3 mm  slip   2.6 mm  CoT   1.64  pitch   1.3 deg  
+ripple_obst40_s35_02: FAIL [obstacle 40 mm at 0.3 m] v    1.1 mm/s  SSMmin  -17.1 mm  slip  15.9 mm  CoT  58.14  pitch   3.3 deg  
+ripple_rough40_s35_02: OK   [rough 10-40 mm (seed 151)] v   54.2 mm/s  SSMmin  -16.5 mm  slip   3.2 mm  CoT   1.71  pitch  -2.2 deg  
+ripple_top25_s35_02: OK   [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   36.8 mm/s  SSMmin  -55.4 mm  slip   3.7 mm  CoT   1.98  pitch -15.4 deg  
+wave_flat_s35_02: OK   [patch mu=0.8] v   21.5 mm/s  SSMmin   -3.4 mm  slip   1.3 mm  CoT   2.08  pitch  -2.4 deg  
+wave_r20_s35_02: OK   [ramp 20 deg] v   20.0 mm/s  SSMmin   31.8 mm  slip   2.2 mm  CoT   1.79  pitch -23.0 deg  
+wave_obst10_s35_02: OK   [obstacle 10 mm at 0.3 m] v   21.5 mm/s  SSMmin   -6.4 mm  slip   1.4 mm  CoT   1.92  pitch  -1.6 deg  
+wave_obst20_s35_02: OK   [obstacle 20 mm at 0.3 m] v   21.4 mm/s  SSMmin  -19.8 mm  slip   1.5 mm  CoT   2.18  pitch  -1.3 deg  
+wave_obst30_s35_02: OK   [obstacle 30 mm at 0.3 m] v   20.3 mm/s  SSMmin  -22.1 mm  slip   1.6 mm  CoT   2.34  pitch  -0.7 deg  
+wave_obst40_s35_02: FAIL [obstacle 40 mm at 0.3 m] v    1.5 mm/s  SSMmin -161.8 mm  slip  11.8 mm  CoT  50.01  pitch   2.6 deg  
+wave_rough40_s35_02: OK   [rough 10-40 mm (seed 151)] v   15.8 mm/s  SSMmin -128.7 mm  slip   4.5 mm  CoT   3.74  pitch  -1.5 deg  
+wave_top25_s35_02: FAIL [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   10.6 mm/s  SSMmin  -67.9 mm  slip   3.7 mm  CoT   3.74  pitch -11.7 deg  
+tripod_flat_s35_03: OK   [patch mu=0.8] v  106.6 mm/s  SSMmin   71.5 mm  slip   3.4 mm  CoT   1.08  pitch   0.1 deg  
+tripod_flat_s35_03: remove reply: Service call timed out - checking the world
+tripod_r20_s35_03: OK   [ramp 20 deg] v  105.7 mm/s  SSMmin   41.6 mm  slip   3.9 mm  CoT   0.95  pitch -19.2 deg  
+tripod_obst10_s35_03: OK   [obstacle 10 mm at 0.3 m] v  103.3 mm/s  SSMmin   -4.3 mm  slip   3.1 mm  CoT   1.18  pitch   0.0 deg  
+tripod_obst20_s35_03: OK   [obstacle 20 mm at 0.3 m] v   97.4 mm/s  SSMmin   -5.7 mm  slip   3.8 mm  CoT   1.42  pitch   0.2 deg  
+tripod_obst30_s35_03: OK   [obstacle 30 mm at 0.3 m] v   83.4 mm/s  SSMmin   -9.0 mm  slip   5.0 mm  CoT   1.95  pitch   0.3 deg  
+tripod_obst40_s35_03: FAIL [obstacle 40 mm at 0.3 m] v   20.7 mm/s  SSMmin -288.7 mm  slip  16.8 mm  CoT   9.68  pitch  -0.5 deg  
+tripod_rough40_s35_03: OK   [rough 10-40 mm (seed 151)] v   91.8 mm/s  SSMmin   -4.2 mm  slip   5.4 mm  CoT   1.78  pitch  -1.3 deg  
+tripod_top25_s35_03: FAIL [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v    2.9 mm/s  SSMmin  -61.0 mm  slip  14.8 mm  CoT  25.98  pitch  -0.5 deg  
+ripple_flat_s35_03: OK   [patch mu=0.8] v   56.6 mm/s  SSMmin  -10.1 mm  slip   1.1 mm  CoT   1.33  pitch  -0.2 deg  
+ripple_r20_s35_03: OK   [ramp 20 deg] v   53.6 mm/s  SSMmin   22.1 mm  slip   1.7 mm  CoT   1.44  pitch -22.0 deg  
+ripple_obst10_s35_03: OK   [obstacle 10 mm at 0.3 m] v   55.9 mm/s  SSMmin   -8.0 mm  slip   1.6 mm  CoT   1.41  pitch  -1.5 deg  
+ripple_obst20_s35_03: OK   [obstacle 20 mm at 0.3 m] v   55.3 mm/s  SSMmin  -20.3 mm  slip   1.6 mm  CoT   1.45  pitch  -0.9 deg  
+ripple_obst30_s35_03: OK   [obstacle 30 mm at 0.3 m] v   51.8 mm/s  SSMmin  -81.0 mm  slip   3.2 mm  CoT   1.54  pitch  -1.8 deg  
+ripple_obst40_s35_03: OK   [obstacle 40 mm at 0.3 m] v   52.2 mm/s  SSMmin  -20.3 mm  slip   2.5 mm  CoT   1.55  pitch  -0.5 deg  
+ripple_rough40_s35_03: OK   [rough 10-40 mm (seed 151)] v   53.1 mm/s  SSMmin  -19.7 mm  slip   2.4 mm  CoT   1.51  pitch  -0.2 deg  
+ripple_top25_s35_03: OK   [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   40.8 mm/s  SSMmin  -24.6 mm  slip   3.0 mm  CoT   1.89  pitch -16.1 deg  
+wave_flat_s35_03: OK   [patch mu=0.8] v   21.4 mm/s  SSMmin   -2.8 mm  slip   1.4 mm  CoT   1.94  pitch  -1.9 deg  
+wave_r20_s35_03: OK   [ramp 20 deg] v   20.3 mm/s  SSMmin   31.4 mm  slip   2.4 mm  CoT   1.78  pitch -23.0 deg  
+wave_obst10_s35_03: OK   [obstacle 10 mm at 0.3 m] v   21.3 mm/s  SSMmin  -20.1 mm  slip   1.2 mm  CoT   1.97  pitch  -1.9 deg  
+wave_obst20_s35_03: OK   [obstacle 20 mm at 0.3 m] v   21.3 mm/s  SSMmin  -17.9 mm  slip   1.2 mm  CoT   2.18  pitch  -1.2 deg  
+wave_obst30_s35_03: OK   [obstacle 30 mm at 0.3 m] v   20.2 mm/s  SSMmin  -22.3 mm  slip   1.8 mm  CoT   2.39  pitch  -0.7 deg  
+wave_obst40_s35_03: OK   [obstacle 40 mm at 0.3 m] v   18.6 mm/s  SSMmin  -81.7 mm  slip   2.3 mm  CoT   2.66  pitch   0.1 deg  
+wave_rough40_s35_03: OK   [rough 10-40 mm (seed 151)] v   21.2 mm/s  SSMmin  -18.0 mm  slip   2.6 mm  CoT   2.23  pitch  -1.6 deg  
+wave_rough40_s35_03: remove reply: Service call timed out - checking the world
+wave_top25_s35_03: OK   [course flat 0.3 m -> ramp 25 deg 0.6 m -> flat 0.8 m] v   13.5 mm/s  SSMmin  -31.9 mm  slip   3.8 mm  CoT   3.07  pitch -14.7 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-20 08:44:55; seed 2; course 0.8 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_flat_s35 | 104 | 3/3 (100%) | 0 | 106.6 ± 0.1 | 102 ± 0 | 71.6 ± 0.3 | 74.8 ± 0.4 | 106.5 ± 1.0 | -270.7 ± 27.4 | 3.44 ± 0.02 | 3.03 ± 0.01 | 3.72 ± 0.42 | 2.39 ± 0.20 | 1.09 ± 0.01 | 0.12 ± 0.02 | 0.21 ± 0.10 | 2.2 ± 4.2 |
+| tripod_r20_s35 | 104 | 3/3 (100%) | 0 | 105.5 ± 0.2 | 101 ± 0 | 41.6 ± 0.6 | 45.4 ± 0.2 | 87.2 ± 0.8 | -153.4 ± 167.0 | 3.45 ± 0.02 | 3.04 ± 0.03 | 4.34 ± 0.46 | 1.88 ± 0.10 | 0.96 ± 0.01 | 0.84 ± 0.26 | 19.16 ± 0.01 | 1.8 ± 6.5 |
+| tripod_obst10_s35 | 104 | 3/3 (100%) | 0 | 103.4 ± 0.5 | 99 ± 0 | -4.7 ± 1.8 | 3.1 ± 4.0 | 95.4 ± 2.1 | -287.2 ± 16.5 | 3.40 ± 0.04 | 2.87 ± 0.02 | 2.87 ± 0.16 | 2.29 ± 0.40 | 1.17 ± 0.00 | 0.50 ± 0.05 | 0.63 ± 0.06 | 3.6 ± 3.7 |
+| tripod_obst20_s35 | 104 | 3/3 (100%) | 0 | 98.0 ± 0.6 | 94 ± 1 | -8.1 ± 3.7 | -0.5 ± 0.7 | 93.7 ± 3.0 | -279.5 ± 27.8 | 3.44 ± 0.04 | 2.83 ± 0.09 | 3.17 ± 0.54 | 2.86 ± 0.60 | 1.37 ± 0.07 | 0.65 ± 0.11 | 1.26 ± 0.12 | -0.2 ± 21.5 |
+| tripod_obst30_s35 | 104 | 2/3 (67%) | 0 | 67.7 ± 28.6 | 65 ± 27 | -34.6 ± 44.9 | -1.5 ± 0.6 | 90.1 ± 5.1 | -278.2 ± 31.1 | 3.63 ± 0.14 | 2.99 ± 0.01 | 6.35 ± 2.14 | 6.11 ± 2.12 | 2.71 ± 1.43 | 1.80 ± 0.39 | 2.76 ± 0.31 | 63.0 ± 41.5 |
+| tripod_obst40_s35 | 104 | 0/3 (0%) | 0 | 24.3 ± 7.0 | 23 ± 7 | -202.4 ± 74.8 | -7.5 ± 0.8 | 69.8 ± 8.7 | -321.4 ± 32.2 | 3.71 ± 0.07 | 3.02 ± 0.01 | 16.03 ± 2.33 | 15.40 ± 2.40 | 8.91 ± 2.38 | 3.38 ± 0.61 | 3.01 ± 0.69 | -61.8 ± 87.9 |
+| tripod_rough40_s35 | 104 | 3/3 (100%) | 0 | 76.9 ± 18.0 | 74 ± 17 | -112.9 ± 124.5 | -31.3 ± 93.8 | 90.8 ± 15.0 | -242.3 ± 42.9 | 3.58 ± 0.20 | 3.12 ± 0.10 | 9.24 ± 4.38 | 8.59 ± 3.96 | 2.44 ± 0.80 | 1.57 ± 0.91 | 1.77 ± 0.10 | 170.2 ± 188.5 |
+| tripod_top25_s35 | 104 | 0/3 (0%) | 0 | 9.7 ± 6.4 | 9 ± 6 | -78.5 ± 17.7 | -4.6 ± 3.2 | 62.7 ± 3.4 | -276.9 ± 25.1 | 3.52 ± 0.06 | 2.76 ± 0.09 | 11.14 ± 3.61 | 10.33 ± 3.55 | 15.54 ± 9.20 | 2.92 ± 0.68 | 4.88 ± 2.14 | -11.0 ± 57.7 |
+| ripple_flat_s35 | 56 | 3/3 (100%) | 0 | 56.6 ± 0.2 | 102 ± 0 | -8.6 ± 1.5 | -1.2 ± 1.0 | 82.8 ± 4.1 | -267.0 ± 28.0 | 3.57 ± 0.17 | 2.71 ± 0.03 | 1.14 ± 0.24 | 1.21 ± 0.05 | 1.35 ± 0.03 | 0.59 ± 0.12 | 0.94 ± 0.60 | -0.0 ± 3.0 |
+| ripple_r20_s35 | 56 | 3/3 (100%) | 0 | 53.3 ± 0.3 | 96 ± 1 | 22.3 ± 0.7 | 26.3 ± 0.5 | 63.2 ± 7.2 | -276.7 ± 22.9 | 3.36 ± 0.09 | 2.91 ± 0.03 | 1.93 ± 0.22 | 1.38 ± 0.16 | 1.45 ± 0.01 | 1.84 ± 0.46 | 22.03 ± 0.05 | 14.2 ± 38.1 |
+| ripple_obst10_s35 | 56 | 3/3 (100%) | 0 | 55.9 ± 0.3 | 100 ± 1 | -8.6 ± 0.7 | -1.9 ± 0.1 | 81.6 ± 7.6 | -279.3 ± 8.0 | 3.42 ± 0.07 | 2.74 ± 0.01 | 1.66 ± 0.10 | 1.67 ± 0.14 | 1.42 ± 0.02 | 0.54 ± 0.11 | 1.77 ± 0.18 | -13.6 ± 11.7 |
+| ripple_obst20_s35 | 56 | 3/3 (100%) | 0 | 54.9 ± 0.3 | 99 ± 1 | -16.9 ± 3.0 | -2.9 ± 0.8 | 75.8 ± 2.7 | -267.3 ± 20.4 | 3.46 ± 0.09 | 2.72 ± 0.04 | 1.86 ± 0.40 | 2.13 ± 0.48 | 1.43 ± 0.02 | 1.02 ± 0.11 | 1.76 ± 0.26 | 2.7 ± 8.1 |
+| ripple_obst30_s35 | 56 | 3/3 (100%) | 0 | 53.2 ± 1.6 | 96 ± 3 | -40.0 ± 35.5 | -3.1 ± 1.0 | 69.2 ± 7.2 | -273.7 ± 15.5 | 3.53 ± 0.07 | 2.70 ± 0.05 | 2.38 ± 0.94 | 2.53 ± 1.01 | 1.53 ± 0.11 | 1.15 ± 0.24 | 2.20 ± 0.34 | 2.9 ± 9.5 |
+| ripple_obst40_s35 | 56 | 1/3 (33%) | 0 | 18.6 ± 29.1 | 33 ± 52 | -60.0 ± 71.5 | -7.3 ± 4.4 | 70.8 ± 8.6 | -287.1 ± 3.6 | 3.81 ± 0.22 | 2.64 ± 0.02 | 10.81 ± 7.28 | 10.67 ± 6.76 | 34.18 ± 29.28 | 1.14 ± 0.19 | 3.48 ± 0.18 | -31.4 ± 13.0 |
+| ripple_rough40_s35 | 56 | 3/3 (100%) | 0 | 53.4 ± 0.7 | 96 ± 1 | -17.3 ± 2.2 | -1.4 ± 4.1 | 77.3 ± 7.7 | -247.5 ± 18.0 | 3.60 ± 0.07 | 2.87 ± 0.07 | 3.15 ± 0.74 | 3.21 ± 0.55 | 1.67 ± 0.14 | 1.98 ± 0.46 | 2.44 ± 1.47 | -8.6 ± 68.5 |
+| ripple_top25_s35 | 56 | 3/3 (100%) | 0 | 40.3 ± 3.2 | 72 ± 6 | -35.2 ± 17.5 | -1.1 ± 1.4 | 52.7 ± 4.6 | -306.1 ± 13.5 | 3.36 ± 0.07 | 2.81 ± 0.04 | 3.22 ± 0.44 | 2.95 ± 0.37 | 1.88 ± 0.10 | 1.62 ± 0.48 | 17.65 ± 0.31 | 12.1 ± 8.5 |
+| wave_flat_s35 | 22 | 3/3 (100%) | 0 | 21.6 ± 0.2 | 96 ± 1 | -3.1 ± 0.3 | 5.1 ± 4.5 | 80.3 ± 9.0 | -272.9 ± 12.8 | 4.02 ± 0.14 | 3.11 ± 0.03 | 1.28 ± 0.15 | 1.31 ± 0.15 | 1.94 ± 0.14 | 1.23 ± 0.27 | 2.49 ± 0.48 | 12.3 ± 34.7 |
+| wave_r20_s35 | 22 | 3/3 (100%) | 0 | 20.2 ± 0.1 | 90 ± 1 | 31.6 ± 0.2 | 36.9 ± 0.2 | 76.4 ± 2.4 | -282.1 ± 28.0 | 4.00 ± 0.07 | 3.13 ± 0.08 | 2.12 ± 0.35 | 1.77 ± 0.27 | 1.79 ± 0.00 | 5.81 ± 1.28 | 22.93 ± 0.14 | 35.9 ± 110.9 |
+| wave_obst10_s35 | 22 | 3/3 (100%) | 0 | 21.3 ± 0.2 | 95 ± 1 | -15.3 ± 7.8 | 4.9 ± 1.0 | 95.4 ± 4.9 | -296.3 ± 3.1 | 4.29 ± 0.07 | 3.17 ± 0.04 | 1.28 ± 0.14 | 1.37 ± 0.14 | 1.98 ± 0.07 | 1.22 ± 0.14 | 2.13 ± 0.25 | -0.8 ± 37.3 |
+| wave_obst20_s35 | 22 | 3/3 (100%) | 0 | 21.4 ± 0.1 | 95 ± 0 | -18.8 ± 0.9 | 2.9 ± 0.7 | 94.1 ± 5.1 | -290.5 ± 6.4 | 4.28 ± 0.04 | 3.21 ± 0.09 | 1.45 ± 0.21 | 1.51 ± 0.22 | 2.22 ± 0.07 | 0.70 ± 0.28 | 2.23 ± 0.27 | 15.2 ± 6.2 |
+| wave_obst30_s35 | 22 | 3/3 (100%) | 0 | 20.5 ± 0.5 | 92 ± 2 | -19.9 ± 4.1 | 1.8 ± 1.8 | 94.8 ± 4.0 | -300.2 ± 5.6 | 4.24 ± 0.09 | 3.08 ± 0.10 | 1.70 ± 0.14 | 1.75 ± 0.11 | 2.40 ± 0.08 | 0.64 ± 0.09 | 2.38 ± 0.59 | -9.4 ± 12.5 |
+| wave_obst40_s35 | 22 | 2/3 (67%) | 0 | 12.5 ± 9.6 | 56 ± 43 | -158.9 ± 75.8 | -2.1 ± 5.5 | 97.6 ± 1.8 | -282.7 ± 6.0 | 4.38 ± 0.12 | 3.01 ± 0.09 | 5.96 ± 5.14 | 5.82 ± 4.96 | 18.60 ± 27.20 | 1.41 ± 0.54 | 2.63 ± 0.79 | 16.8 ± 153.1 |
+| wave_rough40_s35 | 22 | 3/3 (100%) | 0 | 19.4 ± 3.1 | 86 ± 14 | -52.5 ± 66.0 | 4.9 ± 3.3 | 95.5 ± 9.5 | -259.2 ± 28.4 | 4.19 ± 0.13 | 3.12 ± 0.02 | 3.20 ± 1.12 | 3.19 ± 1.05 | 2.70 ± 0.90 | 1.43 ± 0.28 | 2.86 ± 0.92 | 0.0 ± 43.2 |
+| wave_top25_s35 | 22 | 2/3 (67%) | 0 | 12.5 ± 1.6 | 56 ± 7 | -43.2 ± 21.4 | 1.4 ± 0.3 | 79.3 ± 8.9 | -284.4 ± 13.3 | 4.16 ± 0.15 | 2.91 ± 0.04 | 3.58 ± 0.25 | 3.11 ± 0.19 | 3.30 ± 0.38 | 2.54 ± 1.34 | 15.67 ± 1.12 | -22.8 ± 73.6 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_flat_s35 | 71% | 100% | 100% | 101% | 101% | 98% |
+| tripod_r20_s35 | 45% | 80% | 89% | 86% | 100% | 99% |
+| tripod_obst10_s35 | 74% | 100% | 100% | 101% | 102% | 101% |
+| tripod_obst20_s35 | 92% | 92% | 97% | 101% | 103% | 102% |
+| tripod_obst30_s35 | 100% | 104% | 100% | 701% | 206% | 105% |
+| tripod_obst40_s35 | 100% | 108% | 100% | 141% | 421% | 413% |
+| tripod_rough40_s35 | 100% | 100% | 100% | 105% | 104% | 103% |
+| tripod_top25_s35 | 100% | 110% | 104% | 104% | 169% | 207% |
+| ripple_flat_s35 | 86% | 100% | 100% | 100% | 103% | 101% |
+| ripple_r20_s35 | 57% | 100% | 83% | 101% | 103% | 101% |
+| ripple_obst10_s35 | 49% | 100% | 93% | 101% | 103% | 102% |
+| ripple_obst20_s35 | 48% | 100% | 90% | 101% | 103% | 102% |
+| ripple_obst30_s35 | 100% | 100% | 100% | 102% | 105% | 104% |
+| ripple_obst40_s35 | 100% | 100% | 100% | 104% | 104% | 103% |
+| ripple_rough40_s35 | 99% | 109% | 100% | 101% | 103% | 103% |
+| ripple_top25_s35 | 100% | 113% | 100% | 102% | 103% | 105% |
+| wave_flat_s35 | 56% | 100% | 94% | 100% | 102% | 102% |
+| wave_r20_s35 | 62% | 100% | 88% | 100% | 103% | 102% |
+| wave_obst10_s35 | 44% | 100% | 100% | 100% | 103% | 102% |
+| wave_obst20_s35 | 47% | 100% | 100% | 101% | 103% | 102% |
+| wave_obst30_s35 | 98% | 100% | 100% | 102% | 104% | 102% |
+| wave_obst40_s35 | 100% | 97% | 100% | 105% | 105% | 104% |
+| wave_rough40_s35 | 100% | 105% | 100% | 104% | 105% | 102% |
+| wave_top25_s35 | 100% | 100% | 103% | 103% | 105% | 105% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_flat_s35 | 47% | 72% | 62% | 0.2% | 0.0% |
+| tripod_r20_s35 | 22% | 69% | 75% | 0.1% | 0.2% |
+| tripod_obst10_s35 | 46% | 75% | 69% | 3.2% | 0.8% |
+| tripod_obst20_s35 | 46% | 98% | 86% | 5.6% | 3.0% |
+| tripod_obst30_s35 | 70% | 100% | 99% | 8.1% | 6.7% |
+| tripod_obst40_s35 | 100% | 100% | 100% | 11.5% | 13.5% |
+| tripod_rough40_s35 | 81% | 100% | 100% | 9.3% | 10.0% |
+| tripod_top25_s35 | 40% | 94% | 99% | 4.4% | 6.3% |
+| ripple_flat_s35 | 40% | 100% | 74% | 9.3% | 0.3% |
+| ripple_r20_s35 | 44% | 100% | 86% | 7.5% | 0.3% |
+| ripple_obst10_s35 | 41% | 100% | 73% | 8.2% | 0.9% |
+| ripple_obst20_s35 | 40% | 100% | 79% | 8.5% | 0.9% |
+| ripple_obst30_s35 | 52% | 100% | 85% | 8.9% | 2.1% |
+| ripple_obst40_s35 | 71% | 100% | 94% | 7.9% | 4.6% |
+| ripple_rough40_s35 | 54% | 100% | 80% | 8.5% | 1.9% |
+| ripple_top25_s35 | 33% | 87% | 92% | 2.6% | 3.6% |
+| wave_flat_s35 | 38% | 100% | 96% | 13.9% | 4.7% |
+| wave_r20_s35 | 34% | 100% | 94% | 6.6% | 4.1% |
+| wave_obst10_s35 | 31% | 100% | 100% | 14.3% | 6.6% |
+| wave_obst20_s35 | 47% | 100% | 100% | 14.1% | 7.8% |
+| wave_obst30_s35 | 44% | 100% | 99% | 13.0% | 7.2% |
+| wave_obst40_s35 | 76% | 100% | 100% | 10.6% | 8.4% |
+| wave_rough40_s35 | 49% | 100% | 97% | 12.6% | 5.6% |
+| wave_top25_s35 | 35% | 87% | 84% | 2.5% | 1.9% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[locomotion_node-7] [31m[ERROR] [1797735452.184479909] [locomotion_node]: Walking command rejected: IK failed for front_right: residual 0.00334322 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735452.212001505] [locomotion_node]: Walking command rejected: IK failed for front_right: residual 0.00163527 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735453.043155497] [locomotion_node]: Walking command rejected: IK failed for rear_left: residual 0.00113699 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735453.075839512] [locomotion_node]: Walking command rejected: IK failed for rear_left: residual 0.0187114 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735453.115507312] [locomotion_node]: Walking command rejected: IK failed for rear_left: residual 0.0119365 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735453.146955422] [locomotion_node]: Walking command rejected: IK failed for rear_left: residual 0.00545886 m[0m
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[locomotion_node-7] [31m[ERROR] [1797735926.358483173] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000454644 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735926.388644575] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.0011526 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735926.428788377] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00145408 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735926.448240534] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00134264 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735926.475796734] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00081368 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735928.403781406] [locomotion_node]: Walking command rejected: IK failed for front_right: residual 0.000186636 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735928.439387152] [locomotion_node]: Walking command rejected: IK failed for front_right: residual 0.00045921 m[0m
+[locomotion_node-7] [31m[ERROR] [1797735928.461267347] [locomotion_node]: Walking command rejected: IK failed for front_right: residual 0.000326798 m[0m
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[locomotion_node-7] [31m[ERROR] [1797736743.386974484] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000596618 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736743.476441566] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00102617 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736743.543799380] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000934661 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736743.582270971] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000306074 m[0m
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[locomotion_node-7] [31m[ERROR] [1797736914.980859015] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000730229 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.044749465] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00188235 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.103823169] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00266773 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.166185463] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00305312 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.225428564] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00302286 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.307054577] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00256852 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.374515114] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00169564 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736915.435965936] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000421683 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.218671782] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00057592 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.257696552] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00175289 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.292478061] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00250615 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.321111435] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.0027991 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.362302694] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00261031 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.403056899] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.00193812 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736926.444180281] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000798532 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736936.813666147] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 0.000184041 m[0m
+[locomotion_node-7] [31m[ERROR] [1797736936.854383263] [locomotion_node]: Walking command rejected: IK failed for front_left: residual 6.07195e-05 m[0m
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p5_foothold_fh/shard_1 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations
