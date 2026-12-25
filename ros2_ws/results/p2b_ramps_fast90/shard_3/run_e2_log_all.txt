@@ -1,0 +1,297 @@
+=== run_e2 2026-12-19T23:30:41+07:00  plan=p2b_ramps build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args=--shard 3/4 --resume ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=43 slot=3/4
+GZ_PARTITION=hexapod_86830_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p2b_ramps.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --expect-hw hw_v1 --shard 3/4 --resume ---
+shard 3/4: 21 ladder group(s)
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash f89c35488983, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 21 ladder groups x 3 trials, 0.5 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+tripod_up_mu070_b85_s20_a10p0_01: OK   [ramp 10 deg] v  143.9 mm/s  SSMmin   62.4 mm  slip   3.0 mm  CoT   0.90  pitch -10.0 deg  
+tripod_up_mu070_b85_s20_a10p0_02: OK   [ramp 10 deg] v  143.4 mm/s  SSMmin   62.3 mm  slip   3.7 mm  CoT   0.92  pitch -10.0 deg  
+tripod_up_mu070_b85_s20_a10p0_03: OK   [ramp 10 deg] v  143.4 mm/s  SSMmin   62.8 mm  slip   3.7 mm  CoT   0.92  pitch -10.0 deg  
+tripod_up_mu070_b85_s20_a20p0_01: OK   [ramp 20 deg] v  136.9 mm/s  SSMmin   45.1 mm  slip   4.1 mm  CoT   0.87  pitch -20.0 deg  
+tripod_up_mu070_b85_s20_a20p0_02: OK   [ramp 20 deg] v  136.9 mm/s  SSMmin   45.8 mm  slip   5.9 mm  CoT   0.89  pitch -20.0 deg  
+tripod_up_mu070_b85_s20_a20p0_03: OK   [ramp 20 deg] v  136.5 mm/s  SSMmin   45.8 mm  slip   4.8 mm  CoT   0.90  pitch -20.0 deg  
+tripod_up_mu070_b85_s20_a25p0_01: OK   [ramp 25 deg] v  135.5 mm/s  SSMmin   36.3 mm  slip   7.6 mm  CoT   0.88  pitch -25.0 deg  
+tripod_up_mu070_b85_s20_a25p0_02: OK   [ramp 25 deg] v  134.3 mm/s  SSMmin   36.6 mm  slip   7.3 mm  CoT   0.87  pitch -25.0 deg  
+tripod_up_mu070_b85_s20_a25p0_03: OK   [ramp 25 deg] v  133.5 mm/s  SSMmin   37.0 mm  slip   6.7 mm  CoT   0.89  pitch -25.0 deg  
+tripod_up_mu070_b85_s20_a27p5_01: OK   [ramp 27.5 deg] v  131.8 mm/s  SSMmin   31.6 mm  slip   7.5 mm  CoT   0.93  pitch -27.5 deg  
+tripod_up_mu070_b85_s20_a27p5_02: OK   [ramp 27.5 deg] v  132.8 mm/s  SSMmin   32.6 mm  slip   6.8 mm  CoT   0.92  pitch -27.5 deg  
+tripod_up_mu070_b85_s20_a27p5_03: OK   [ramp 27.5 deg] v  131.2 mm/s  SSMmin   31.7 mm  slip   3.6 mm  CoT   0.94  pitch -27.5 deg  
+tripod_up_mu070_b85_s20_a30p0_01: OK   [ramp 30 deg] v  132.4 mm/s  SSMmin   28.0 mm  slip   7.0 mm  CoT   0.95  pitch -30.0 deg  
+tripod_up_mu070_b85_s20_a30p0_02: OK   [ramp 30 deg] v  132.2 mm/s  SSMmin   27.5 mm  slip   8.8 mm  CoT   0.95  pitch -30.0 deg  
+tripod_up_mu070_b85_s20_a30p0_03: OK   [ramp 30 deg] v  133.7 mm/s  SSMmin   28.1 mm  slip   4.3 mm  CoT   0.92  pitch -30.0 deg  
+tripod_up_mu070_b85_s20_a32p5_01: OK   [ramp 32.5 deg] v  124.3 mm/s  SSMmin   22.7 mm  slip   7.8 mm  CoT   1.05  pitch -32.5 deg  
+tripod_up_mu070_b85_s20_a32p5_02: OK   [ramp 32.5 deg] v  130.8 mm/s  SSMmin   23.2 mm  slip   8.9 mm  CoT   1.00  pitch -32.5 deg  
+tripod_up_mu070_b85_s20_a32p5_03: OK   [ramp 32.5 deg] v  129.0 mm/s  SSMmin   22.8 mm  slip   5.4 mm  CoT   1.01  pitch -32.5 deg  
+tripod_up_mu070_b85_s20_a35p0_01: FAIL [ramp 35 deg] v  -54.1 mm/s  SSMmin    1.2 mm  slip   nan mm  CoT   0.60  pitch -60.0 deg  fall:roll
+tripod_up_mu070_b85_s20_a35p0_02: FAIL [ramp 35 deg] v  -57.5 mm/s  SSMmin  -36.8 mm  slip  41.6 mm  CoT   2.97  pitch -52.9 deg  fall:pitch
+tripod_up_mu070_b85_s20: ladder stops at a35p0 (0/2)
+tripod_down_mu040_b85_s20_a10p0_01: OK   [ramp down 10 deg] v  150.5 mm/s  SSMmin   89.6 mm  slip   3.7 mm  CoT   0.72  pitch  10.0 deg  
+tripod_down_mu040_b85_s20_a10p0_02: OK   [ramp down 10 deg] v  150.6 mm/s  SSMmin   90.4 mm  slip   3.9 mm  CoT   0.73  pitch  10.0 deg  
+tripod_down_mu040_b85_s20_a10p0_03: OK   [ramp down 10 deg] v  150.5 mm/s  SSMmin   89.4 mm  slip   4.6 mm  CoT   0.72  pitch  10.0 deg  
+tripod_down_mu040_b85_s20_a12p5_01: OK   [ramp down 12.5 deg] v  151.7 mm/s  SSMmin   95.1 mm  slip   4.1 mm  CoT   0.71  pitch  12.5 deg  
+tripod_down_mu040_b85_s20_a12p5_02: OK   [ramp down 12.5 deg] v  151.3 mm/s  SSMmin   96.4 mm  slip   4.4 mm  CoT   0.72  pitch  12.5 deg  
+tripod_down_mu040_b85_s20_a12p5_03: OK   [ramp down 12.5 deg] v  152.4 mm/s  SSMmin   94.8 mm  slip   4.4 mm  CoT   0.70  pitch  12.5 deg  
+tripod_down_mu040_b85_s20_a15p0_01: OK   [ramp down 15 deg] v  153.5 mm/s  SSMmin   97.9 mm  slip   5.2 mm  CoT   0.70  pitch  15.0 deg  
+tripod_down_mu040_b85_s20_a15p0_02: OK   [ramp down 15 deg] v  154.6 mm/s  SSMmin   97.6 mm  slip   4.1 mm  CoT   0.70  pitch  15.0 deg  
+tripod_down_mu040_b85_s20_a15p0_03: OK   [ramp down 15 deg] v  153.8 mm/s  SSMmin   99.3 mm  slip   4.5 mm  CoT   0.70  pitch  15.0 deg  
+tripod_down_mu040_b85_s20_a17p5_01: OK   [ramp down 17.5 deg] v  154.0 mm/s  SSMmin  158.8 mm  slip   5.6 mm  CoT   0.73  pitch  17.5 deg  
+tripod_down_mu040_b85_s20_a17p5_02: OK   [ramp down 17.5 deg] v  160.2 mm/s  SSMmin  159.0 mm  slip   5.9 mm  CoT   0.68  pitch  17.5 deg  
+tripod_down_mu040_b85_s20_a17p5_03: OK   [ramp down 17.5 deg] v  156.1 mm/s  SSMmin  159.0 mm  slip   5.6 mm  CoT   0.72  pitch  17.5 deg  
+tripod_down_mu040_b85_s20_a20p0_01: OK   [ramp down 20 deg] v  169.6 mm/s  SSMmin  152.7 mm  slip   4.1 mm  CoT   0.64  pitch  20.0 deg  
+tripod_down_mu040_b85_s20_a20p0_02: OK   [ramp down 20 deg] v  158.8 mm/s  SSMmin  152.9 mm  slip   6.2 mm  CoT   0.68  pitch  20.0 deg  
+tripod_down_mu040_b85_s20_a20p0_03: OK   [ramp down 20 deg] v  162.7 mm/s  SSMmin  152.7 mm  slip   7.0 mm  CoT   0.69  pitch  20.0 deg  
+tripod_down_mu040_b85_s20_a22p5_01: OK   [ramp down 22.5 deg] v  632.7 mm/s  SSMmin  146.3 mm  slip 149.9 mm  CoT   0.17  pitch  22.5 deg  
+tripod_down_mu040_b85_s20_a22p5_02: OK   [ramp down 22.5 deg] v  634.5 mm/s  SSMmin  146.3 mm  slip 127.5 mm  CoT   0.19  pitch  22.5 deg  
+tripod_down_mu040_b85_s20_a22p5_03: OK   [ramp down 22.5 deg] v  626.3 mm/s  SSMmin  146.6 mm  slip 162.0 mm  CoT   0.17  pitch  22.5 deg  
+tripod_down_mu040_b85_s20_a25p0_01: FAIL [ramp down 25 deg] v   19.6 mm/s  SSMmin   16.1 mm  slip  19.4 mm  CoT   7.90  pitch  17.9 deg  
+tripod_down_mu040_b85_s20_a25p0_02: create reply lost (Service call timed out) but the piece is in the world - continuing
+tripod_down_mu040_b85_s20_a25p0_02: FAIL [ramp down 25 deg] v   25.6 mm/s  SSMmin  -20.8 mm  slip  18.7 mm  CoT   5.90  pitch  18.1 deg  
+tripod_down_mu040_b85_s20: ladder stops at a25p0 (0/2)
+tripod_down_mu080_b85_s20_a10p0_01: OK   [ramp down 10 deg] v  145.4 mm/s  SSMmin   89.8 mm  slip   3.7 mm  CoT   1.19  pitch  10.0 deg  
+tripod_down_mu080_b85_s20_a10p0_02: OK   [ramp down 10 deg] v  144.8 mm/s  SSMmin   89.5 mm  slip   4.4 mm  CoT   1.20  pitch  10.0 deg  
+tripod_down_mu080_b85_s20_a10p0_03: OK   [ramp down 10 deg] v  144.9 mm/s  SSMmin   88.4 mm  slip   4.0 mm  CoT   1.19  pitch  10.0 deg  
+tripod_down_mu080_b85_s20_a20p0_01: teleport attempt 1 failed (Service call timed out), retrying
+tripod_down_mu080_b85_s20_a20p0_01: OK   [ramp down 20 deg] v  150.5 mm/s  SSMmin  153.0 mm  slip   4.3 mm  CoT   1.13  pitch  20.0 deg  
+tripod_down_mu080_b85_s20_a20p0_02: OK   [ramp down 20 deg] v  150.5 mm/s  SSMmin  152.7 mm  slip   3.6 mm  CoT   1.13  pitch  20.0 deg  
+tripod_down_mu080_b85_s20_a20p0_03: OK   [ramp down 20 deg] v  151.2 mm/s  SSMmin  152.7 mm  slip   3.8 mm  CoT   1.09  pitch  20.0 deg  
+tripod_down_mu080_b85_s20_a30p0_01: OK   [ramp down 30 deg] v  154.5 mm/s  SSMmin  125.0 mm  slip   4.1 mm  CoT   1.02  pitch  30.0 deg  
+tripod_down_mu080_b85_s20_a30p0_02: OK   [ramp down 30 deg] v  154.6 mm/s  SSMmin  125.8 mm  slip   4.6 mm  CoT   1.02  pitch  30.0 deg  
+tripod_down_mu080_b85_s20_a30p0_03: OK   [ramp down 30 deg] v  154.5 mm/s  SSMmin  125.8 mm  slip   3.7 mm  CoT   1.00  pitch  30.0 deg  
+tripod_down_mu080_b85_s20_a32p5_01: OK   [ramp down 32.5 deg] v  156.0 mm/s  SSMmin  117.7 mm  slip   3.8 mm  CoT   0.98  pitch  32.5 deg  
+tripod_down_mu080_b85_s20_a32p5_01: remove reply: Service call timed out - checking the world
+tripod_down_mu080_b85_s20_a32p5_02: OK   [ramp down 32.5 deg] v  154.5 mm/s  SSMmin  118.4 mm  slip   3.6 mm  CoT   1.00  pitch  32.5 deg  
+tripod_down_mu080_b85_s20_a32p5_03: OK   [ramp down 32.5 deg] v  159.5 mm/s  SSMmin  117.7 mm  slip   4.4 mm  CoT   0.92  pitch  32.5 deg  
+tripod_down_mu080_b85_s20_a35p0_01: OK   [ramp down 35 deg] v  157.2 mm/s  SSMmin  110.7 mm  slip   5.1 mm  CoT   0.94  pitch  35.0 deg  
+tripod_down_mu080_b85_s20_a35p0_02: OK   [ramp down 35 deg] v  164.4 mm/s  SSMmin  110.2 mm  slip   4.9 mm  CoT   0.90  pitch  35.0 deg  
+tripod_down_mu080_b85_s20_a35p0_03: OK   [ramp down 35 deg] v  161.4 mm/s  SSMmin  110.9 mm  slip   4.8 mm  CoT   0.91  pitch  35.0 deg  
+tripod_down_mu080_b85_s20_a37p5_01: OK   [ramp down 37.5 deg] v  170.5 mm/s  SSMmin  102.6 mm  slip   9.5 mm  CoT   0.84  pitch  37.5 deg  
+tripod_down_mu080_b85_s20_a37p5_02: OK   [ramp down 37.5 deg] v  171.9 mm/s  SSMmin  102.4 mm  slip   9.6 mm  CoT   0.83  pitch  37.5 deg  
+tripod_down_mu080_b85_s20_a37p5_03: OK   [ramp down 37.5 deg] v  176.4 mm/s  SSMmin  102.8 mm  slip  11.4 mm  CoT   0.81  pitch  37.5 deg  
+tripod_down_mu080_b85_s20_a40p0_01: OK   [ramp down 40 deg] v 1386.4 mm/s  SSMmin   97.0 mm  slip 322.3 mm  CoT   0.11  pitch  40.0 deg  
+tripod_down_mu080_b85_s20_a40p0_02: teleport attempt 1 failed (Service call timed out), retrying
+tripod_down_mu080_b85_s20_a40p0_02: FAIL [ramp down 40 deg] v    nan mm/s  SSMmin    nan mm  slip   nan mm  CoT    nan  pitch   nan deg  fall:pitch
+tripod_down_mu080_b85_s20_a40p0_03: FAIL [ramp down 40 deg] v  830.5 mm/s  SSMmin -187.2 mm  slip 149.7 mm  CoT   0.33  pitch  46.1 deg  fall:roll
+tripod_down_mu080_b85_s20: ladder stops at a40p0 (1/3)
+tripod_up_mu050_b110_s20_a10p0_01: OK   [ramp 10 deg] v  144.1 mm/s  SSMmin   68.2 mm  slip   3.7 mm  CoT   0.72  pitch  -4.4 deg  
+tripod_up_mu050_b110_s20_a10p0_02: OK   [ramp 10 deg] v  143.8 mm/s  SSMmin   68.4 mm  slip   4.1 mm  CoT   0.73  pitch  -4.4 deg  
+tripod_up_mu050_b110_s20_a10p0_03: OK   [ramp 10 deg] v  145.0 mm/s  SSMmin   68.5 mm  slip   5.3 mm  CoT   0.70  pitch  -4.5 deg  
+tripod_up_mu050_b110_s20_a17p5_01: OK   [ramp 17.5 deg] v  133.6 mm/s  SSMmin   53.1 mm  slip   5.1 mm  CoT   0.69  pitch -12.1 deg  
+tripod_up_mu050_b110_s20_a17p5_02: OK   [ramp 17.5 deg] v  134.2 mm/s  SSMmin   54.3 mm  slip   4.5 mm  CoT   0.69  pitch -11.9 deg  
+tripod_up_mu050_b110_s20_a17p5_02: remove reply: Service call timed out - checking the world
+tripod_up_mu050_b110_s20_a17p5_03: OK   [ramp 17.5 deg] v  134.7 mm/s  SSMmin   53.6 mm  slip   5.1 mm  CoT   0.66  pitch -12.0 deg  
+tripod_up_mu050_b110_s20_a20p0_01: OK   [ramp 20 deg] v  134.1 mm/s  SSMmin   48.7 mm  slip   6.5 mm  CoT   0.65  pitch -14.5 deg  
+tripod_up_mu050_b110_s20_a20p0_02: teleport attempt 1 failed (Service call timed out), retrying
+tripod_up_mu050_b110_s20_a20p0_02: OK   [ramp 20 deg] v  133.4 mm/s  SSMmin   48.2 mm  slip   9.4 mm  CoT   0.66  pitch -14.5 deg  
+tripod_up_mu050_b110_s20_a20p0_03: OK   [ramp 20 deg] v  134.2 mm/s  SSMmin   48.5 mm  slip   7.5 mm  CoT   0.65  pitch -14.5 deg  
+tripod_up_mu050_b110_s20_a22p5_01: OK   [ramp 22.5 deg] v  132.0 mm/s  SSMmin   43.5 mm  slip   9.1 mm  CoT   0.67  pitch -16.9 deg  
+tripod_up_mu050_b110_s20_a22p5_02: OK   [ramp 22.5 deg] v  132.1 mm/s  SSMmin   43.0 mm  slip   6.8 mm  CoT   0.67  pitch -17.1 deg  
+tripod_up_mu050_b110_s20_a22p5_03: OK   [ramp 22.5 deg] v  129.0 mm/s  SSMmin   42.7 mm  slip   7.7 mm  CoT   0.70  pitch -17.0 deg  
+tripod_up_mu050_b110_s20_a25p0_01: OK   [ramp 25 deg] v  129.5 mm/s  SSMmin   38.6 mm  slip   8.5 mm  CoT   0.71  pitch -19.4 deg  
+tripod_up_mu050_b110_s20_a25p0_02: OK   [ramp 25 deg] v  130.5 mm/s  SSMmin   37.6 mm  slip   7.1 mm  CoT   0.70  pitch -19.5 deg  
+tripod_up_mu050_b110_s20_a25p0_03: OK   [ramp 25 deg] v  128.7 mm/s  SSMmin   38.3 mm  slip   7.1 mm  CoT   0.72  pitch -19.4 deg  
+tripod_up_mu050_b110_s20_a27p5_01: FAIL [ramp 27.5 deg] v    0.1 mm/s  SSMmin  -65.5 mm  slip  22.2 mm  CoT  92.63  pitch -26.3 deg  
+tripod_up_mu050_b110_s20_a27p5_02: FAIL [ramp 27.5 deg] v    5.3 mm/s  SSMmin  -73.2 mm  slip  29.4 mm  CoT  30.86  pitch -27.4 deg  
+tripod_up_mu050_b110_s20: ladder stops at a27p5 (0/2)
+tripod_up_mu090_b110_s20_a10p0_01: OK   [ramp 10 deg] v  145.7 mm/s  SSMmin   68.2 mm  slip   5.2 mm  CoT   1.16  pitch  -4.4 deg  
+tripod_up_mu090_b110_s20_a10p0_02: OK   [ramp 10 deg] v  145.1 mm/s  SSMmin   68.8 mm  slip   5.0 mm  CoT   1.14  pitch  -4.4 deg  
+tripod_up_mu090_b110_s20_a10p0_03: create reply lost (Service call timed out) but the piece is in the world - continuing
+tripod_up_mu090_b110_s20_a10p0_03: OK   [ramp 10 deg] v  145.1 mm/s  SSMmin   68.3 mm  slip   3.8 mm  CoT   1.15  pitch  -4.4 deg  
+tripod_up_mu090_b110_s20_a20p0_01: OK   [ramp 20 deg] v  144.8 mm/s  SSMmin   49.7 mm  slip   4.1 mm  CoT   1.05  pitch -14.5 deg  
+tripod_up_mu090_b110_s20_a20p0_02: OK   [ramp 20 deg] v  143.8 mm/s  SSMmin   48.4 mm  slip   4.4 mm  CoT   1.05  pitch -14.5 deg  
+tripod_up_mu090_b110_s20_a20p0_03: OK   [ramp 20 deg] v  144.5 mm/s  SSMmin   49.4 mm  slip   4.9 mm  CoT   1.07  pitch -14.5 deg  
+tripod_up_mu090_b110_s20_a30p0_01: teleport attempt 1 failed (Service call timed out), retrying
+tripod_up_mu090_b110_s20_a30p0_01: OK   [ramp 30 deg] v  135.1 mm/s  SSMmin   24.4 mm  slip   7.8 mm  CoT   0.88  pitch -24.7 deg  
+tripod_up_mu090_b110_s20_a30p0_02: OK   [ramp 30 deg] v  134.1 mm/s  SSMmin   28.3 mm  slip   6.9 mm  CoT   0.93  pitch -24.4 deg  
+tripod_up_mu090_b110_s20_a30p0_03: OK   [ramp 30 deg] v  135.1 mm/s  SSMmin   27.8 mm  slip   7.9 mm  CoT   0.90  pitch -24.5 deg  
+tripod_up_mu090_b110_s20_a32p5_01: OK   [ramp 32.5 deg] v  133.9 mm/s  SSMmin   21.4 mm  slip   6.6 mm  CoT   0.89  pitch -27.0 deg  
+tripod_up_mu090_b110_s20_a32p5_02: OK   [ramp 32.5 deg] v  134.0 mm/s  SSMmin   23.1 mm  slip   7.0 mm  CoT   0.89  pitch -26.9 deg  
+tripod_up_mu090_b110_s20_a32p5_03: OK   [ramp 32.5 deg] v  132.9 mm/s  SSMmin   21.5 mm  slip   5.7 mm  CoT   0.90  pitch -27.0 deg  
+tripod_up_mu090_b110_s20_a35p0_01: OK   [ramp 35 deg] v  134.3 mm/s  SSMmin   16.6 mm  slip   6.7 mm  CoT   0.91  pitch -29.4 deg  
+tripod_up_mu090_b110_s20_a35p0_02: OK   [ramp 35 deg] v  133.7 mm/s  SSMmin   16.6 mm  slip   9.1 mm  CoT   0.89  pitch -29.5 deg  
+tripod_up_mu090_b110_s20_a35p0_03: OK   [ramp 35 deg] v  133.3 mm/s  SSMmin   15.7 mm  slip   9.1 mm  CoT   0.89  pitch -29.5 deg  
+tripod_up_mu090_b110_s20_a37p5_01: OK   [ramp 37.5 deg] v  125.8 mm/s  SSMmin   11.2 mm  slip  10.1 mm  CoT   0.94  pitch -32.0 deg  
+tripod_up_mu090_b110_s20_a37p5_02: OK   [ramp 37.5 deg] v  124.9 mm/s  SSMmin    9.5 mm  slip  10.5 mm  CoT   0.94  pitch -32.0 deg  
+tripod_up_mu090_b110_s20_a37p5_03: OK   [ramp 37.5 deg] v  124.7 mm/s  SSMmin   11.1 mm  slip  10.6 mm  CoT   0.96  pitch -31.9 deg  
+tripod_up_mu090_b110_s20_a40p0_01: OK   [ramp 40 deg] v   77.6 mm/s  SSMmin    3.4 mm  slip  30.6 mm  CoT   1.64  pitch -34.5 deg  
+tripod_up_mu090_b110_s20_a40p0_02: teleport attempt 1 failed (Service call timed out), retrying
+tripod_up_mu090_b110_s20_a40p0_02: OK   [ramp 40 deg] v   78.2 mm/s  SSMmin    3.9 mm  slip  30.7 mm  CoT   1.59  pitch -34.6 deg  
+tripod_up_mu090_b110_s20_a40p0_03: OK   [ramp 40 deg] v   81.0 mm/s  SSMmin    3.8 mm  slip  29.8 mm  CoT   1.58  pitch -34.5 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-19 23:30:48; seed 2; course 0.5 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_up_mu070_b85_s20_a10p0 | 141 | 3/3 (100%) | 0 | 143.5 ± 0.3 | 102 ± 0 | 62.5 ± 0.3 | 65.6 ± 0.4 | 107.0 ± 1.3 | -86.6 ± 125.9 | 3.58 ± 0.06 | 3.05 ± 0.07 | 3.46 ± 0.43 | 2.37 ± 0.17 | 0.92 ± 0.01 | 0.27 ± 0.07 | 10.00 ± 0.00 | 1.3 ± 1.4 |
+| tripod_up_mu070_b85_s20_a20p0 | 141 | 3/3 (100%) | 0 | 136.8 ± 0.2 | 97 ± 0 | 45.5 ± 0.4 | 48.9 ± 0.4 | 91.1 ± 1.4 | -146.1 ± 162.9 | 3.50 ± 0.04 | 3.02 ± 0.04 | 4.94 ± 0.92 | 2.60 ± 0.70 | 0.88 ± 0.02 | 0.44 ± 0.24 | 19.99 ± 0.00 | 2.1 ± 3.2 |
+| tripod_up_mu070_b85_s20_a25p0 | 141 | 3/3 (100%) | 0 | 134.4 ± 1.0 | 95 ± 1 | 36.6 ± 0.4 | 40.1 ± 0.5 | 83.6 ± 0.7 | -234.4 ± 69.3 | 3.59 ± 0.02 | 3.04 ± 0.03 | 7.21 ± 0.46 | 4.31 ± 0.10 | 0.88 ± 0.01 | 0.45 ± 0.34 | 24.99 ± 0.01 | 0.1 ± 3.3 |
+| tripod_up_mu070_b85_s20_a27p5 | 141 | 3/3 (100%) | 0 | 131.9 ± 0.8 | 93 ± 1 | 31.9 ± 0.5 | 35.6 ± 0.4 | 78.3 ± 0.5 | -184.9 ± 90.0 | 3.60 ± 0.01 | 3.00 ± 0.07 | 5.97 ± 2.10 | 3.78 ± 1.26 | 0.93 ± 0.01 | 0.69 ± 0.51 | 27.49 ± 0.01 | 0.4 ± 1.8 |
+| tripod_up_mu070_b85_s20_a30p0 | 141 | 3/3 (100%) | 0 | 132.8 ± 0.8 | 94 ± 1 | 27.8 ± 0.3 | 30.5 ± 0.6 | 72.3 ± 1.3 | -264.5 ± 27.5 | 3.57 ± 0.03 | 3.00 ± 0.08 | 6.67 ± 2.27 | 4.03 ± 1.60 | 0.94 ± 0.02 | 0.79 ± 0.44 | 29.99 ± 0.01 | 2.1 ± 3.8 |
+| tripod_up_mu070_b85_s20_a32p5 | 141 | 3/3 (100%) | 0 | 128.0 ± 3.4 | 91 ± 2 | 22.9 ± 0.2 | 26.2 ± 0.8 | 66.8 ± 2.0 | -171.7 ± 165.8 | 3.59 ± 0.04 | 2.98 ± 0.12 | 7.36 ± 1.81 | 5.02 ± 1.39 | 1.02 ± 0.03 | 1.04 ± 0.28 | 32.48 ± 0.01 | 0.1 ± 1.4 |
+| tripod_up_mu070_b85_s20_a35p0 | 141 | 0/2 (0%) | 2 (pitch, roll) | -55.8 ± 2.4 | -40 ± 2 | -17.8 ± 26.9 | -10.6 ± 17.6 | 7.4 ± 0.6 | -239.6 ± 22.7 | 3.12 ± 0.17 | 1.77 ± 0.02 | 41.60 ± 0.00 | 43.13 ± 0.00 | 1.78 ± 1.67 | 20.01 ± 11.35 | 56.62 ± 4.85 | 35.3 ± 31.0 |
+| tripod_down_mu040_b85_s20_a10p0 | 141 | 3/3 (100%) | 0 | 150.5 ± 0.1 | 107 ± 0 | 89.8 ± 0.5 | 93.4 ± 0.4 | 151.1 ± 3.9 | -267.6 ± 18.7 | 4.81 ± 0.14 | 2.99 ± 0.09 | 4.07 ± 0.43 | 5.21 ± 0.80 | 0.72 ± 0.01 | 0.17 ± 0.17 | 10.00 ± 0.00 | 0.2 ± 4.6 |
+| tripod_down_mu040_b85_s20_a12p5 | 141 | 3/3 (100%) | 0 | 151.8 ± 0.5 | 108 ± 0 | 95.4 ± 0.8 | 98.7 ± 0.9 | 160.8 ± 1.4 | 48.3 ± 0.4 | 5.27 ± 0.06 | 3.08 ± 0.01 | 4.29 ± 0.16 | 6.24 ± 0.35 | 0.71 ± 0.01 | 0.39 ± 0.22 | 12.49 ± 0.01 | -1.9 ± 2.0 |
+| tripod_down_mu040_b85_s20_a15p0 | 141 | 3/3 (100%) | 0 | 154.0 ± 0.6 | 109 ± 0 | 98.3 ± 0.9 | 149.1 ± 26.1 | 170.4 ± 1.2 | 43.9 ± 1.2 | 5.87 ± 0.06 | 3.09 ± 0.02 | 4.61 ± 0.59 | 6.22 ± 1.13 | 0.70 ± 0.00 | 0.67 ± 0.16 | 14.99 ± 0.01 | 4.3 ± 2.1 |
+| tripod_down_mu040_b85_s20_a17p5 | 141 | 3/3 (100%) | 0 | 156.8 ± 3.1 | 111 ± 2 | 158.9 ± 0.1 | 159.4 ± 0.1 | 167.0 ± 0.1 | -171.4 ± 186.2 | 6.00 ± 0.00 | 3.09 ± 0.01 | 5.70 ± 0.21 | 7.69 ± 0.09 | 0.71 ± 0.03 | 0.50 ± 0.29 | 17.49 ± 0.01 | -0.3 ± 1.6 |
+| tripod_down_mu040_b85_s20_a20p0 | 141 | 3/3 (100%) | 0 | 163.7 ± 5.5 | 116 ± 4 | 152.7 ± 0.1 | 153.5 ± 0.2 | 160.8 ± 0.1 | -231.5 ± 124.1 | 6.00 ± 0.00 | 2.78 ± 0.51 | 5.80 ± 1.48 | 7.57 ± 1.91 | 0.67 ± 0.02 | 0.72 ± 0.26 | 19.99 ± 0.01 | 4.1 ± 4.7 |
+| tripod_down_mu040_b85_s20_a22p5 | 141 | 3/3 (100%) | 0 | 631.1 ± 4.3 | 447 ± 3 | 146.4 ± 0.2 | 147.0 ± 0.3 | 154.6 ± 1.0 | -159.9 ± 167.5 | 6.00 ± 0.00 | 2.99 ± 0.10 | 146.47 ± 17.48 | 148.06 ± 17.71 | 0.18 ± 0.01 | 0.74 ± 0.38 | 22.49 ± 0.01 | 6.1 ± 10.3 |
+| tripod_down_mu040_b85_s20_a25p0 | 141 | 0/2 (0%) | 0 | 22.6 ± 4.3 | 16 ± 3 | -2.3 ± 26.1 | 20.3 ± 10.4 | 123.9 ± 12.1 | -262.0 ± 69.8 | 4.96 ± 0.18 | 2.89 ± 0.01 | 19.06 ± 0.49 | 19.34 ± 0.64 | 6.90 ± 1.41 | 3.55 ± 0.03 | 18.13 ± 0.14 | -7.8 ± 127.6 |
+| tripod_down_mu080_b85_s20_a10p0 | 141 | 3/3 (100%) | 0 | 145.0 ± 0.4 | 103 ± 0 | 89.2 ± 0.8 | 92.1 ± 0.2 | 150.0 ± 3.5 | -164.5 ± 192.0 | 4.79 ± 0.12 | 3.02 ± 0.10 | 4.03 ± 0.34 | 2.97 ± 0.12 | 1.19 ± 0.01 | 0.23 ± 0.15 | 10.00 ± 0.00 | -0.0 ± 2.1 |
+| tripod_down_mu080_b85_s20_a20p0 | 141 | 3/3 (100%) | 0 | 150.7 ± 0.4 | 107 ± 0 | 152.8 ± 0.2 | 153.4 ± 0.2 | 160.9 ± 0.1 | -260.3 ± 33.2 | 6.00 ± 0.00 | 3.02 ± 0.09 | 3.91 ± 0.38 | 4.49 ± 0.60 | 1.12 ± 0.03 | 0.58 ± 0.30 | 19.99 ± 0.01 | 2.1 ± 1.4 |
+| tripod_down_mu080_b85_s20_a30p0 | 141 | 3/3 (100%) | 0 | 154.5 ± 0.1 | 110 ± 0 | 125.5 ± 0.4 | 126.2 ± 0.1 | 133.1 ± 0.0 | -273.3 ± 23.6 | 6.00 ± 0.00 | 3.03 ± 0.04 | 4.16 ± 0.46 | 4.91 ± 0.70 | 1.01 ± 0.01 | 0.71 ± 0.63 | 29.99 ± 0.02 | -0.2 ± 2.8 |
+| tripod_down_mu080_b85_s20_a32p5 | 141 | 3/3 (100%) | 0 | 156.7 ± 2.6 | 111 ± 2 | 117.9 ± 0.4 | 118.6 ± 0.4 | 125.5 ± 0.0 | -245.0 ± 5.9 | 6.00 ± 0.00 | 2.94 ± 0.03 | 3.94 ± 0.43 | 4.33 ± 0.68 | 0.97 ± 0.04 | 1.34 ± 0.67 | 32.47 ± 0.02 | 1.6 ± 0.7 |
+| tripod_down_mu080_b85_s20_a35p0 | 141 | 3/3 (100%) | 0 | 161.0 ± 3.6 | 114 ± 3 | 110.6 ± 0.3 | 111.2 ± 0.3 | 117.6 ± 0.2 | -175.9 ± 161.9 | 6.00 ± 0.00 | 2.95 ± 0.11 | 4.95 ± 0.17 | 5.46 ± 0.29 | 0.92 ± 0.02 | 0.65 ± 0.46 | 34.99 ± 0.01 | -1.1 ± 2.6 |
+| tripod_down_mu080_b85_s20_a37p5 | 141 | 3/3 (100%) | 0 | 172.9 ± 3.1 | 123 ± 2 | 102.6 ± 0.2 | 103.0 ± 0.1 | 109.4 ± 0.3 | -51.6 ± 98.4 | 6.00 ± 0.00 | 3.12 ± 0.02 | 10.16 ± 1.09 | 11.93 ± 1.29 | 0.83 ± 0.02 | 0.94 ± 0.28 | 37.49 ± 0.01 | 1.6 ± 2.6 |
+| tripod_down_mu080_b85_s20_a40p0 | 141 | 1/3 (33%) | 2 (pitch, roll) | 1108.4 ± 393.1 | 786 ± 279 | -45.1 ± 200.9 | 34.2 ± 88.8 | 81.6 ± 29.9 | -102.8 ± 157.8 | 5.44 ± 0.80 | 2.68 ± 0.46 | 236.01 ± 122.03 | 237.53 ± 122.25 | 0.22 ± 0.16 | 7.35 ± 10.12 | 43.39 ± 4.80 | -38.4 ± 49.2 |
+| tripod_up_mu050_b110_s20_a10p0 | 141 | 3/3 (100%) | 0 | 144.3 ± 0.6 | 102 ± 0 | 68.4 ± 0.2 | 72.0 ± 0.6 | 110.6 ± 1.6 | -159.2 ± 195.4 | 3.61 ± 0.04 | 3.05 ± 0.07 | 4.38 ± 0.83 | 2.38 ± 0.71 | 0.72 ± 0.01 | 0.17 ± 0.05 | 4.45 ± 0.06 | 1.0 ± 1.4 |
+| tripod_up_mu050_b110_s20_a17p5 | 141 | 3/3 (100%) | 0 | 134.2 ± 0.6 | 95 ± 0 | 53.7 ± 0.6 | 57.3 ± 0.5 | 101.0 ± 0.5 | -255.3 ± 11.6 | 3.60 ± 0.02 | 2.97 ± 0.08 | 4.87 ± 0.35 | 3.01 ± 0.20 | 0.68 ± 0.01 | 0.46 ± 0.19 | 11.99 ± 0.08 | 0.5 ± 1.1 |
+| tripod_up_mu050_b110_s20_a20p0 | 141 | 3/3 (100%) | 0 | 133.9 ± 0.4 | 95 ± 0 | 48.5 ± 0.2 | 52.4 ± 0.3 | 95.0 ± 1.1 | -119.6 ± 147.2 | 3.56 ± 0.04 | 3.07 ± 0.03 | 7.78 ± 1.47 | 4.89 ± 1.02 | 0.65 ± 0.00 | 0.31 ± 0.07 | 14.48 ± 0.01 | 0.6 ± 3.5 |
+| tripod_up_mu050_b110_s20_a22p5 | 141 | 3/3 (100%) | 0 | 131.1 ± 1.8 | 93 ± 1 | 43.1 ± 0.4 | 46.5 ± 0.7 | 90.3 ± 0.9 | -200.4 ± 130.7 | 3.58 ± 0.03 | 3.06 ± 0.01 | 7.85 ± 1.17 | 5.16 ± 0.66 | 0.68 ± 0.02 | 0.66 ± 0.32 | 17.01 ± 0.09 | -1.9 ± 1.6 |
+| tripod_up_mu050_b110_s20_a25p0 | 141 | 3/3 (100%) | 0 | 129.6 ± 0.9 | 92 ± 1 | 38.2 ± 0.5 | 42.0 ± 0.3 | 85.2 ± 0.6 | -171.5 ± 181.1 | 3.57 ± 0.01 | 3.04 ± 0.03 | 7.55 ± 0.79 | 5.20 ± 0.33 | 0.71 ± 0.01 | 0.58 ± 0.46 | 19.43 ± 0.08 | 2.1 ± 0.7 |
+| tripod_up_mu050_b110_s20_a27p5 | 141 | 0/2 (0%) | 0 | 2.7 ± 3.7 | 2 ± 3 | -69.3 ± 5.4 | -56.3 ± 1.0 | 50.0 ± 11.3 | -264.5 ± 14.9 | 4.10 ± 0.17 | 2.90 ± 0.01 | 25.81 ± 5.10 | 26.00 ± 5.36 | 61.75 ± 43.68 | 3.13 ± 1.22 | 27.08 ± 0.90 | -8.3 ± 32.9 |
+| tripod_up_mu090_b110_s20_a10p0 | 141 | 3/3 (100%) | 0 | 145.3 ± 0.4 | 103 ± 0 | 68.4 ± 0.3 | 71.4 ± 0.4 | 108.6 ± 3.0 | -158.9 ± 194.7 | 3.55 ± 0.10 | 3.05 ± 0.06 | 4.67 ± 0.77 | 3.20 ± 0.60 | 1.15 ± 0.01 | 0.14 ± 0.03 | 4.41 ± 0.03 | 0.5 ± 1.3 |
+| tripod_up_mu090_b110_s20_a20p0 | 141 | 3/3 (100%) | 0 | 144.4 ± 0.5 | 102 ± 0 | 49.2 ± 0.7 | 52.5 ± 0.5 | 96.2 ± 1.8 | -270.1 ± 33.5 | 3.60 ± 0.09 | 3.06 ± 0.01 | 4.46 ± 0.41 | 2.39 ± 0.23 | 1.05 ± 0.01 | 0.50 ± 0.20 | 14.48 ± 0.03 | 0.7 ± 1.7 |
+| tripod_up_mu090_b110_s20_a30p0 | 141 | 3/3 (100%) | 0 | 134.8 ± 0.6 | 96 ± 0 | 26.8 ± 2.1 | 30.6 ± 1.6 | 72.2 ± 1.5 | -132.7 ± 141.7 | 3.56 ± 0.05 | 3.08 ± 0.01 | 7.52 ± 0.52 | 4.04 ± 0.22 | 0.90 ± 0.03 | 1.58 ± 1.65 | 24.51 ± 0.14 | -1.4 ± 6.9 |
+| tripod_up_mu090_b110_s20_a32p5 | 141 | 3/3 (100%) | 0 | 133.6 ± 0.6 | 95 ± 0 | 22.0 ± 1.0 | 25.4 ± 0.3 | 66.2 ± 0.8 | -219.3 ± 50.5 | 3.58 ± 0.02 | 3.03 ± 0.05 | 6.43 ± 0.68 | 3.74 ± 0.40 | 0.90 ± 0.01 | 0.90 ± 0.17 | 26.98 ± 0.05 | -0.6 ± 4.2 |
+| tripod_up_mu090_b110_s20_a35p0 | 141 | 3/3 (100%) | 0 | 133.8 ± 0.5 | 95 ± 0 | 16.3 ± 0.5 | 19.9 ± 0.5 | 58.6 ± 0.6 | -145.6 ± 147.6 | 3.56 ± 0.03 | 3.07 ± 0.05 | 8.29 ± 1.41 | 4.58 ± 0.68 | 0.90 ± 0.01 | 1.04 ± 0.22 | 29.47 ± 0.03 | 2.7 ± 4.1 |
+| tripod_up_mu090_b110_s20_a37p5 | 141 | 3/3 (100%) | 0 | 125.1 ± 0.5 | 89 ± 0 | 10.6 ± 0.9 | 13.7 ± 0.5 | 51.7 ± 1.0 | -141.5 ± 120.6 | 3.57 ± 0.04 | 3.05 ± 0.03 | 10.39 ± 0.27 | 7.06 ± 0.42 | 0.95 ± 0.01 | 1.32 ± 0.43 | 31.99 ± 0.06 | 0.4 ± 6.7 |
+| tripod_up_mu090_b110_s20_a40p0 | 141 | 3/3 (100%) | 0 | 78.9 ± 1.8 | 56 ± 1 | 3.7 ± 0.3 | 8.1 ± 0.3 | 45.5 ± 0.4 | -189.3 ± 141.7 | 3.60 ± 0.03 | 3.08 ± 0.01 | 30.34 ± 0.50 | 27.12 ± 0.52 | 1.60 ± 0.03 | 1.74 ± 0.18 | 34.53 ± 0.02 | -18.4 ± 1.8 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_up_mu070_b85_s20_a10p0 | 67% | 92% | 100% | 98% | 100% | 99% |
+| tripod_up_mu070_b85_s20_a20p0 | 62% | 76% | 99% | 89% | 100% | 99% |
+| tripod_up_mu070_b85_s20_a25p0 | 75% | 89% | 100% | 80% | 101% | 99% |
+| tripod_up_mu070_b85_s20_a27p5 | 64% | 85% | 100% | 86% | 100% | 99% |
+| tripod_up_mu070_b85_s20_a30p0 | 68% | 92% | 100% | 82% | 100% | 99% |
+| tripod_up_mu070_b85_s20_a32p5 | 72% | 100% | 100% | 69% | 100% | 99% |
+| tripod_up_mu070_b85_s20_a35p0 | 95% | 75% | 78% | 101% | 102% | 103% |
+| tripod_down_mu040_b85_s20_a10p0 | 68% | 100% | 100% | 56% | 95% | 63% |
+| tripod_down_mu040_b85_s20_a12p5 | 61% | 87% | 100% | 61% | 91% | 66% |
+| tripod_down_mu040_b85_s20_a15p0 | 61% | 74% | 90% | 82% | 101% | 66% |
+| tripod_down_mu040_b85_s20_a17p5 | 67% | 90% | 100% | 80% | 101% | 56% |
+| tripod_down_mu040_b85_s20_a20p0 | 58% | 79% | 98% | 87% | 101% | 74% |
+| tripod_down_mu040_b85_s20_a22p5 | 59% | 69% | 87% | 47% | 84% | 64% |
+| tripod_down_mu040_b85_s20_a25p0 | 88% | 166% | 100% | 102% | 1268% | 219% |
+| tripod_down_mu080_b85_s20_a10p0 | 70% | 81% | 100% | 101% | 101% | 100% |
+| tripod_down_mu080_b85_s20_a20p0 | 79% | 100% | 100% | 101% | 101% | 98% |
+| tripod_down_mu080_b85_s20_a30p0 | 64% | 81% | 100% | 101% | 101% | 81% |
+| tripod_down_mu080_b85_s20_a32p5 | 100% | 100% | 100% | 101% | 101% | 96% |
+| tripod_down_mu080_b85_s20_a35p0 | 71% | 86% | 100% | 101% | 101% | 86% |
+| tripod_down_mu080_b85_s20_a37p5 | 50% | 68% | 86% | 101% | 100% | 92% |
+| tripod_down_mu080_b85_s20_a40p0 | 100% | 100% | 119% | 104% | 104% | 105% |
+| tripod_up_mu050_b110_s20_a10p0 | 65% | 80% | 100% | 54% | 100% | 99% |
+| tripod_up_mu050_b110_s20_a17p5 | 60% | 68% | 100% | 88% | 100% | 79% |
+| tripod_up_mu050_b110_s20_a20p0 | 56% | 69% | 100% | 86% | 101% | 76% |
+| tripod_up_mu050_b110_s20_a22p5 | 70% | 77% | 100% | 52% | 100% | 99% |
+| tripod_up_mu050_b110_s20_a25p0 | 65% | 59% | 92% | 70% | 100% | 63% |
+| tripod_up_mu050_b110_s20_a27p5 | 67% | 100% | 100% | 103% | 104% | 105% |
+| tripod_up_mu090_b110_s20_a10p0 | 67% | 72% | 100% | 101% | 100% | 99% |
+| tripod_up_mu090_b110_s20_a20p0 | 62% | 72% | 99% | 64% | 100% | 99% |
+| tripod_up_mu090_b110_s20_a30p0 | 60% | 81% | 100% | 69% | 98% | 99% |
+| tripod_up_mu090_b110_s20_a32p5 | 59% | 83% | 100% | 98% | 100% | 99% |
+| tripod_up_mu090_b110_s20_a35p0 | 49% | 61% | 99% | 100% | 100% | 99% |
+| tripod_up_mu090_b110_s20_a37p5 | 54% | 61% | 99% | 58% | 100% | 98% |
+| tripod_up_mu090_b110_s20_a40p0 | 78% | 90% | 100% | 76% | 100% | 99% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_up_mu070_b85_s20_a10p0 | 28% | 63% | 63% | 0.3% | 0.2% |
+| tripod_up_mu070_b85_s20_a20p0 | 15% | 61% | 67% | 0.1% | 0.2% |
+| tripod_up_mu070_b85_s20_a25p0 | 24% | 66% | 61% | 0.1% | 0.1% |
+| tripod_up_mu070_b85_s20_a27p5 | 29% | 66% | 61% | 0.1% | 0.1% |
+| tripod_up_mu070_b85_s20_a30p0 | 32% | 67% | 61% | 0.0% | 0.0% |
+| tripod_up_mu070_b85_s20_a32p5 | 36% | 67% | 62% | 0.1% | 0.0% |
+| tripod_up_mu070_b85_s20_a35p0 | 78% | 49% | 101% | 0.5% | 17.8% |
+| tripod_down_mu040_b85_s20_a10p0 | 31% | 58% | 42% | 0.0% | 0.0% |
+| tripod_down_mu040_b85_s20_a12p5 | 31% | 60% | 46% | 0.0% | 0.0% |
+| tripod_down_mu040_b85_s20_a15p0 | 31% | 60% | 45% | 0.1% | 0.0% |
+| tripod_down_mu040_b85_s20_a17p5 | 30% | 60% | 46% | 0.3% | 0.0% |
+| tripod_down_mu040_b85_s20_a20p0 | 30% | 59% | 45% | 0.1% | 0.0% |
+| tripod_down_mu040_b85_s20_a22p5 | 30% | 59% | 45% | 0.0% | 0.0% |
+| tripod_down_mu040_b85_s20_a25p0 | 28% | 47% | 100% | 0.5% | 12.4% |
+| tripod_down_mu080_b85_s20_a10p0 | 57% | 68% | 64% | 0.2% | 0.0% |
+| tripod_down_mu080_b85_s20_a20p0 | 58% | 71% | 66% | 0.1% | 0.0% |
+| tripod_down_mu080_b85_s20_a30p0 | 54% | 72% | 69% | 0.2% | 0.0% |
+| tripod_down_mu080_b85_s20_a32p5 | 53% | 69% | 66% | 0.2% | 0.0% |
+| tripod_down_mu080_b85_s20_a35p0 | 52% | 68% | 65% | 0.1% | 0.0% |
+| tripod_down_mu080_b85_s20_a37p5 | 51% | 65% | 63% | 0.2% | 0.0% |
+| tripod_down_mu080_b85_s20_a40p0 | 54% | 63% | 83% | 0.5% | 4.6% |
+| tripod_up_mu050_b110_s20_a10p0 | 23% | 60% | 48% | 0.2% | 0.1% |
+| tripod_up_mu050_b110_s20_a17p5 | 13% | 62% | 47% | 0.1% | 0.0% |
+| tripod_up_mu050_b110_s20_a20p0 | 16% | 68% | 45% | 0.1% | 0.0% |
+| tripod_up_mu050_b110_s20_a22p5 | 19% | 69% | 46% | 0.1% | 0.0% |
+| tripod_up_mu050_b110_s20_a25p0 | 21% | 69% | 46% | 0.1% | 0.0% |
+| tripod_up_mu050_b110_s20_a27p5 | 64% | 99% | 98% | 6.4% | 5.2% |
+| tripod_up_mu090_b110_s20_a10p0 | 46% | 79% | 77% | 0.3% | 0.1% |
+| tripod_up_mu090_b110_s20_a20p0 | 32% | 78% | 83% | 0.4% | 0.4% |
+| tripod_up_mu090_b110_s20_a30p0 | 19% | 67% | 70% | 0.1% | 0.1% |
+| tripod_up_mu090_b110_s20_a32p5 | 25% | 73% | 64% | 0.2% | 0.0% |
+| tripod_up_mu090_b110_s20_a35p0 | 29% | 80% | 66% | 0.2% | 0.0% |
+| tripod_up_mu090_b110_s20_a37p5 | 34% | 79% | 65% | 0.1% | 0.0% |
+| tripod_up_mu090_b110_s20_a40p0 | 39% | 79% | 63% | 0.2% | 0.1% |
+
+## Ramp ladder: successes / trials per ramp angle (climb = at least 2/3; the first failing angle stops the ladder)
+
+| Group | -40° | -37.5° | -35° | -32.5° | -30° | -25° | -22.5° | -20° | -17.5° | -15° | -12.5° | -10° | 10° | 17.5° | 20° | 22.5° | 25° | 27.5° | 30° | 32.5° | 35° | 37.5° | 40° | Steepest climbed | First failed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_up_mu070_b85_s20 |  |  |  |  |  |  |  |  |  |  |  |  | 3/3 |  | 3/3 |  | 3/3 | 3/3 | 3/3 | 3/3 | 0/2 |  |  | 32.5° | 35° |
+| tripod_down_mu040_b85_s20 |  |  |  |  |  | 0/2 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |  |  |  |  |  |  |  |  |  |  |  | -10.0° | -25° |
+| tripod_down_mu080_b85_s20 | 1/3 | 3/3 | 3/3 | 3/3 | 3/3 |  |  | 3/3 |  |  |  | 3/3 |  |  |  |  |  |  |  |  |  |  |  | -10.0° | -40° |
+| tripod_up_mu050_b110_s20 |  |  |  |  |  |  |  |  |  |  |  |  | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 0/2 |  |  |  |  |  | 25.0° | 27.5° |
+| tripod_up_mu090_b110_s20 |  |  |  |  |  |  |  |  |  |  |  |  | 3/3 |  | 3/3 |  |  |  | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 40.0° | not reached |
+
+Traceback (most recent call last):
+  File "/home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/lib/hexapod_evaluation/e2_runner", line 33, in <module>
+    sys.exit(load_entry_point('hexapod-evaluation', 'console_scripts', 'e2_runner')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 1243, in main
+    
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 998, in run_ladders
+    self.log(f"{trial_id}: NOT RUN - inferred to fail ({reason})")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 578, in trial
+    row = self._trial(cond, trial_id, rep, extra, offsets)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 619, in _trial
+    return self._walk(cond, trial_id, rep, gait, speed, stance, step, posture_control, scenario, piece,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/e2_runner.py", line 789, in _walk
+    "stance_m": stance, "step_m": step, "cadence_scale": cadence,
+   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/t/49x_Hexapod/ros2_ws/build_final1/hexapod_evaluation/hexapod_evaluation/metrics.py", line 434, in evaluate
+    duration = float(t[end] - t[i0])
+                     ~^^^^^
+IndexError: index 64 is out of bounds for axis 0 with size 64
+[ros2run]: Process exited with failure 1
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p2b_ramps_fast90/shard_3 (exit 1)
+sim_guard (after run): parallel mode - no sweep of other simulations

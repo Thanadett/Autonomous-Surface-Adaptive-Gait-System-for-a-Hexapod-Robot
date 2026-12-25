@@ -1,0 +1,344 @@
+{
+  "generated": "2026-12-20 06:23:20",
+  "seed": 2,
+  "n": 5,
+  "distance_m": 1.0,
+  "plan": {
+    "mode": "switch",
+    "n": 5,
+    "distance_m": 1.0,
+    "stall_s": 15.0,
+    "posture_control": true,
+    "nominal_posture": [
+      0.1,
+      0.03
+    ],
+    "speed_frac": 0.98,
+    "front_reach_m": 0.2,
+    "timings": [
+      "before",
+      "at",
+      "after",
+      "none",
+      "all"
+    ],
+    "transitions": [
+      {
+        "name": "flat_rough",
+        "from": "tripod",
+        "to": "ripple",
+        "boundary_m": 0.7,
+        "layout": [
+          {
+            "flat": 0.7
+          },
+          {
+            "rough": 0.8,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 141
+          }
+        ]
+      },
+      {
+        "name": "rough_flat",
+        "from": "ripple",
+        "to": "tripod",
+        "boundary_m": 0.95,
+        "layout": [
+          {
+            "flat": 0.15
+          },
+          {
+            "rough": 0.8,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 142
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      },
+      {
+        "name": "flat_up20",
+        "from": "tripod",
+        "to": "ripple",
+        "boundary_m": 0.7,
+        "end_margin_m": 0.3,
+        "layout": [
+          {
+            "flat": 0.7
+          },
+          {
+            "ramp": 1.2,
+            "deg": 20
+          }
+        ]
+      },
+      {
+        "name": "down20_flat",
+        "from": "ripple",
+        "to": "tripod",
+        "boundary_m": 0.846,
+        "layout": [
+          {
+            "ramp": 0.9,
+            "deg": -20
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      }
+    ],
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "record_camera": false,
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "p2e_switch"
+  },
+  "cycle_times_s": {
+    "tripod": 1.25,
+    "ripple": 1.68,
+    "wave": 3.15
+  },
+  "conditions": [
+    {
+      "name": "x_flat_rough_before",
+      "group": "flat_rough",
+      "terrain": "course_flat_rough",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 0.98,
+      "speed": 0.0663,
+      "command_speed": 0.1248,
+      "label": "before",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "flat_rough",
+        "mu": 0.8,
+        "end_margin_m": 0.1,
+        "layout": [
+          {
+            "flat": 0.7
+          },
+          {
+            "rough": 0.8,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 141
+          }
+        ]
+      },
+      "distance_m": 1.4,
+      "switch": {
+        "to": "ripple",
+        "speed": 0.0663,
+        "boundary_m": 0.7,
+        "timing": "before",
+        "cycles": -1.0
+      },
+      "boundary_m": 0.7
+    },
+    {
+      "name": "x_flat_rough_all",
+      "group": "flat_rough",
+      "terrain": "course_flat_rough",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 0.98,
+      "speed": 0.0663,
+      "command_speed": 0.0663,
+      "label": "all",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "flat_rough",
+        "mu": 0.8,
+        "end_margin_m": 0.1,
+        "layout": [
+          {
+            "flat": 0.7
+          },
+          {
+            "rough": 0.8,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 141
+          }
+        ]
+      },
+      "distance_m": 1.4,
+      "switch": null,
+      "boundary_m": 0.7
+    },
+    {
+      "name": "x_rough_flat_none",
+      "group": "rough_flat",
+      "terrain": "course_rough_flat",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 0.98,
+      "speed": 0.0663,
+      "command_speed": 0.0663,
+      "label": "none",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "rough_flat",
+        "mu": 0.8,
+        "end_margin_m": 0.1,
+        "layout": [
+          {
+            "flat": 0.15
+          },
+          {
+            "rough": 0.8,
+            "min_m": 0.01,
+            "amp_m": 0.03,
+            "seed": 142
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      },
+      "distance_m": 1.65,
+      "switch": null,
+      "boundary_m": 0.95
+    },
+    {
+      "name": "x_flat_up20_after",
+      "group": "flat_up20",
+      "terrain": "course_flat_up20",
+      "policy": "fixed",
+      "gait": "tripod",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 0.98,
+      "speed": 0.0663,
+      "command_speed": 0.1248,
+      "label": "after",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "flat_up20",
+        "mu": 0.8,
+        "end_margin_m": 0.3,
+        "layout": [
+          {
+            "flat": 0.7
+          },
+          {
+            "ramp": 1.2,
+            "deg": 20
+          }
+        ]
+      },
+      "distance_m": 1.52763114494309,
+      "switch": {
+        "to": "ripple",
+        "speed": 0.0663,
+        "boundary_m": 0.7,
+        "timing": "after",
+        "cycles": 1.0
+      },
+      "boundary_m": 0.7
+    },
+    {
+      "name": "x_down20_flat_at",
+      "group": "down20_flat",
+      "terrain": "course_down20_flat",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 0.98,
+      "speed": 0.0663,
+      "command_speed": 0.0663,
+      "label": "at",
+      "posture_control": true,
+      "scenario": {
+        "type": "course",
+        "name": "down20_flat",
+        "mu": 0.8,
+        "end_margin_m": 0.1,
+        "layout": [
+          {
+            "ramp": 0.9,
+            "deg": -20
+          },
+          {
+            "flat": 0.8
+          }
+        ]
+      },
+      "distance_m": 1.5457233587073174,
+      "switch": {
+        "to": "tripod",
+        "speed": 0.1248,
+        "boundary_m": 0.846,
+        "timing": "at",
+        "cycles": 0.0
+      },
+      "boundary_m": 0.846
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_223086_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "b08ddde+",
+  "hw_hash": "f4bcec9e1206"
+}

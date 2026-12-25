@@ -1,0 +1,2257 @@
+{
+  "generated": "2026-12-20 01:41:28",
+  "seed": 2,
+  "n": 3,
+  "distance_m": 0.5,
+  "plan": {
+    "n": 3,
+    "distance_m": 0.5,
+    "stall_s": 15.0,
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "gaits": [
+      "tripod",
+      "ripple",
+      "wave"
+    ],
+    "speeds": {
+      "common": 1.0
+    },
+    "nominal_posture": [
+      0.1,
+      0.02
+    ],
+    "ramp_ladder": {
+      "mu": [
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "near_limit": {
+        "coarse": [
+          10,
+          20,
+          30
+        ],
+        "below": 7.5,
+        "above": 5.0,
+        "step": 2.5
+      },
+      "directions": [
+        "up",
+        "down"
+      ],
+      "postures": [
+        [
+          0.085,
+          0.02
+        ],
+        [
+          0.11,
+          0.02
+        ]
+      ],
+      "posture_control": true,
+      "min_success": 2
+    },
+    "record_camera": false,
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "p2b_ramps"
+  },
+  "cycle_times_s": {
+    "tripod": 1.25,
+    "ripple": 1.68,
+    "wave": 3.15
+  },
+  "conditions": [
+    {
+      "gait": "tripod",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 0.5,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a17p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 17.5
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 32.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_up_mu050_b85_s20"
+    },
+    {
+      "gait": "tripod",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 0.9,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 45.0
+          }
+        ],
+        [
+          "a47p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 47.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_up_mu090_b85_s20"
+    },
+    {
+      "gait": "tripod",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 0.6,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_down_mu060_b85_s20"
+    },
+    {
+      "gait": "tripod",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 1.0,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 45.0
+          }
+        ],
+        [
+          "a47p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 47.5
+          }
+        ],
+        [
+          "a50p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 50.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_down_mu100_b85_s20"
+    },
+    {
+      "gait": "tripod",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 0.7,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 40.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_up_mu070_b110_s20"
+    },
+    {
+      "gait": "tripod",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 0.4,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a12p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 12.5
+          }
+        ],
+        [
+          "a15p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 15.0
+          }
+        ],
+        [
+          "a17p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 17.5
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 27.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_down_mu040_b110_s20"
+    },
+    {
+      "gait": "tripod",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.1411,
+      "label": "capped",
+      "mu": 0.8,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 45.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "tripod_down_mu080_b110_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 0.5,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a17p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 17.5
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 32.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_up_mu050_b85_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 0.9,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 45.0
+          }
+        ],
+        [
+          "a47p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 47.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_up_mu090_b85_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 0.6,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_down_mu060_b85_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 1.0,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 45.0
+          }
+        ],
+        [
+          "a47p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 47.5
+          }
+        ],
+        [
+          "a50p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 50.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_down_mu100_b85_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 0.7,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 40.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_up_mu070_b110_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 0.4,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a12p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 12.5
+          }
+        ],
+        [
+          "a15p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 15.0
+          }
+        ],
+        [
+          "a17p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 17.5
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 27.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_down_mu040_b110_s20"
+    },
+    {
+      "gait": "ripple",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.0788,
+      "label": "capped",
+      "mu": 0.8,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 45.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "ripple_down_mu080_b110_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 0.5,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a17p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 17.5
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.5,
+            "angle_deg": 32.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_up_mu050_b85_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 0.9,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 45.0
+          }
+        ],
+        [
+          "a47p5",
+          {
+            "type": "ramp",
+            "mu": 0.9,
+            "angle_deg": 47.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_up_mu090_b85_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 0.6,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        22.5,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.6,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_down_mu060_b85_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "85/20",
+      "stance": 0.085,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 1.0,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0,
+        47.5,
+        50.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 45.0
+          }
+        ],
+        [
+          "a47p5",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 47.5
+          }
+        ],
+        [
+          "a50p0",
+          {
+            "type": "ramp",
+            "mu": 1.0,
+            "direction": "down",
+            "angle_deg": 50.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_down_mu100_b85_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 0.7,
+      "direction": "up",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        25.0,
+        27.5,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 27.5
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.7,
+            "angle_deg": 40.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_up_mu070_b110_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 0.4,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        12.5,
+        15.0,
+        17.5,
+        20.0,
+        22.5,
+        25.0,
+        27.5
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a12p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 12.5
+          }
+        ],
+        [
+          "a15p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 15.0
+          }
+        ],
+        [
+          "a17p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 17.5
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a22p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 22.5
+          }
+        ],
+        [
+          "a25p0",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 25.0
+          }
+        ],
+        [
+          "a27p5",
+          {
+            "type": "ramp",
+            "mu": 0.4,
+            "direction": "down",
+            "angle_deg": 27.5
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_down_mu040_b110_s20"
+    },
+    {
+      "gait": "wave",
+      "posture": "110/20",
+      "stance": 0.11,
+      "step": 0.02,
+      "speed": 0.0336,
+      "label": "capped",
+      "mu": 0.8,
+      "direction": "down",
+      "posture_control": true,
+      "heights": [
+        10.0,
+        20.0,
+        30.0,
+        32.5,
+        35.0,
+        37.5,
+        40.0,
+        42.5,
+        45.0
+      ],
+      "steps": [
+        [
+          "a10p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 10.0
+          }
+        ],
+        [
+          "a20p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 20.0
+          }
+        ],
+        [
+          "a30p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 30.0
+          }
+        ],
+        [
+          "a32p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 32.5
+          }
+        ],
+        [
+          "a35p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 35.0
+          }
+        ],
+        [
+          "a37p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 37.5
+          }
+        ],
+        [
+          "a40p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 40.0
+          }
+        ],
+        [
+          "a42p5",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 42.5
+          }
+        ],
+        [
+          "a45p0",
+          {
+            "type": "ramp",
+            "mu": 0.8,
+            "direction": "down",
+            "angle_deg": 45.0
+          }
+        ]
+      ],
+      "min_success": 2,
+      "name": "wave_down_mu080_b110_s20"
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_143221_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "b08ddde+",
+  "hw_hash": "f89c35488983"
+}

@@ -1,0 +1,75 @@
+=== run_e2 2026-12-20T06:23:17+07:00  plan=p2e_switch build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args=--shard 0/4 --resume ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=40 slot=0/4
+GZ_PARTITION=hexapod_223086_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p2e_switch.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90_sw.yaml --expect-hw hw_v1 --shard 0/4 --resume ---
+shard 0/4: 5 condition(s)
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash f4bcec9e1206, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 5 conditions x 5 trials, 1.0 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+x_flat_rough_before_01: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   63.5 mm/s  SSMmin  -17.0 mm  slip   4.6 mm  CoT   1.33  pitch  -0.2 deg  
+x_flat_rough_all_01: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   62.5 mm/s  SSMmin  -90.8 mm  slip   2.6 mm  CoT   1.31  pitch  -0.3 deg  
+x_rough_flat_none_01: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   60.7 mm/s  SSMmin  -20.2 mm  slip   4.2 mm  CoT   1.57  pitch   0.1 deg  
+x_flat_up20_after_01: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   57.9 mm/s  SSMmin  -14.3 mm  slip   8.0 mm  CoT   2.03  pitch -12.1 deg  
+x_down20_flat_at_01: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   87.9 mm/s  SSMmin   -8.2 mm  slip   5.7 mm  CoT   1.30  pitch  11.3 deg  
+x_flat_rough_before_02: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   63.4 mm/s  SSMmin  -18.7 mm  slip   3.5 mm  CoT   1.31  pitch  -0.1 deg  
+x_flat_rough_all_02: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   63.0 mm/s  SSMmin  -17.7 mm  slip   3.3 mm  CoT   1.31  pitch  -0.4 deg  
+x_rough_flat_none_02: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   59.8 mm/s  SSMmin  -92.1 mm  slip   3.7 mm  CoT   1.56  pitch   0.1 deg  
+x_flat_up20_after_02: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   61.6 mm/s  SSMmin  -28.3 mm  slip   8.4 mm  CoT   1.85  pitch -12.5 deg  
+x_down20_flat_at_02: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   88.1 mm/s  SSMmin   -9.7 mm  slip   6.3 mm  CoT   1.33  pitch  10.9 deg  
+x_flat_rough_before_03: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   65.6 mm/s  SSMmin  -16.1 mm  slip   4.8 mm  CoT   1.26  pitch  -0.2 deg  
+x_flat_rough_all_03: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   64.0 mm/s  SSMmin  -14.5 mm  slip   3.3 mm  CoT   1.25  pitch  -0.2 deg  
+x_rough_flat_none_03: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   59.8 mm/s  SSMmin -126.9 mm  slip   3.2 mm  CoT   1.49  pitch   0.2 deg  
+x_flat_up20_after_03: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   48.6 mm/s  SSMmin -250.2 mm  slip  11.4 mm  CoT   2.95  pitch -11.6 deg  
+x_down20_flat_at_03: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   88.8 mm/s  SSMmin  -10.2 mm  slip   5.2 mm  CoT   1.33  pitch  11.0 deg  
+x_flat_rough_before_04: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   64.4 mm/s  SSMmin  -15.3 mm  slip   3.7 mm  CoT   1.31  pitch  -0.1 deg  
+x_flat_rough_all_04: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   64.4 mm/s  SSMmin -103.4 mm  slip   2.7 mm  CoT   1.28  pitch  -0.2 deg  
+x_rough_flat_none_04: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   62.5 mm/s  SSMmin  -18.6 mm  slip   3.2 mm  CoT   1.34  pitch   0.1 deg  
+x_flat_up20_after_04: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   52.5 mm/s  SSMmin  -28.8 mm  slip  10.8 mm  CoT   2.50  pitch -11.9 deg  
+x_down20_flat_at_04: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   87.4 mm/s  SSMmin   -8.8 mm  slip   5.2 mm  CoT   1.38  pitch  11.1 deg  
+x_flat_rough_before_05: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   62.7 mm/s  SSMmin -108.6 mm  slip   4.0 mm  CoT   1.38  pitch  -0.1 deg  
+x_flat_rough_all_05: OK   [course flat 0.7 m -> rough 10-30 mm 0.8 m] v   63.7 mm/s  SSMmin  -19.8 mm  slip   3.5 mm  CoT   1.31  pitch  -0.3 deg  
+x_rough_flat_none_05: OK   [course flat 0.15 m -> rough 10-30 mm 0.8 m -> flat 0.8 m] v   59.7 mm/s  SSMmin  -19.9 mm  slip   4.6 mm  CoT   1.48  pitch   0.3 deg  
+x_flat_up20_after_05: OK   [course flat 0.7 m -> ramp 20 deg 1.2 m] v   48.2 mm/s  SSMmin  -23.8 mm  slip  10.9 mm  CoT   2.71  pitch -11.5 deg  
+x_down20_flat_at_05: OK   [course ramp -20 deg 0.9 m -> flat 0.8 m] v   89.7 mm/s  SSMmin   -9.1 mm  slip   8.2 mm  CoT   1.35  pitch  10.9 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-20 06:23:20; seed 2; course 1.0 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| x_flat_rough_before | 66 | 5/5 (100%) | 0 | 63.9 ± 1.1 | 96 ± 2 | -35.1 ± 41.1 | -7.4 ± 0.9 | 67.6 ± 4.5 | -287.5 ± 25.7 | 3.56 ± 0.05 | 2.87 ± 0.02 | 4.13 ± 0.56 | 4.34 ± 0.67 | 1.32 ± 0.04 | 0.95 ± 0.08 | 1.68 ± 0.10 | 19.6 ± 43.4 |
+| x_flat_rough_all | 66 | 5/5 (100%) | 0 | 63.5 ± 0.8 | 96 ± 1 | -49.2 ± 44.0 | -5.9 ± 1.3 | 73.9 ± 3.6 | -235.7 ± 70.9 | 3.65 ± 0.04 | 2.99 ± 0.05 | 3.08 ± 0.40 | 3.51 ± 0.48 | 1.29 ± 0.03 | 0.86 ± 0.02 | 1.52 ± 0.07 | 26.6 ± 36.6 |
+| x_rough_flat_none | 66 | 5/5 (100%) | 0 | 60.5 ± 1.2 | 91 ± 2 | -55.5 ± 50.8 | -6.4 ± 1.3 | 73.7 ± 3.6 | -257.2 ± 80.7 | 3.65 ± 0.04 | 3.01 ± 0.04 | 3.79 ± 0.61 | 4.31 ± 0.57 | 1.49 ± 0.09 | 1.03 ± 0.05 | 1.83 ± 0.13 | 12.5 ± 92.5 |
+| x_flat_up20_after | 66 | 5/5 (100%) | 0 | 53.7 ± 5.9 | 81 ± 9 | -69.1 ± 101.4 | -4.0 ± 3.6 | 84.5 ± 3.6 | -301.2 ± 7.5 | 3.59 ± 0.04 | 3.09 ± 0.07 | 9.90 ± 1.56 | 9.59 ± 1.55 | 2.41 ± 0.46 | 2.38 ± 0.35 | 13.64 ± 0.47 | -16.7 ± 126.2 |
+| x_down20_flat_at | 66 | 5/5 (100%) | 0 | 88.4 ± 0.9 | 133 ± 1 | -9.2 ± 0.8 | 63.3 ± 23.4 | 122.4 ± 1.4 | -244.2 ± 124.1 | 4.49 ± 0.03 | 3.11 ± 0.04 | 6.10 ± 1.27 | 6.70 ± 1.34 | 1.34 ± 0.03 | 1.18 ± 0.06 | 13.84 ± 0.09 | 0.5 ± 35.0 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| x_flat_rough_before | 92% | 123% | 100% | 102% | 104% | 102% |
+| x_flat_rough_all | 83% | 100% | 100% | 102% | 105% | 104% |
+| x_rough_flat_none | 100% | 95% | 100% | 102% | 105% | 105% |
+| x_flat_up20_after | 100% | 184% | 119% | 103% | 395% | 104% |
+| x_down20_flat_at | 61% | 96% | 100% | 102% | 104% | 101% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| x_flat_rough_before | 44% | 100% | 79% | 8.7% | 0.9% |
+| x_flat_rough_all | 42% | 100% | 81% | 10.1% | 1.4% |
+| x_rough_flat_none | 43% | 100% | 87% | 10.4% | 2.3% |
+| x_flat_up20_after | 31% | 93% | 89% | 3.9% | 3.3% |
+| x_down20_flat_at | 47% | 89% | 83% | 2.2% | 2.1% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p2e_switch_stop/shard_0 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations

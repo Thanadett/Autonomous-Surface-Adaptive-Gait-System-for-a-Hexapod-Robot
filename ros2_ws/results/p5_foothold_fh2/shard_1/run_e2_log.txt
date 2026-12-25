@@ -1,0 +1,92 @@
+=== run_e2 2026-12-22T11:53:14+07:00  plan=p5_foothold build=build_final1 install=install_final1 quick=0 real=true ai=false hw=hw_v1 override=none step=world args=--shard 1/4 --resume --n 6 ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=41 slot=1/4
+GZ_PARTITION=hexapod_7368_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p5_foothold.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90_fh.yaml --expect-hw hw_v1 --shard 1/4 --resume --n 6 ---
+shard 1/4: 6 condition(s)
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash 26fe1179dc28, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 6 conditions x 6 trials, 0.8 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+tripod_r20_s35_01: OK   [ramp 20 deg] v  105.3 mm/s  SSMmin   41.8 mm  slip   4.6 mm  CoT   0.96  pitch -19.2 deg  
+tripod_obst40_s35_01: FAIL [obstacle 40 mm at 0.3 m] v   19.6 mm/s  SSMmin -287.2 mm  slip  18.7 mm  CoT   9.31  pitch   0.2 deg  
+ripple_r20_s35_01: OK   [ramp 20 deg] v   55.9 mm/s  SSMmin   29.3 mm  slip   1.3 mm  CoT   1.14  pitch -19.2 deg  
+ripple_obst40_s35_01: FAIL [obstacle 40 mm at 0.3 m] v   18.0 mm/s  SSMmin -232.9 mm  slip  10.1 mm  CoT   6.44  pitch  -0.2 deg  
+wave_r20_s35_01: OK   [ramp 20 deg] v   20.4 mm/s  SSMmin    5.1 mm  slip   1.2 mm  CoT   1.87  pitch -22.1 deg  
+wave_obst40_s35_01: OK   [obstacle 40 mm at 0.3 m] v   19.0 mm/s  SSMmin  -24.8 mm  slip   3.9 mm  CoT   2.97  pitch   1.8 deg  
+tripod_r20_s35_02: OK   [ramp 20 deg] v  105.9 mm/s  SSMmin   41.6 mm  slip   5.3 mm  CoT   0.96  pitch -19.2 deg  
+tripod_obst40_s35_02: FAIL [obstacle 40 mm at 0.3 m] v    0.5 mm/s  SSMmin -160.0 mm  slip  20.8 mm  CoT  63.32  pitch   3.3 deg  
+ripple_r20_s35_02: OK   [ramp 20 deg] v   55.8 mm/s  SSMmin   29.1 mm  slip   1.3 mm  CoT   1.12  pitch -19.2 deg  
+ripple_obst40_s35_02: FAIL [obstacle 40 mm at 0.3 m] v   16.2 mm/s  SSMmin -156.0 mm  slip  11.5 mm  CoT   8.33  pitch   0.1 deg  
+wave_r20_s35_02: OK   [ramp 20 deg] v   20.3 mm/s  SSMmin   29.9 mm  slip   2.0 mm  CoT   1.70  pitch -23.0 deg  
+wave_obst40_s35_02: FAIL [obstacle 40 mm at 0.3 m] v    3.1 mm/s  SSMmin -114.9 mm  slip  10.7 mm  CoT  25.37  pitch   0.6 deg  
+tripod_r20_s35_03: OK   [ramp 20 deg] v  104.4 mm/s  SSMmin   40.8 mm  slip   2.6 mm  CoT   0.97  pitch -19.1 deg  
+tripod_obst40_s35_03: OK   [obstacle 40 mm at 0.3 m] v   66.6 mm/s  SSMmin -163.9 mm  slip   8.5 mm  CoT   2.65  pitch  -0.2 deg  
+ripple_r20_s35_03: OK   [ramp 20 deg] v   55.9 mm/s  SSMmin   29.4 mm  slip   1.3 mm  CoT   1.13  pitch -19.2 deg  
+ripple_obst40_s35_03: FAIL [obstacle 40 mm at 0.3 m] v   16.4 mm/s  SSMmin -219.4 mm  slip  10.8 mm  CoT   8.21  pitch   0.7 deg  
+wave_r20_s35_03: OK   [ramp 20 deg] v   22.7 mm/s  SSMmin   68.8 mm  slip   0.7 mm  CoT   1.39  pitch -19.1 deg  
+wave_obst40_s35_03: OK   [obstacle 40 mm at 0.3 m] v   14.0 mm/s  SSMmin -110.4 mm  slip   3.9 mm  CoT   3.83  pitch   1.4 deg  
+tripod_r20_s35_04: OK   [ramp 20 deg] v  105.6 mm/s  SSMmin   42.2 mm  slip   3.7 mm  CoT   0.95  pitch -19.2 deg  
+tripod_obst40_s35_04: create reply lost (Service call timed out) but the piece is in the world - continuing
+tripod_obst40_s35_04: FAIL [obstacle 40 mm at 0.3 m] v   33.9 mm/s  SSMmin -160.4 mm  slip  18.0 mm  CoT   6.52  pitch   1.0 deg  
+ripple_r20_s35_04: OK   [ramp 20 deg] v   55.8 mm/s  SSMmin   29.6 mm  slip   1.4 mm  CoT   1.15  pitch -19.2 deg  
+ripple_obst40_s35_04: FAIL [obstacle 40 mm at 0.3 m] v   22.3 mm/s  SSMmin -297.9 mm  slip  10.1 mm  CoT   5.38  pitch  -0.1 deg  
+wave_r20_s35_04: OK   [ramp 20 deg] v   20.3 mm/s  SSMmin   15.7 mm  slip   2.0 mm  CoT   1.78  pitch -22.4 deg  
+wave_obst40_s35_04: OK   [obstacle 40 mm at 0.3 m] v   17.4 mm/s  SSMmin  -26.0 mm  slip   2.9 mm  CoT   2.72  pitch   1.1 deg  
+tripod_r20_s35_05: OK   [ramp 20 deg] v  105.8 mm/s  SSMmin   41.9 mm  slip   3.9 mm  CoT   0.96  pitch -19.2 deg  
+tripod_obst40_s35_05: FAIL [obstacle 40 mm at 0.3 m] v    1.0 mm/s  SSMmin -164.8 mm  slip  20.5 mm  CoT 160.80  pitch   2.6 deg  
+ripple_r20_s35_05: OK   [ramp 20 deg] v   56.2 mm/s  SSMmin   29.9 mm  slip   1.3 mm  CoT   1.11  pitch -19.2 deg  
+ripple_obst40_s35_05: FAIL [obstacle 40 mm at 0.3 m] v   13.1 mm/s  SSMmin -233.3 mm  slip  11.1 mm  CoT  11.30  pitch  -0.2 deg  
+wave_r20_s35_05: OK   [ramp 20 deg] v   22.7 mm/s  SSMmin   69.1 mm  slip   0.8 mm  CoT   1.35  pitch -19.2 deg  
+wave_obst40_s35_05: FAIL [obstacle 40 mm at 0.3 m] v    1.5 mm/s  SSMmin  -36.6 mm  slip   8.5 mm  CoT  55.04  pitch   1.8 deg  
+tripod_r20_s35_06: create reply lost (Service call timed out) but the piece is in the world - continuing
+tripod_r20_s35_06: OK   [ramp 20 deg] v  105.0 mm/s  SSMmin   40.4 mm  slip   3.2 mm  CoT   0.97  pitch -19.1 deg  
+tripod_obst40_s35_06: FAIL [obstacle 40 mm at 0.3 m] v    2.9 mm/s  SSMmin -162.1 mm  slip  20.7 mm  CoT  44.58  pitch   2.1 deg  
+ripple_r20_s35_06: OK   [ramp 20 deg] v   56.0 mm/s  SSMmin   29.6 mm  slip   1.2 mm  CoT   1.12  pitch -19.2 deg  
+ripple_obst40_s35_06: OK   [obstacle 40 mm at 0.3 m] v   30.4 mm/s  SSMmin  -89.3 mm  slip  11.1 mm  CoT   4.12  pitch   0.8 deg  
+wave_r20_s35_06: OK   [ramp 20 deg] v   20.2 mm/s  SSMmin   19.0 mm  slip   2.8 mm  CoT   1.74  pitch -22.9 deg  
+wave_obst40_s35_06: OK   [obstacle 40 mm at 0.3 m] v   20.1 mm/s  SSMmin  -82.8 mm  slip   2.5 mm  CoT   2.38  pitch  -0.0 deg  
+# E2 - basic gaits on flat ground (chapter 4.1.2)
+
+- Generated 2026-12-22 11:53:18; seed 2; course 0.8 m, success = goal within 2.0 x nominal time without a fall (|roll|/|pitch| > 30.0°, z < 60 mm)
+- Mass 4.400 kg; cycle times {'tripod': 1.25, 'ripple': 1.68, 'wave': 3.15}; metrics exclude the warm-up (1 gait cycle); Mean ± SD (sample SD) over all trials of a condition
+- Ground truth only (OdometryPublisher, joint states, contact and joint F/T sensors); slip = sliding of the foot contact point per stance, centre slip = ball-centre displacement
+
+| Condition | Cmd (mm/s) | Success | Falls | Speed (mm/s) | Speed / cmd (%) | SSM min (mm) | SSM p5 (mm) | SSM mean (mm) | SSM min, contact only (mm) | Support feet | Feet in contact | Slip/stance (mm) | Centre slip (mm) | CoT | Roll RMS (°) | Pitch RMS (°) | Lateral drift (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| tripod_r20_s35 | 104 | 6/6 (100%) | 0 | 105.3 ± 0.6 | 101 ± 1 | 41.5 ± 0.7 | 45.5 ± 0.3 | 87.3 ± 0.3 | -209.8 ± 124.2 | 3.44 ± 0.02 | 2.99 ± 0.09 | 3.90 ± 0.95 | 1.92 ± 0.51 | 0.96 ± 0.01 | 0.97 ± 0.87 | 19.14 ± 0.03 | -1.0 ± 8.1 |
+| tripod_obst40_s35 | 104 | 1/6 (17%) | 0 | 20.7 ± 26.1 | 20 ± 25 | -183.1 ± 51.0 | -9.9 ± 10.4 | 72.7 ± 14.5 | -291.1 ± 15.8 | 3.58 ± 0.08 | 2.91 ± 0.13 | 17.87 ± 4.73 | 17.10 ± 4.46 | 47.86 ± 60.41 | 1.89 ± 0.91 | 3.15 ± 0.51 | -23.0 ± 158.0 |
+| ripple_r20_s35 | 56 | 6/6 (100%) | 0 | 55.9 ± 0.1 | 101 ± 0 | 29.5 ± 0.3 | 33.7 ± 0.4 | 106.5 ± 0.6 | -287.1 ± 26.2 | 4.23 ± 0.01 | 3.05 ± 0.01 | 1.30 ± 0.06 | 1.19 ± 0.08 | 1.13 ± 0.02 | 0.48 ± 0.35 | 19.23 ± 0.01 | 1.5 ± 1.5 |
+| ripple_obst40_s35 | 56 | 1/6 (17%) | 0 | 19.4 ± 6.2 | 35 ± 11 | -204.8 ± 72.4 | -29.8 ± 21.8 | 64.4 ± 5.9 | -290.8 ± 25.2 | 3.74 ± 0.06 | 2.81 ± 0.06 | 10.78 ± 0.59 | 10.62 ± 0.57 | 7.30 ± 2.55 | 2.43 ± 0.75 | 2.98 ± 0.31 | 207.1 ± 119.0 |
+| wave_r20_s35 | 22 | 6/6 (100%) | 0 | 21.1 ± 1.2 | 94 ± 6 | 34.6 ± 27.7 | 48.2 ± 29.4 | 93.2 ± 31.5 | -289.2 ± 25.1 | 4.30 ± 0.63 | 3.09 ± 0.05 | 1.61 ± 0.80 | 1.44 ± 0.72 | 1.64 ± 0.22 | 3.54 ± 1.87 | 21.46 ± 1.83 | 0.6 ± 60.1 |
+| wave_obst40_s35 | 22 | 4/6 (67%) | 0 | 12.5 ± 8.2 | 56 ± 37 | -65.9 ± 42.0 | -0.9 ± 2.1 | 90.6 ± 8.5 | -292.2 ± 24.1 | 4.08 ± 0.12 | 3.00 ± 0.07 | 5.40 ± 3.40 | 5.29 ± 3.25 | 15.38 ± 21.40 | 1.06 ± 0.40 | 2.65 ± 0.82 | -10.0 ± 86.8 |
+
+Peak joint speed / torque in % of the servo limit (3.65 rad/s, 3.29 N·m at 6.0 V; max over the trials of the condition):
+
+| Condition | ω coxa | ω femur | ω tibia | τ coxa | τ femur | τ tibia |
+|---|---:|---:|---:|---:|---:|---:|
+| tripod_r20_s35 | 57% | 98% | 100% | 93% | 100% | 99% |
+| tripod_obst40_s35 | 100% | 105% | 104% | 497% | 145% | 105% |
+| ripple_r20_s35 | 49% | 100% | 100% | 100% | 102% | 100% |
+| ripple_obst40_s35 | 100% | 102% | 101% | 105% | 105% | 105% |
+| wave_r20_s35 | 46% | 100% | 100% | 102% | 103% | 102% |
+| wave_obst40_s35 | 100% | 100% | 100% | 104% | 105% | 103% |
+
+Joint torque p95 in % of the limit (mean over trials) and fraction of samples at the limit (>= 98 %) - the peak above is often a single touch-down sample:
+
+| Condition | τ p95 coxa | τ p95 femur | τ p95 tibia | femur at limit | tibia at limit |
+|---|---:|---:|---:|---:|---:|
+| tripod_r20_s35 | 22% | 69% | 74% | 0.2% | 0.1% |
+| tripod_obst40_s35 | 92% | 100% | 100% | 8.9% | 12.2% |
+| ripple_r20_s35 | 24% | 87% | 80% | 1.5% | 0.1% |
+| ripple_obst40_s35 | 97% | 100% | 100% | 10.7% | 8.9% |
+| wave_r20_s35 | 30% | 96% | 87% | 4.4% | 1.8% |
+| wave_obst40_s35 | 65% | 100% | 99% | 10.7% | 7.2% |
+
+
+--- launch log: errors / warnings (last 40 lines) ---
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+[gazebo-1] NodeShared::RecvSrvRequest() error sending response: Host unreachable
+
+results: /home/t/49x_Hexapod/ros2_ws/results/p5_foothold_fh2/shard_1 (exit 0)
+sim_guard (after run): parallel mode - no sweep of other simulations
