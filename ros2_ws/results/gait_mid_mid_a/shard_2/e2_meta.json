@@ -1,0 +1,146 @@
+{
+  "generated": "2026-12-24 14:55:54",
+  "seed": 2,
+  "n": 3,
+  "distance_m": 1.0,
+  "plan": {
+    "ai": true,
+    "context": false,
+    "mode": "collect",
+    "actions_per_terrain": 0,
+    "n": 3,
+    "stall_s": 15.0,
+    "distance_m": 1.0,
+    "distances_m": {
+      "flat": 1.0,
+      "patch": 1.0,
+      "ramp": 0.8,
+      "rough": 1.0
+    },
+    "posture_control": true,
+    "terrains": [],
+    "posture_grid": {
+      "terrains": [
+        {
+          "type": "patch",
+          "mu": 0.8
+        },
+        {
+          "type": "ramp",
+          "angle_deg": 20,
+          "mu": 0.8
+        },
+        {
+          "type": "ramp",
+          "direction": "down",
+          "angle_deg": 20,
+          "mu": 0.8
+        },
+        {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 301,
+          "mu": 0.8
+        },
+        {
+          "type": "rough",
+          "min_m": 0.01,
+          "amp_m": 0.03,
+          "seed": 302,
+          "mu": 0.8
+        }
+      ],
+      "postures": [
+        [
+          0.1,
+          0.03
+        ]
+      ],
+      "speed_fracs": [
+        1.0
+      ]
+    },
+    "time_factor": 2.0,
+    "warmup_cycles": 1.0,
+    "record_camera": false,
+    "world": "flat_world",
+    "model": "hexapod",
+    "start": {
+      "x": -5.45,
+      "y": -1.4,
+      "yaw_deg": 0.0
+    },
+    "park": {
+      "x": -8.0,
+      "y": 1.0
+    },
+    "jitter": {
+      "xy_m": 0.02,
+      "yaw_deg": 3.0
+    },
+    "fall": {
+      "tilt_deg": 30.0,
+      "min_z_m": 0.06
+    },
+    "settle_s": 3.0,
+    "name": "gait_mid"
+  },
+  "cycle_times_s": {
+    "tripod": 1.25,
+    "ripple": 1.43,
+    "wave": 3.15
+  },
+  "conditions": [
+    {
+      "name": "p_rampdn20_mu0.8_ripple_b100_s30_v100",
+      "group": "rampdn20_mu0.8",
+      "terrain": "rampdn20_mu0.8",
+      "policy": "fixed",
+      "gait": "ripple",
+      "stance": 0.1,
+      "step": 0.03,
+      "speed_frac": 1.0,
+      "speed": 0.0908,
+      "label": "ripple",
+      "posture_control": true,
+      "scenario": {
+        "type": "ramp",
+        "direction": "down",
+        "angle_deg": 20,
+        "mu": 0.8
+      },
+      "distance_m": 0.8
+    }
+  ],
+  "mass_kg": 4.3999998300000005,
+  "foot_radius_m": 0.0163182,
+  "effort_limit_nm": 3.29,
+  "velocity_limit_rad_s": 3.65,
+  "gz_partition": "hexapod_21572_e2",
+  "mode": "full",
+  "hw_set": "hw_v1",
+  "hw_params": {
+    "coxa_deg": [
+      -49.9,
+      49.9
+    ],
+    "delay_ticks": 1,
+    "femur_deg": [
+      -59.9,
+      69.9
+    ],
+    "max_step_m": 0.035,
+    "min_stance_m": 0.085,
+    "servo_effort_nm": 3.29,
+    "servo_tau_s": 0.03,
+    "servo_velocity_rad_s": 3.65,
+    "slew_rad_s": 3.3,
+    "tibia_deg": [
+      -69.9,
+      69.9
+    ]
+  },
+  "git_commit": "2890ba2+",
+  "hw_hash": "e04be70c2091"
+}

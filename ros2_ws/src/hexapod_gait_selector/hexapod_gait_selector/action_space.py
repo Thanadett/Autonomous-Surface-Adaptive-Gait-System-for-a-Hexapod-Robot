@@ -32,19 +32,21 @@ def _gait_constants() -> tuple:
     """
     name = os.environ.get("HEXAPOD_GAIT_CONFIG", "") or "gait.yaml"
     if name == "gait.yaml":
-        return name, {"tripod": 0.95, "ripple": 1.30, "wave": 2.40}, 0.05, 0.10
+        return name, {"tripod": 0.95, "ripple": 1.30, "wave": 2.40}, 0.05, 0.10, ""
     import yaml
     from ament_index_python.packages import get_package_share_directory
     path = os.path.join(get_package_share_directory("hexapod_locomotion"), "config", name)
     with open(path, encoding="utf-8") as handle:
         q = yaml.safe_load(handle)["locomotion_node"]["ros__parameters"]
     return (name, {g: float(q[f"cycle_time_{g}_s"]) for g in GAITS}, float(q["max_stride_m"]),
-            float(q["max_linear_x_m_s"]))
+            float(q["max_linear_x_m_s"]), str(q.get("ripple_variant", "") or ""))
 
 
-GAIT_CONFIG, CYCLE_S, MAX_STRIDE_M, MAX_LINEAR_M_S = _gait_constants()
+GAIT_CONFIG, CYCLE_S, MAX_STRIDE_M, MAX_LINEAR_M_S, RIPPLE_VARIANT = _gait_constants()
+if RIPPLE_VARIANT:
+    DUTY["ripple"] = {"mid_a": 7 / 12, "mid_b": 3 / 4}[RIPPLE_VARIANT]   # hexapod_locomotion/ripple_gait.py
 # What a trained model depends on: variants of a gait with the same key can share a model.
-GAIT_KEY = ",".join(f"{v:g}" for v in (*(CYCLE_S[g] for g in GAITS), MAX_STRIDE_M, MAX_LINEAR_M_S))
+GAIT_KEY = ",".join(f"{v:g}" for v in (*(CYCLE_S[g] for g in GAITS), MAX_STRIDE_M, MAX_LINEAR_M_S)) + (f",{RIPPLE_VARIANT}" if RIPPLE_VARIANT else "")
 
 
 @dataclass(frozen=True)

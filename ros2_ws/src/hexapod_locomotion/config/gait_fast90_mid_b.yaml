@@ -1,0 +1,62 @@
+# EXPERIMENT (24 Dec 2026, simulation only): gait_fast90.yaml with Ripple replaced by mid_b,
+# between Ripple and Wave, 54 mm/s planned. Cycle: joint peak <= 3.0 rad/s, scripts/gait_mid_speed.py.
+# Faster long-stride gait (19 Dec 2026, user: wide coxa swing, faster if possible). Offline search over
+# foot reach, body height, step height, stride, swing shape and sideways stride: the fastest set that
+# keeps the coxa swing (29 / 38 deg) and planned SSM (67 mm, Tripod) of gait_stride80.yaml.
+# Planned top speeds: Tripod 144, Ripple 80, Wave 34 mm/s. Simulation only, not on the real robot yet:
+#   ros2 launch hexapod_bringup sim.launch.py real_constraints:=true gait_config:=gait_fast90.yaml
+# The teleops limit the speed themselves: give them -p max_linear_x_m_s:=0.144 -p max_linear_y_m_s:=0.085
+# The AI data and model (ai_collect, ai_model) and the S-series were made with gait.yaml.
+locomotion_node:
+  ros__parameters:
+    update_rate_hz: 50.0
+    cycle_time_s: 1.25          # default for any gait without its own value below
+    # peak joint speed <= 3.0 rad/s at the full stride in every direction (3 % above the minimum)
+    cycle_time_tripod_s: 1.25
+    cycle_time_ripple_s: 2.20
+    ripple_variant: mid_b
+    cycle_time_wave_s: 3.15
+    stance_height_m: 0.100
+    step_height_m: 0.020        # default swing apex; /step_height_command changes it at run time
+    # Step height limits (E2b, 25 Sep 2026): reach limit per body height in cadence.py
+    # (20 mm at 70 mm, 40 mm at 85 mm, 50 mm from 100 mm); the cycle stretches with the step
+    # (cadence.py table) so the joint speed stays <= 90 % of the servo limit.
+    max_step_height_m: 0.050
+    step_height_rate_m_s: 0.040
+    # IMU posture control (E4): integral loop on /state/attitude -> per-foot height offsets,
+    # limited by the legs' reach (~8 deg pitch at body height 100 mm). On by default;
+    # /posture_control/enable (std_msgs/Bool) switches it at run time.
+    posture_control: true   # on by default (user, 25 Dec 2026); without a fresh /state/attitude it does nothing
+    posture_ki: 1.5
+    posture_max_deg: 20.0
+    max_stride_m: 0.090
+    foot_reach_offset_m: 0.010   # feet 10 mm further out than gait.yaml
+    lateral_stride_ratio: 0.6    # sideways strides up to 54 mm
+    lift_with_stride: true
+    # below ~30 % speed the stride shrinks again (a Tripod cycle is then 1.25 x 3.5 = 4.4 s)
+    stride_hold_max_stretch: 3.5
+    max_linear_x_m_s: 0.144
+    max_linear_y_m_s: 0.085
+    max_angular_z_rad_s: 0.400
+    command_smoothing_s: 0.18
+    command_timeout_s: 0.8
+    standup_duration_s: 1.5
+    gesture_duration_s: 3.0
+    # 0.070 (was 0.060): with the final1.SLDASM geometry, sideways walking at 0.060 m
+    # runs the middle legs out of IK reach; >= 0.065 m passes every gait/command test.
+    min_stance_height_m: 0.070
+    max_stance_height_m: 0.135
+    stance_height_rate_m_s: 0.020
+    trajectory_horizon_s: 0.04
+    # How many gait cycles a switch takes to blend fully -- see
+    # gait_transition.py. 1.0 matches the plan's "sub-1-cycle" target.
+    blend_cycles: 1.0
+    initial_gait: tripod
+    # IK solver: analytic (closed form, default since E1) | dls (original damped
+    # least squares). See hexapod_locomotion/planner.py WalkingSettings.
+    ik_solver: analytic
+    # Swing path shape: matched_flat (this file) | matched_quintic (validated default) | rectangular | trapezoidal | sinusoidal |
+    # cycloid | bezier. The others are for comparison in simulation (trajectory.py);
+    # /swing_profile_command (std_msgs/String) switches it at run time.
+    swing_profile: matched_flat
+    trajectory_topic: /hexapod_controller/joint_trajectory
