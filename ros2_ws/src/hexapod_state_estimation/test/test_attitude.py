@@ -65,3 +65,14 @@ def test_body_orientation_removes_mount_and_zeroes_heading() -> None:
     q = body_orientation(quat_mul(body_later, mount), mount, yaw0)
     expected = quat_mul(quat_from_rpy(0.0, 0.0, math.radians(30.0)), quat_from_rpy(0.0, math.radians(10.0), 0.0))
     assert all(math.isclose(a, b, abs_tol=1e-9) for a, b in zip(q, expected))
+
+
+def test_heading_is_the_gyro_integral_about_the_vertical() -> None:
+    from hexapod_state_estimation.attitude import ComplementaryFilter
+
+    pitch, rate = math.radians(20.0), 0.3   # turning about the vertical on a 20 deg slope
+    f, g = ComplementaryFilter(), 9.81
+    for i in range(101):
+        f.update(i * 0.01, (-rate * math.sin(pitch), 0.0, rate * math.cos(pitch)),
+                 (-g * math.sin(pitch), 0.0, g * math.cos(pitch)))
+    assert math.isclose(f.yaw, rate, rel_tol=0.01)

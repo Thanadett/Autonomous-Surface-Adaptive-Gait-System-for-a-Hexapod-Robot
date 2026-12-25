@@ -1,6 +1,6 @@
 """Body attitude estimate for posture control and evaluation (E4).
 
-Publishes /state/attitude (geometry_msgs/Vector3Stamped: x = roll, y = pitch, z = 0,
+Publishes /state/attitude (geometry_msgs/Vector3Stamped: x = roll, y = pitch, z = heading,
 radians, REP-103) at the IMU rate from /imu/data using attitude.ComplementaryFilter
 (gyro + accelerometer only - never the simulator's orientation field, which is ground
 truth). locomotion_node's posture controller subscribes to it; hexapod_evaluation
@@ -84,7 +84,7 @@ class StateEstimatorNode(Node):
         self.body.add_attitude(t, float(roll), float(pitch), float(gyro[0]), float(gyro[1]))
         out = Vector3Stamped()
         out.header = msg.header
-        out.vector.x, out.vector.y, out.vector.z = float(roll), float(pitch), 0.0
+        out.vector.x, out.vector.y, out.vector.z = float(roll), float(pitch), float(self.filter.yaw)
         self.publisher.publish(out)
         if self.body_imu_pub is not None:
             self.publish_body_imu(msg, gyro, accel)

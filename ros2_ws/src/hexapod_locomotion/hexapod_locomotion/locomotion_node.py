@@ -31,6 +31,7 @@ from hexapod_interfaces.msg import FootContacts, GaitSelection, LocomotionState
 from hexapod_interfaces.srv import SetGaitMode
 from hexapod_kinematics import LEGS, CadRobotKinematics, WholeBodyModel
 
+from .heading_hold import HeadingHold
 from .ripple_gait import use_ripple_variant
 from .planner import CadWalkingPlanner, WalkingSettings
 from .trajectory import SWING_PROFILES, smoothstep5
@@ -103,6 +104,17 @@ class LocomotionNode(Node):
         self.declare_parameter("foothold_debounce", 2)
         self.foot_contacts = None      # (receive time s, [6 bools])
         self.declare_parameter("hw_params_json", "")
+        # Heading hold (heading_hold.py): needs the yaw in /state/attitude.vector.z. Off by default.
+        self.declare_parameter("heading_hold", False)
+        self.declare_parameter("heading_hold_kp", 1.0)             # 1/s
+        self.declare_parameter("heading_hold_max_rad_s", 0.20)
+        self.declare_parameter("heading_hold_deadband_deg", 2.0)
+        self.heading = None            # yaw (rad) that came with self.attitude
+        self.heading_hold = HeadingHold(
+            float(self.get_parameter("heading_hold_kp").value),
+            float(self.get_parameter("heading_hold_max_rad_s").value),
+            math.radians(float(self.get_parameter("heading_hold_deadband_deg").value)),
+        ) if bool(self.get_parameter("heading_hold").value) else None
 
         self.update_rate = float(self.get_parameter("update_rate_hz").value)
         self.period = 1.0 / self.update_rate
@@ -282,6 +294,7 @@ class LocomotionNode(Node):
     def on_attitude(self, message: Vector3Stamped) -> None:
         stamp = message.header.stamp.sec + message.header.stamp.nanosec * 1e-9
         self.attitude = (stamp, float(message.vector.x), float(message.vector.y))
+        self.heading = float(message.vector.z)
 
     def on_foot_contacts(self, message: FootContacts) -> None:
         self.foot_contacts = (self.get_clock().now().nanoseconds * 1e-9, list(message.contact))
@@ -513,6 +526,10 @@ class LocomotionNode(Node):
         ):
             command = np.zeros(3)
         command = self._auto_speed_cap(command, now)
+        if self.heading_hold is not None:
+            fresh = self.attitude is not None and now.nanoseconds * 1e-9 - self.attitude[0] < 0.2
+            command = np.array((command[0], command[1], self.heading_hold.correction(
+                self.heading if fresh else None, *(float(v) for v in command))))
 
         if self.planner.foothold is not None:
             fresh = self.foot_contacts is not None and now.nanoseconds * 1e-9 - self.foot_contacts[0] < 0.15

@@ -82,6 +82,7 @@ class ComplementaryFilter:
     tau_s: float = 0.5
     roll: float = 0.0
     pitch: float = 0.0
+    yaw: float = 0.0          # gyro integral since start (rad, not wrapped); no reference: it drifts
     initialised: bool = False
     last_t: float | None = None
 
@@ -104,6 +105,7 @@ class ComplementaryFilter:
         if not (0.0 < dt < 0.5):  # clock jump (sim reset / teleport): restart from gravity
             self.roll, self.pitch = roll_acc, pitch_acc
             return self.roll, self.pitch
+        self.yaw += (math.sin(self.roll) * gyro[1] + math.cos(self.roll) * gyro[2]) / max(0.2, math.cos(self.pitch)) * dt
         alpha = self.tau_s / (self.tau_s + dt)
         self.roll = alpha * (self.roll + gyro[0] * dt) + (1.0 - alpha) * roll_acc
         self.pitch = alpha * (self.pitch + gyro[1] * dt) + (1.0 - alpha) * pitch_acc
