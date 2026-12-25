@@ -1,0 +1,62 @@
+# P6 training data for the AI (25 Dec 2026, written before any run): terrain ENTRY, with heading hold.
+# Why: P2 started every ramp trial standing on the ramp, so the model never saw that Tripod cannot cross the
+# foot of a 20 deg ramp (P2e 0/11, P4b course E 0/5), and 45 of its 305 rough trials had turned > 20 deg.
+# Here each trial starts on the ground before the change, as in use. Posture 100 / 30 mm, 100 %, gait only.
+# Rough seeds 401-406 are used nowhere else. Tripod / Ripple twice, Wave once: 65 trials.
+#   bash scripts/run_plan_parallel.sh p6_entry 3 gait_fast90_hh.yaml fast90_hh --ai -- \
+#     --config $PWD/src/hexapod_evaluation/config/p6_entry.yaml
+p6_entry:
+  ai: true
+  mode: collect
+  actions_per_terrain: 0
+  n: 1
+  stall_s: 15.0
+  distance_m: 1.0
+  posture_control: true
+  terrains: []
+  posture_grid:
+    - gaits: [tripod, ripple]
+      repeats: [1, 2]
+      postures: [[0.100, 0.030]]
+      speed_fracs: [1.0]
+      terrains:
+        - {type: course, name: R20s401, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.020, seed: 401}, {flat: 0.3}]}
+        - {type: course, name: R20s402, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.020, seed: 402}, {flat: 0.3}]}
+        - {type: course, name: R30s403, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 403}, {flat: 0.3}]}
+        - {type: course, name: R30s404, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 404}, {flat: 0.3}]}
+        - {type: course, name: R40s405, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.040, seed: 405}, {flat: 0.3}]}
+        - {type: course, name: R40s406, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.040, seed: 406}, {flat: 0.3}]}
+        - {type: course, name: U08, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 8}]}
+        - {type: course, name: U15, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 15}]}
+        - {type: course, name: U20, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 20}]}
+        - {type: course, name: U25, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 25}]}
+        - {type: course, name: D12, mu: 0.8, layout: [{ramp: 0.6, deg: -12}, {flat: 0.5}]}
+        - {type: course, name: D22, mu: 0.8, layout: [{ramp: 0.6, deg: -22}, {flat: 0.5}]}
+        - {type: course, name: F0, mu: 0.8, layout: [{flat: 1.0}]}
+    - gaits: [wave]
+      postures: [[0.100, 0.030]]
+      speed_fracs: [1.0]
+      terrains:
+        - {type: course, name: R20s401, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.020, seed: 401}, {flat: 0.3}]}
+        - {type: course, name: R20s402, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.020, seed: 402}, {flat: 0.3}]}
+        - {type: course, name: R30s403, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 403}, {flat: 0.3}]}
+        - {type: course, name: R30s404, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 404}, {flat: 0.3}]}
+        - {type: course, name: R40s405, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.040, seed: 405}, {flat: 0.3}]}
+        - {type: course, name: R40s406, mu: 0.8, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.040, seed: 406}, {flat: 0.3}]}
+        - {type: course, name: U08, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 8}]}
+        - {type: course, name: U15, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 15}]}
+        - {type: course, name: U20, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 20}]}
+        - {type: course, name: U25, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {ramp: 0.8, deg: 25}]}
+        - {type: course, name: D12, mu: 0.8, layout: [{ramp: 0.6, deg: -12}, {flat: 0.5}]}
+        - {type: course, name: D22, mu: 0.8, layout: [{ramp: 0.6, deg: -22}, {flat: 0.5}]}
+        - {type: course, name: F0, mu: 0.8, layout: [{flat: 1.0}]}
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

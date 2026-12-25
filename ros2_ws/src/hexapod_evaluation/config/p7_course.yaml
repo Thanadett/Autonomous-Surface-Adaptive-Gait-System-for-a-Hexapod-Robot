@@ -1,0 +1,46 @@
+# P7 (25 Dec 2026, written before the training data P6 was collected): the retrained AI on new courses.
+# All policies walk with heading hold (gait_fast90_hh) and posture 100 / 30 mm, 100 %. New rough seeds 211-213.
+#   ai     kernel model trained on P6 (results/ai_model_p6), switch_margin 0.10: P4b / P4c's extra slip term
+#          (0.25 x (1.2 - 0.75) = 0.11 per course) is what the switches cost
+#   rule   Tripod unless the camera sees a climb >= rule_uphill_rad ahead. The value is set from P6 before this
+#          plan runs: midway between the camera slope of the steepest climb Tripod passed 2/2 and the next one
+# Courses: J and K have a ~20 deg climb (Tripod is expected to stall), L has none (Tripod is expected to be best).
+# That mix decides how much switching can gain; the result holds for such mixes only.
+#   primary    mean reward v2 over the 3 courses: AI > the best SINGLE fixed gait over all 3 (Welch on
+#              course-centred rewards, p < 0.05) and no fewer successes. (P4-P4c asked for a win on every course,
+#              which no selector can do where one gait is best throughout.)
+#   secondary  AI vs rule the same way; per course AI vs that course's best fixed gait
+#   camera     ai / rule trials with < 40 clouds / 10 s are run again (drop_starved_trials.py), as P4c
+#   bash scripts/run_plan_parallel.sh p7_course 1 gait_fast90_hh.yaml fast90_hh --ai -- \
+#     --config $PWD/src/hexapod_evaluation/config/p7_course.yaml --model $PWD/results/ai_model_p6/bandit.npz
+p7_course:
+  ai: true
+  stall_s: 15.0
+  distance_m: 2.12
+  mode: eval
+  n: 5
+  posture_control: true
+  policies: [ai, rule, fixed_tripod, fixed_ripple]
+  nominal: {stance_m: 0.100, step_m: 0.030, speed_frac: 1.0}
+  selector: {min_dwell_s: 2.0, action_hold_s: 6.0, pin_stance_m: 0.100, pin_step_m: 0.030, pin_speed_frac: 1.0,
+             switch_margin: 0.10, rule_uphill_rad: 0.17}
+  terrains:
+    # J: flat -> rough -> flat -> ramp up 21 deg, ends on the ramp
+    - {type: course, name: J, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.4}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 211},
+       {flat: 0.6}, {ramp: 0.8, deg: 21, mu: 0.9}]}
+    # K: ramp up 20 deg with a 10 deg fillet at the top -> flat -> rough -> flat
+    - {type: course, name: K, mu: 0.8, layout: [{ramp: 0.5, deg: 20, mu: 0.9}, {ramp: 0.25, deg: 10, mu: 0.9}, {flat: 0.6},
+       {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 212}, {flat: 0.4}]}
+    # L: ramp down 12 deg -> flat -> rough -> ramp up 10 deg
+    - {type: course, name: L, mu: 0.8, end_margin_m: 0.25, layout: [{ramp: 0.6, deg: -12}, {flat: 0.4},
+       {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 213}, {ramp: 0.6, deg: 10, mu: 0.9}]}
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0

@@ -51,3 +51,15 @@ def select_gait(
     if slope >= thresholds.ripple_slope_rad or roughness_m >= thresholds.ripple_roughness_m:
         return "ripple"
     return "tripod"
+
+
+# Tripod unless a steep climb is ahead (25 Dec 2026): with heading hold, Tripod is the fastest gait on
+# everything tried except the foot of a ~20 deg ramp, which it cannot cross. The simple rule a learned
+# selector has to beat. The threshold is on the slope the camera sees before the ramp.
+TRIPOD_FIRST_SLOPE_RAD = 0.17
+
+
+def select_tripod_first(slope_pitch_rad: float, roughness_m: float, uphill_rad: float = TRIPOD_FIRST_SLOPE_RAD) -> str:
+    if not (math.isfinite(slope_pitch_rad) and math.isfinite(roughness_m)):
+        return CONSERVATIVE_GAIT
+    return "ripple" if slope_pitch_rad >= uphill_rad else "tripod"
