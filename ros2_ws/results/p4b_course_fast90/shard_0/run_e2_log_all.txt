@@ -1,0 +1,71 @@
+=== run_e2 2026-12-22T16:48:24+07:00  plan=p4b_course build=build_final1 install=install_final1 quick=0 real=true ai=true hw=hw_v1 override=none step=world args=--shard 0/1 --resume --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/p4b_course.yaml --model /home/t/49x_Hexapod/ros2_ws/results/ai_model_fast90/bandit.npz ===
+sim_guard (before start): parallel mode - no sweep of other simulations
+ROS_DOMAIN_ID=40 slot=0/1
+GZ_PARTITION=hexapod_55092_e2
+--- e2_runner --config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_evaluation/share/hexapod_evaluation/config/p4b_course.yaml --gait-config /home/t/49x_Hexapod/ros2_ws/install_final1/hexapod_locomotion/share/hexapod_locomotion/config/gait_fast90.yaml --expect-hw hw_v1 --shard 0/1 --resume --config /home/t/49x_Hexapod/ros2_ws/src/hexapod_evaluation/config/p4b_course.yaml --model /home/t/49x_Hexapod/ros2_ws/results/ai_model_fast90/bandit.npz ---
+shard 0/1: 15 condition(s)
+waiting for locomotion_node and ground-truth pose ...
+hardware set hw_v1 (hash f89c35488983, commit b08ddde+)
+standing base_link z = 116.3 mm; mass 4.400 kg; 15 conditions x 5 trials, 2.12 m; camera snapshots off
+world state readable via pose/info; no terrain left over
+e00_course_D_ai_01: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   71.5 mm/s  SSMmin  -61.2 mm  slip   8.6 mm  CoT   1.87  pitch  -3.6 deg    R -0.477
+e00_course_D_rule_01: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   81.5 mm/s  SSMmin -105.2 mm  slip   7.2 mm  CoT   1.66  pitch  -4.6 deg    R -0.329
+e00_course_D_fixed_tripod_01: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   49.9 mm/s  SSMmin -186.7 mm  slip  17.0 mm  CoT   4.29  pitch  -3.1 deg    R -0.943
+e00_course_D_fixed_ripple_01: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   65.3 mm/s  SSMmin  -20.3 mm  slip   4.3 mm  CoT   1.31  pitch  -4.0 deg    R -0.247
+e00_course_D_fixed_wave_01: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   24.2 mm/s  SSMmin  -20.7 mm  slip   2.1 mm  CoT   1.93  pitch  -3.6 deg    R -0.387
+e01_course_E_ai_01: FAIL [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   57.2 mm/s  SSMmin -116.6 mm  slip  14.2 mm  CoT   2.84  pitch  -3.6 deg  fall:roll  R -2.000
+e01_course_E_rule_01: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   54.1 mm/s  SSMmin  -82.0 mm  slip   6.9 mm  CoT   1.66  pitch  -8.0 deg    R -0.488
+e01_course_E_fixed_tripod_01: FAIL [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   -0.9 mm/s  SSMmin  -18.9 mm  slip  30.3 mm  CoT  27.62  pitch  -6.3 deg    R -1.061
+e01_course_E_fixed_ripple_01: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   58.8 mm/s  SSMmin  -71.2 mm  slip   4.8 mm  CoT   1.57  pitch  -5.0 deg    R -0.356
+e01_course_E_fixed_wave_01: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   22.4 mm/s  SSMmin  -72.2 mm  slip   3.2 mm  CoT   1.93  pitch  -5.8 deg    R -0.513
+e02_course_F_ai_01: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   58.8 mm/s  SSMmin -112.2 mm  slip   9.5 mm  CoT   2.36  pitch   4.0 deg    R -0.623
+e02_course_F_rule_01: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   56.3 mm/s  SSMmin  -20.7 mm  slip   9.0 mm  CoT   2.08  pitch   4.9 deg    R -0.674
+e02_course_F_fixed_tripod_01: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  110.1 mm/s  SSMmin   -8.0 mm  slip   9.1 mm  CoT   1.53  pitch   3.6 deg    R -0.234
+e02_course_F_fixed_ripple_01: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   61.4 mm/s  SSMmin  -18.3 mm  slip   5.0 mm  CoT   1.54  pitch   3.7 deg    R -0.352
+e02_course_F_fixed_wave_01: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   24.8 mm/s  SSMmin -103.5 mm  slip   2.9 mm  CoT   1.83  pitch   3.6 deg    R -0.465
+e00_course_D_ai_02: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   59.9 mm/s  SSMmin  -97.7 mm  slip   9.0 mm  CoT   2.12  pitch  -3.1 deg    R -0.595
+e00_course_D_rule_02: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   68.1 mm/s  SSMmin  -21.5 mm  slip   7.9 mm  CoT   1.84  pitch  -5.6 deg    R -0.454
+e00_course_D_fixed_tripod_02: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v  110.5 mm/s  SSMmin  -81.3 mm  slip   6.3 mm  CoT   1.51  pitch  -3.8 deg    R -0.167
+e00_course_D_fixed_ripple_02: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   65.8 mm/s  SSMmin  -21.5 mm  slip   4.5 mm  CoT   1.30  pitch  -4.0 deg    R -0.271
+e00_course_D_fixed_wave_02: FAIL [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   18.1 mm/s  SSMmin  -21.6 mm  slip   5.0 mm  CoT   3.68  pitch  -1.9 deg    R -0.889
+e01_course_E_ai_02: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   51.8 mm/s  SSMmin  -99.6 mm  slip  12.3 mm  CoT   2.81  pitch  -3.0 deg    R -0.817
+e01_course_E_rule_02: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   53.9 mm/s  SSMmin  -80.5 mm  slip   7.2 mm  CoT   1.70  pitch  -8.0 deg    R -0.517
+e01_course_E_fixed_tripod_02: FAIL [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v    1.0 mm/s  SSMmin  -15.5 mm  slip  19.2 mm  CoT  68.61  pitch  -7.3 deg    R -1.067
+e01_course_E_fixed_ripple_02: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   61.9 mm/s  SSMmin  -83.7 mm  slip   4.8 mm  CoT   1.34  pitch  -5.1 deg    R -0.316
+e01_course_E_fixed_wave_02: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   23.4 mm/s  SSMmin  -73.0 mm  slip   3.3 mm  CoT   1.82  pitch  -5.4 deg    R -0.478
+e02_course_F_ai_02: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   59.1 mm/s  SSMmin -110.1 mm  slip  12.9 mm  CoT   2.52  pitch   3.5 deg    R -0.723
+e02_course_F_rule_02: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   79.7 mm/s  SSMmin  -37.5 mm  slip   7.4 mm  CoT   1.56  pitch   5.1 deg    R -0.372
+e02_course_F_fixed_tripod_02: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  114.7 mm/s  SSMmin  -86.5 mm  slip   7.7 mm  CoT   1.47  pitch   3.8 deg    R -0.182
+e02_course_F_fixed_ripple_02: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   62.0 mm/s  SSMmin  -23.1 mm  slip   5.9 mm  CoT   1.53  pitch   3.6 deg    R -0.362
+e02_course_F_fixed_wave_02: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   24.2 mm/s  SSMmin -224.7 mm  slip   2.7 mm  CoT   1.80  pitch   3.4 deg    R -0.470
+e00_course_D_ai_03: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   76.3 mm/s  SSMmin  -83.8 mm  slip   8.2 mm  CoT   1.77  pitch  -4.6 deg    R -0.418
+e00_course_D_rule_03: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   68.8 mm/s  SSMmin  -33.3 mm  slip   7.5 mm  CoT   1.65  pitch  -5.8 deg    R -0.401
+e00_course_D_fixed_tripod_03: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v  114.7 mm/s  SSMmin  -13.8 mm  slip   6.7 mm  CoT   1.43  pitch  -3.8 deg    R -0.164
+e00_course_D_fixed_ripple_03: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   66.4 mm/s  SSMmin  -26.8 mm  slip   4.8 mm  CoT   1.25  pitch  -4.0 deg    R -0.258
+e00_course_D_fixed_wave_03: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   25.0 mm/s  SSMmin  -15.9 mm  slip   2.1 mm  CoT   1.62  pitch  -3.8 deg    R -0.324
+e01_course_E_ai_03: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   64.6 mm/s  SSMmin  -80.3 mm  slip  12.6 mm  CoT   2.32  pitch  -3.2 deg    R -0.718
+e01_course_E_rule_03: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   52.6 mm/s  SSMmin -105.9 mm  slip   7.8 mm  CoT   2.03  pitch  -7.8 deg    R -0.595
+e01_course_E_fixed_tripod_03: FAIL [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v    0.0 mm/s  SSMmin  -16.3 mm  slip  28.8 mm  CoT  64.21  pitch  -6.8 deg    R -1.052
+e01_course_E_fixed_ripple_03: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   62.3 mm/s  SSMmin  -70.7 mm  slip   4.6 mm  CoT   1.31  pitch  -5.1 deg    R -0.300
+e01_course_E_fixed_wave_03: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   24.1 mm/s  SSMmin -101.7 mm  slip   3.0 mm  CoT   1.67  pitch  -5.6 deg    R -0.441
+e02_course_F_ai_03: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   69.4 mm/s  SSMmin  -90.1 mm  slip  15.9 mm  CoT   2.04  pitch   3.9 deg    R -0.634
+e02_course_F_rule_03: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   70.2 mm/s  SSMmin  -91.6 mm  slip   8.4 mm  CoT   1.64  pitch   4.2 deg    R -0.466
+e02_course_F_fixed_tripod_03: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  107.4 mm/s  SSMmin   -6.7 mm  slip   9.4 mm  CoT   1.77  pitch   3.5 deg    R -0.304
+e02_course_F_fixed_ripple_03: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   60.4 mm/s  SSMmin  -19.6 mm  slip   5.5 mm  CoT   1.58  pitch   3.6 deg    R -0.369
+e02_course_F_fixed_wave_03: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   24.3 mm/s  SSMmin  -23.7 mm  slip   2.6 mm  CoT   1.85  pitch   3.6 deg    R -0.465
+e00_course_D_ai_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   66.7 mm/s  SSMmin  -87.1 mm  slip   9.9 mm  CoT   2.49  pitch  -4.0 deg    R -0.664
+e00_course_D_rule_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   65.7 mm/s  SSMmin  -89.8 mm  slip   6.1 mm  CoT   1.77  pitch  -5.9 deg    R -0.403
+e00_course_D_fixed_tripod_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v  114.8 mm/s  SSMmin  -15.2 mm  slip   6.4 mm  CoT   1.45  pitch  -3.8 deg    R -0.152
+e00_course_D_fixed_ripple_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   65.9 mm/s  SSMmin  -17.7 mm  slip   4.0 mm  CoT   1.23  pitch  -3.9 deg    R -0.241
+e00_course_D_fixed_wave_04: OK   [course flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.5 m -> ramp 8 deg 0.25 m -> ramp 15 deg 0.7 m] v   25.1 mm/s  SSMmin  -20.1 mm  slip   2.0 mm  CoT   1.61  pitch  -3.9 deg    R -0.321
+e01_course_E_ai_04: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   56.7 mm/s  SSMmin -142.4 mm  slip  12.9 mm  CoT   2.16  pitch  -3.5 deg    R -0.729
+e01_course_E_rule_04: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   51.3 mm/s  SSMmin -146.3 mm  slip   8.4 mm  CoT   1.98  pitch  -7.6 deg    R -0.627
+e01_course_E_fixed_tripod_04: FAIL [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   -1.6 mm/s  SSMmin  -17.9 mm  slip  30.0 mm  CoT  37.17  pitch  -6.3 deg    R -1.063
+e01_course_E_fixed_ripple_04: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   63.3 mm/s  SSMmin  -63.8 mm  slip   4.5 mm  CoT   1.32  pitch  -5.3 deg    R -0.298
+e01_course_E_fixed_wave_04: create reply lost (Service call timed out) but the piece is in the world - continuing
+e01_course_E_fixed_wave_04: OK   [course ramp 20 deg 0.6 m -> ramp 10 deg 0.25 m -> flat 0.8 m -> rough 10-30 mm 0.6 m -> flat 0.5 m] v   23.6 mm/s  SSMmin -102.4 mm  slip   3.7 mm  CoT   1.82  pitch  -5.6 deg    R -0.505
+e02_course_F_ai_04: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   54.2 mm/s  SSMmin  -17.8 mm  slip  13.2 mm  CoT   2.13  pitch   3.8 deg    R -0.677
+e02_course_F_rule_04: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   81.9 mm/s  SSMmin -101.0 mm  slip   7.4 mm  CoT   1.43  pitch   5.2 deg    R -0.318
+e02_course_F_fixed_tripod_04: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v  108.3 mm/s  SSMmin  -94.7 mm  slip   8.2 mm  CoT   1.60  pitch   3.5 deg    R -0.236
+e02_course_F_fixed_ripple_04: OK   [course ramp -15 deg 0.9 m -> flat 0.5 m -> rough 10-30 mm 0.6 m -> flat 0.4 m] v   61.6 mm/s  SSMmin  -19.2 mm  slip   5.2 mm  CoT   1.53  pitch   3.6 deg    R -0.356
+sim_guard (after run): parallel mode - no sweep of other simulations

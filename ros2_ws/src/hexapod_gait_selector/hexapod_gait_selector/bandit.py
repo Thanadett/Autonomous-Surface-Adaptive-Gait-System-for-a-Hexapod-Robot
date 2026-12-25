@@ -24,7 +24,7 @@ import math
 
 import numpy as np
 
-from .action_space import BOUNDS, GAIT_CONFIG, GAIT_KEY, GAITS, candidate_grid, normalise_action
+from .action_space import BOUNDS, GAIT_CONFIG, GAIT_KEY, GAITS, candidate_grid, in_bounds, max_step_at, normalise_action
 
 CONTEXT_KEYS = ("slope_pitch_rad", "slope_roll_rad", "roughness_m", "max_step_height_m")
 CONTEXT_SCALE = np.array((0.6, 0.35, 0.015, 0.04))    # ~ the largest values the training terrains produce (ramps to 50 deg)
@@ -38,6 +38,22 @@ def context_vector(features: dict, scale=CONTEXT_SCALE) -> np.ndarray:
     raw = np.array([float(features.get(k, math.nan)) for k in CONTEXT_KEYS])
     raw[1] = abs(raw[1])
     return raw / np.asarray(scale, float)
+
+
+def set_grid(model, stance_m: float = 0.0, step_m: float = 0.0, speed_frac: float = 0.0) -> None:
+    """The actions `model` chooses among. A value > 0 pins that part of the posture for every gait
+    (P4c, 24 Dec 2026: in P4b the model's low steps and moving body height, not the number of gait
+    switches, went with its high slip); all 0 = the full grid."""
+    pins = {k: v for k, v in (("stance_m", stance_m), ("step_m", step_m), ("speed_frac", speed_frac)) if v > 0.0}
+    actions, seen = [], set()
+    for a in candidate_grid():
+        a = dict(a, **pins); key = tuple(a.values())
+        if key not in seen and in_bounds(a) and a["step_m"] <= max_step_at(a["stance_m"]) + 1e-9:
+            seen.add(key); actions.append(a)
+    if not actions:
+        raise ValueError(f"no reachable action with {pins}")
+    model._grid_actions = {g: [a for a in actions if a["gait"] == g] for g in GAITS}
+    model._grid_a = {g: np.array([normalise_action(a) for a in model._grid_actions[g]]) for g in GAITS}
 
 
 def design(z: np.ndarray) -> np.ndarray:
@@ -58,9 +74,7 @@ class BanditModel:
         self.support_weight = float(meta.get("support_weight", SUPPORT_WEIGHT))
         self.kappa = float(meta.get("kappa", 1.0))
         self.scale = np.array(meta.get("context_scale", CONTEXT_SCALE), float)   # as trained
-        self._grid = candidate_grid()
-        self._grid_a = {g: np.array([normalise_action(a) for a in self._grid if a["gait"] == g]) for g in GAITS}
-        self._grid_actions = {g: [a for a in self._grid if a["gait"] == g] for g in GAITS}
+        set_grid(self)
 
     # -- training -----------------------------------------------------------
     @classmethod
@@ -210,9 +224,7 @@ class KernelBanditModel:
         self.h_c = float(meta.get("h_context", 0.15))
         self.h_a = float(meta.get("h_action", 0.3))
         self.scale = np.array(meta.get("context_scale", CONTEXT_SCALE), float)
-        grid = candidate_grid()
-        self._grid_a = {g: np.array([normalise_action(a) for a in grid if a["gait"] == g]) for g in GAITS}
-        self._grid_actions = {g: [a for a in grid if a["gait"] == g] for g in GAITS}
+        set_grid(self)
 
     @classmethod
     def fit(cls, contexts, actions: list[dict], rewards, *, h_context: float = 0.15, h_action: float = 0.3,

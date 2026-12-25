@@ -1,0 +1,38 @@
+# P4c (24 Dec 2026): P4b with the AI choosing the gait only, posture pinned to the nominal 100 / 30 mm, 100 %.
+# Written before any run. Same model (results/ai_model_fast90) and selector timing as P4b; new courses G, H, I
+# (rough seeds 207-209), so nothing was tuned on them. One slot, as P4b.
+#   criterion    per course, AI's mean reward v2 > best fixed gait's, Welch p < 0.05 (as P4, P4b)
+#   cause check  p4c_free.yaml: the same AI with the posture free on the same courses. Pinned > free over the
+#                three courses (Welch on course-centred rewards, p < 0.05) = the posture was the problem
+#   bash scripts/run_plan_parallel.sh p4c_course 1 gait_fast90.yaml fast90 --ai -- \
+#     --config $PWD/src/hexapod_evaluation/config/p4c_course.yaml --model $PWD/results/ai_model_fast90/bandit.npz
+p4c_course:
+  ai: true
+  stall_s: 15.0
+  distance_m: 2.12   # meta default only; each course uses its own length (ai_plan._distance)
+  mode: eval
+  n: 5
+  posture_control: true
+  policies: [ai, rule, fixed_tripod, fixed_ripple]
+  nominal: {stance_m: 0.100, step_m: 0.030, speed_frac: 1.0}
+  selector: {min_dwell_s: 6.0, action_hold_s: 6.0, pin_stance_m: 0.100, pin_step_m: 0.030, pin_speed_frac: 1.0}
+  terrains:
+    # G: flat -> rough -> flat -> ramp up 8 -> 18 deg, ends on the ramp
+    - {type: course, name: G, mu: 0.8, end_margin_m: 0.25, layout: [{flat: 0.5}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 207},
+       {flat: 0.5}, {ramp: 0.25, deg: 8, mu: 0.9}, {ramp: 0.7, deg: 18, mu: 0.9}]}
+    # H: ramp up 15 deg with an 8 deg fillet -> flat -> rough -> flat
+    - {type: course, name: H, mu: 0.8, layout: [{ramp: 0.6, deg: 15, mu: 0.9}, {ramp: 0.25, deg: 8, mu: 0.9}, {flat: 0.8},
+       {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 208}, {flat: 0.5}]}
+    # I: ramp down 18 deg -> flat -> rough -> flat
+    - {type: course, name: I, mu: 0.8, layout: [{ramp: 0.9, deg: -18}, {flat: 0.5}, {rough: 0.6, min_m: 0.010, amp_m: 0.030, seed: 209},
+       {flat: 0.4}]}
+  time_factor: 2.0
+  warmup_cycles: 1.0
+  record_camera: false
+  world: flat_world
+  model: hexapod
+  start: {x: -5.45, y: -1.4, yaw_deg: 0.0}
+  park: {x: -8.0, y: 1.0}
+  jitter: {xy_m: 0.02, yaw_deg: 3.0}
+  fall: {tilt_deg: 30.0, min_z_m: 0.060}
+  settle_s: 3.0
