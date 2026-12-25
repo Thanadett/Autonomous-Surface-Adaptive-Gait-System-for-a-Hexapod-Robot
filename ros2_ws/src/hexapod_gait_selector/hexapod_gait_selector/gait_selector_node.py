@@ -28,7 +28,7 @@ from std_srvs.srv import Trigger
 from hexapod_interfaces.msg import GaitSelection, TerrainFeatures
 
 from .action_space import GAITS, speed_m_s, top_speed
-from .rule_based import CONSERVATIVE_GAIT, select_gait
+from .rule_based import CONSERVATIVE_GAIT, select_gait, select_tripod_first
 from .safety_filter import RuleBasedFallbackInputs, SafetyFilter, SafetyFilterConfig
 
 GAIT_CODES = {"tripod": GaitSelection.TRIPOD, "ripple": GaitSelection.RIPPLE, "wave": GaitSelection.WAVE}
@@ -42,6 +42,15 @@ FILTER_PARAMS = ("min_dwell_s", "confidence_threshold", "max_feature_age_s", "ma
 PIN_PARAMS = ("pin_stance_m", "pin_step_m", "pin_speed_frac")   # > 0: fixed for every gait (bandit.set_grid)
 
 
+def keep_unless_better(choice: dict, current: str | None, margin: float) -> dict:
+    """The model's choice, or the current gait when the choice scores less than `margin` above it."""
+    if margin <= 0.0 or current is None or choice["gait"] == current:
+        return choice
+    if choice["per_gait"][choice["gait"]]["score"] - choice["per_gait"][current]["score"] >= margin:
+        return dict(choice, confidence=1.0)      # the margin is the test, not the softmax
+    return dict(choice, gait=current, confidence=1.0)
+
+
 class GaitSelectorNode(Node):
     def __init__(self) -> None:
         super().__init__("gait_selector_node")
@@ -53,6 +62,12 @@ class GaitSelectorNode(Node):
         self.declare_parameter("model_path", "")
         self.declare_parameter("kappa", -1.0)            # < 0: the value the model was trained with
         self.declare_parameter("action_hold_s", 2.0)
+        # A switch costs slip and energy the steady-state reward model does not see (P4b, P4c: slip 1.2
+        # with switching, 0.7-0.8 without): leave the gait only for one predicted this much better. 0 = off.
+        self.declare_parameter("switch_margin", 0.0)
+        self.declare_parameter("rule_uphill_rad", 0.0)   # > 0: rule = Tripod unless the slope ahead reaches this
+        self.rule_uphill = float(self.get_parameter("rule_uphill_rad").value)
+        self.switch_margin = float(self.get_parameter("switch_margin").value)
         for name in PIN_PARAMS:
             self.declare_parameter(name, 0.0)
         self.pins = {name: float(self.get_parameter(name).value) for name in PIN_PARAMS}
@@ -129,6 +144,12 @@ class GaitSelectorNode(Node):
                 setattr(self.config, param.name, float(param.value))
                 self.filter = None
                 self.get_logger().info(f"safety filter {param.name} -> {float(param.value):g}")
+            elif param.name == "rule_uphill_rad":
+                self.rule_uphill, self.filter = float(param.value), None
+                self.get_logger().info(f"rule_uphill_rad -> {self.rule_uphill:g}")
+            elif param.name == "switch_margin":
+                self.switch_margin = float(param.value)
+                self.get_logger().info(f"switch_margin -> {self.switch_margin:g}")
             elif param.name == "action_hold_s":
                 self.action_hold = float(param.value)
                 self.get_logger().info(f"action_hold_s -> {self.action_hold:g}")
@@ -144,7 +165,8 @@ class GaitSelectorNode(Node):
         """(gait, confidence, probabilities, per-gait actions or None)."""
         if self.model is None:
             gait = select_gait(message.slope_pitch_rad, message.slope_roll_rad, message.roughness_m,
-                               message.tilt_variance)
+                               message.tilt_variance) if self.rule_uphill <= 0.0 else \
+                select_tripod_first(message.slope_pitch_rad, message.roughness_m, self.rule_uphill)
             probs = [0.0, 0.0, 0.0]
             probs[GAITS.index(gait)] = 1.0
             # no learned confidence: a valid, fresh feature vector counts as fully confident
@@ -152,7 +174,8 @@ class GaitSelectorNode(Node):
         features = {k: getattr(message, k) for k in FEATURE_KEYS}
         if not message.valid or not all(math.isfinite(v) for v in features.values()):
             return self.filter.current_gait if self.filter else "tripod", 0.0, [0.0, 0.0, 0.0], None
-        choice = self.model.select(features)
+        choice = keep_unless_better(self.model.select(features), self.filter.current_gait if self.filter else None,
+                                    self.switch_margin)
         return choice["gait"], choice["confidence"], choice["probabilities"], choice["per_gait"]
 
     def on_terrain_features(self, message: TerrainFeatures) -> None:
